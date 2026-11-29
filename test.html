@@ -7,21 +7,24 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <style>
-:root{--gold:#d4af37;--dark:#06070d;--g:#2e9b3e;--r:#d9381e;--p:#6b3fa0}
+:root{--gold:#d4af37;--dark:#06070d;--g:#2e9b3e;--r:#d9381e;--p:#6b3fa0;--qfs:17px}
 *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#eef1f6;color:#222}
 header{background:var(--dark);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:3px solid var(--gold);height:60px}
 header img{height:40px;border-radius:6px}header b{color:var(--gold);font-size:18px}.sp{flex:1}
-#timer{background:#fff;color:#000;padding:5px 12px;border-radius:4px;font-weight:700;font-size:17px;display:none}
 .card{max-width:820px;margin:18px auto;background:#fff;padding:20px 26px;border:1px solid #ccd;border-radius:6px;line-height:1.55}
 .card h2{margin-top:0}.go,.btn{border:0;border-radius:3px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px}
-.go{background:var(--g);color:#fff}.go:disabled{background:#999}.btn{background:#e8ecf3;border:1px solid #aab}.btn.pri{background:#1f6fd1;color:#fff}.btn.war{background:#fff;border-color:var(--p);color:var(--p)}
-input[type=text]{padding:8px;font-size:15px;border:1px solid #99a;border-radius:3px;width:260px}
-.wrap{display:flex;gap:10px;padding:10px;height:calc(100vh - 60px)}
+.go{background:var(--g);color:#fff}.go:disabled{background:#999;cursor:not-allowed}.btn{background:#e8ecf3;border:1px solid #aab;color:#222}.btn.pri{background:#1f6fd1;color:#fff}.btn.war{background:#fff;border-color:var(--p);color:var(--p)}
+input[type=text]{padding:8px;font-size:15px;border:1px solid #99a;border-radius:3px;width:260px;max-width:100%}
+.wrap{display:flex;gap:10px;padding:10px;height:calc(100vh - 60px);height:calc(100dvh - 60px)}
 .main{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #ccd;min-width:0}
 .side{width:290px;background:#fff;border:1px solid #ccd;display:flex;flex-direction:column}
-.tabs{display:flex;gap:4px;padding:6px;border-bottom:1px solid #ccd;flex-wrap:wrap}.tabs button{border:1px solid #99a;background:#f4f6fa;padding:7px 12px;cursor:pointer;border-radius:3px}.tabs .on{background:#1f6fd1;color:#fff}
-.qh{padding:8px 14px;background:#f4f6fa;border-bottom:1px solid #ccd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.qb{flex:1;overflow:auto;padding:16px 18px;font-size:17px}
+.wrap.nopal .side{display:none}
+.tabs{display:flex;gap:4px;padding:6px;border-bottom:1px solid #ccd;flex-wrap:wrap}.tabs button{border:1px solid #99a;background:#f4f6fa;padding:7px 12px;cursor:pointer;border-radius:3px;color:#222}.tabs .on{background:#1f6fd1;color:#fff}
+.qh{padding:8px 14px;background:#f4f6fa;border-bottom:1px solid #ccd;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.qr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qtm{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#333;white-space:nowrap}.qtm svg{width:16px;height:16px;stroke:#2e9b3e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fsz{display:inline-flex;gap:3px}.fb{border:1px solid #99a;background:#fff;border-radius:4px;height:28px;min-width:34px;cursor:pointer;font-weight:700;color:#1f6fd1;font-size:14px;padding:0 6px}.fb:disabled{opacity:.35;cursor:not-allowed}
+.qb{flex:1;overflow:auto;padding:16px 18px;font-size:var(--qfs)}
 .opt{display:flex;gap:10px;align-items:center;border:1px solid #ccd;border-radius:4px;padding:9px 12px;margin:8px 0;cursor:pointer}.opt:hover{background:#f4f8ff}
 .nat{font-size:20px;padding:8px;width:220px;border:1px solid #666;border-radius:3px}
 .kp{display:grid;grid-template-columns:repeat(3,56px);gap:5px;margin-top:10px}.kp button{padding:10px 0;font-size:16px;cursor:pointer}
@@ -33,55 +36,142 @@ input[type=text]{padding:8px;font-size:15px;border:1px solid #99a;border-radius:
 .cur{outline:3px solid var(--gold)}
 .leg{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px;padding:8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{display:inline-block;width:26px;height:24px;border:1px solid #888;background:#ddd;color:#fff;font-style:normal;text-align:center;font-weight:700;line-height:22px;position:relative}
 .who{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #ccd}.who img{height:44px;border-radius:6px}
-.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9}.ov .card{margin:0;max-height:90vh;overflow:auto}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:100;padding:10px}.ov .card{margin:0;max-height:90vh;overflow:auto;width:100%}
 table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #bbc;padding:6px 10px;text-align:center}th{background:#f0f3f8}
 .rv{border:1px solid #ccd;border-left:6px solid #999;border-radius:4px;padding:10px 14px;margin:12px 0}.rv.ok{border-left-color:var(--g)}.rv.bad{border-left-color:var(--r)}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rvh .btn{padding:4px 10px;font-size:12px}
 .big{font-size:34px;font-weight:700;color:#1f6fd1}
-@media(max-width:820px){.wrap{flex-direction:column;height:auto}.side{width:auto}.qb{min-height:50vh}}
+.resume{background:#fff8e1;border:1px solid #e3c25b;border-radius:6px;padding:12px 14px;margin:0 0 14px}
+.xsm{display:none}
+
+/* ---- top-bar tools (visible only while the test is running) ---- */
+#tools{display:none;align-items:center;gap:6px}body.testing #tools{display:flex}
+#timer{background:#fff;color:#000;padding:5px 12px;border-radius:4px;font-weight:700;font-size:17px;white-space:nowrap}#timer.low{background:#ffe3df;color:#b3200a}
+.tb{width:38px;height:38px;border:1px solid #fff4;background:#ffffff14;color:#fff;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0;font-size:13px;font-family:inherit}
+.tb[hidden]{display:none}.tb:hover{background:#ffffff2e}.tb.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.tb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.tbt{width:auto;padding:0 11px;font-weight:600;white-space:nowrap}
+#exit{color:#fff;text-decoration:none;font-size:13px;border:1px solid #fff5;border-radius:6px;padding:5px 10px;white-space:nowrap}
+
+/* ---- scientific calculator ---- */
+.calc{position:fixed;z-index:60;width:344px;background:#1d2230;color:#fff;border-radius:10px;box-shadow:0 10px 36px #0009;border:1px solid #4a5370;outline:none;user-select:none;-webkit-user-select:none}
+.calc[hidden]{display:none}
+.calc-h{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;cursor:move;background:#2a3147;border-radius:10px 10px 0 0;font-weight:600;font-size:14px;touch-action:none}
+.calc-h button{width:26px;height:26px;border:0;border-radius:5px;background:#ffffff1a;color:#fff;cursor:pointer;font-size:14px;line-height:1;padding:0}.calc-h button:hover{background:#d9381e}
+.calc-d{padding:6px 12px 8px;background:#0f1320;margin:8px;border-radius:6px;position:relative}
+.calc-ind{display:flex;gap:8px;font-size:11px;font-weight:700;color:#d4af37;min-height:14px}
+#calc-expr{min-height:20px;font-size:14px;color:#9fb0d8;overflow-x:auto;white-space:nowrap;text-align:right;scrollbar-width:none}
+#calc-res{font-size:28px;font-weight:600;min-height:38px;overflow-x:auto;white-space:nowrap;text-align:right;scrollbar-width:none}
+.calc-g{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 8px 10px}
+.calc-g button{height:36px;border:0;border-radius:5px;color:#fff;font-size:14px;cursor:pointer;padding:0;font-family:inherit}
+.cb-n{background:#2c3350;font-weight:600;font-size:16px!important}.cb-o{background:#46507a}.cb-f{background:#394261}.cb-c{background:#7a2e2e}.cb-e{background:#2e9b3e;font-weight:700;font-size:18px!important}.cb-m{background:#33415f;font-size:12px!important}
+.calc-g button:hover{filter:brightness(1.25)}.calc-g button:active{filter:brightness(.9)}
+.cb-w2{grid-column:span 2}
+
+/* ---- report dialog ---- */
+.rpf{max-width:560px!important}.rpf h3{margin:0 0 2px}.rp-sub{margin:0 0 6px;color:#555;font-size:13px}
+.rpf label.rpl{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+.rpf select,.rpf textarea{width:100%;padding:8px;border:1px solid #99a;border-radius:4px;font:inherit;font-size:14px;background:#fff;color:#222}
+.rpf textarea{resize:vertical;min-height:84px}
+.rp-cc{text-align:right;font-size:12px;color:#777}
+.rp-drop{border:2px dashed #aab;border-radius:6px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#555}.rp-drop.dz{background:#eef5ff;border-color:#1f6fd1}
+.rp-prev{margin-top:8px;display:none;position:relative}.rp-prev img{max-width:100%;max-height:170px;border:1px solid #ccd;border-radius:4px;display:block}
+.rp-prev button{position:absolute;top:4px;left:4px}
+.rp-auth{margin-top:12px;padding:8px 10px;background:#f4f6fa;border:1px solid #dde;border-radius:6px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rp-err{color:#b3200a;font-size:13px;margin-top:8px;min-height:18px}.rp-ok{color:#1d7a2c;font-weight:600}
+.rp-act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
 body{padding-bottom:96px}body.testing{padding-bottom:0}body.testing .bnav{display:none}
+body.testing header{position:sticky;top:0;z-index:40}
+
+@media(max-width:820px){.wrap{flex-direction:column;height:auto}.side{width:auto}.qb{min-height:50vh}
+ body.testing header img,body.testing header b,body.testing header .sub{display:none}
+ header{gap:6px;padding:8px 8px}#tools{gap:4px}.tb{width:34px;height:34px}.tbt{width:34px!important;padding:0}.tbt span{display:none}
+ #timer{font-size:14px;padding:4px 8px}.tl{display:none}.card{padding:16px 14px;margin:10px}#exit{padding:5px 8px}}
+@media(max-width:600px){.calc{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%;max-height:82vh;overflow-y:auto;border-radius:12px 12px 0 0}.calc-h{cursor:default;border-radius:12px 12px 0 0}}
 </style></head><body>
-<header><img src="logo-icon.png" alt=""><b>Emerging Sciences</b><span style="opacity:.8">| Mock Test</span><span class="sp"></span><span id="timer"></span><a id="exit" href="mock.html" style="color:#fff;text-decoration:none;font-size:13px;border:1px solid #fff5;border-radius:6px;padding:5px 10px">✕ Exit</a></header>
+<header><img src="logo-icon.png" alt=""><b>Emerging Sciences</b><span class="sub" style="opacity:.8">| Mock Test</span><span class="sp"></span>
+<div id="tools">
+ <span id="timer"><span class="tl">Time Left: </span><span id="tt">00:00:00</span></span>
+ <button class="tb" id="b-calc" type="button" title="Calculator" aria-label="Calculator" hidden><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></button>
+ <button class="tb" id="b-rep" type="button" title="Report this question" aria-label="Report this question"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 18h.01"/></svg></button>
+ <button class="tb tbt" id="b-ins" type="button" title="View Instructions" aria-label="View Instructions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5h.01"/></svg><span>View Instructions</span></button>
+ <button class="tb" id="b-pal" type="button" title="Hide / show question palette" aria-label="Hide or show question palette"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <button class="tb" id="b-fs" type="button" title="Full screen" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<a id="exit" href="mock.html">✕ Exit</a></header>
 <div id="app"></div>
+
+<div id="calc" class="calc" role="dialog" aria-label="Scientific calculator" tabindex="-1" hidden>
+ <div class="calc-h" id="calc-drag"><span>Scientific Calculator</span><button type="button" id="calc-x" aria-label="Close calculator">✕</button></div>
+ <div class="calc-d"><div class="calc-ind"><span id="calc-mode">DEG</span><span id="calc-mem"></span></div><div id="calc-expr"></div><div id="calc-res">0</div></div>
+ <div class="calc-g" id="calc-g"></div>
+</div>
+
 <script src="mocks.js"></script>
+<script src="es-firebase.js"></script>
 <script>
 /* ===== EDIT HERE: test settings ===== */
 const T=(window.ES_MOCKS||{})[new URLSearchParams(location.search).get('t')];
 if(!T){document.getElementById('app').innerHTML='<div class=card><h2>Test not found</h2><p><a href="mock.html">Back to Mock Tests</a></p></div>';throw 0}
-const CFG=T.cfg,Q=T.q;
+const CFG=T.cfg,Q=T.q,TID=new URLSearchParams(location.search).get('t');
 /* ===== Exam rules: every exam gets its OWN marking scheme + instructions =====
    The exam is read from cfg.exam, or else from the start of the test id in mocks.js / data.js
    (jam-full-1 -> jam, gate-ma-1 -> gate, cuetpg-ma-1, csir-ma-1, tifr-ma-1, nbhm-1, isi-1, cmi-1).
    neg(q) = marks taken off for a WRONG answer (only MCQ questions are ever penalised; MSQ / NAT never are).
    A single test can override it in its cfg, per section key:  negAbs:{B:2}  (marks)   or   negFrac:{A:.25,C:0}  (fraction of the question's marks);
    a single question can carry  n:2.   (TIFR True/False part: make it an MCQ with two options "True","False" and set negAbs:{B:2}.)
+   calc:true|false  -> on-screen scientific calculator. Default per exam below (JAM and GATE: yes, as in the real CBT; all others: no).
+                       A single test can override it in its cfg:  calc:false  or  calc:true.
+   extra:[...]      -> exam-specific instruction lines (HTML) shown ONLY for that exam.
    Not supported yet (needs an engine change when such a mock is made): "attempt any N of M" sections (CSIR NET, CMI Part B) and written / proof answers (ISI PMB, CMI Part B, TIFR Stage II). */
 const NOTE_NAT='Type the numerical answer using the on-screen keypad. No negative marking.';
 const NOTE_MSQ='Full marks only if <i>all</i> correct options (and no wrong option) are selected. No negative marking and no partial marking.';
 const RULES={
- _:{name:'',neg:q=>0,note:{MCQ:'Negative marking, if any, is shown in the table above.',MSQ:'Full marks only if <i>all</i> correct options (and no wrong option) are selected. No partial marking.',NAT:NOTE_NAT}},
- jam:{name:'IIT JAM',neg:q=>q.m/3,note:{MCQ:'1-mark question: −1/3 for a wrong answer. 2-mark question: −2/3 for a wrong answer.',MSQ:NOTE_MSQ,NAT:NOTE_NAT}},
- gate:{name:'GATE',neg:q=>q.m/3,note:{MCQ:'1-mark question: −1/3 for a wrong answer. 2-mark question: −2/3 for a wrong answer.',MSQ:NOTE_MSQ,NAT:NOTE_NAT}},
- cuetpg:{name:'CUET (PG)',neg:q=>1,note:{MCQ:'Choose the most appropriate option. A correct answer earns the marks shown with the question (4 in the official exam); a wrong answer costs 1 mark.'}},
- csir:{name:'CSIR-UGC NET',neg:q=>q.m*0.25,note:{MCQ:'A wrong answer costs 25% of that question\'s marks (the table above shows the exact deduction for each part).',MSQ:'As in Part C of Mathematical Sciences: credit only if <i>all</i> correct options are identified. No negative marking.',NAT:NOTE_NAT}},
- tifr:{name:'TIFR GS Mathematics (Stage I)',neg:q=>q.m/2,note:{MCQ:'Part A has four options with exactly one correct; Part B is True / False. Correct answer +2, unanswered 0; a wrong answer costs 1 mark in Part A and 2 marks in Part B.'}},
- nbhm:{name:'NBHM',neg:q=>0,note:{MCQ:'True / False problems carry negative marking in the real NBHM test — the deduction for this mock is shown in the table above.',NAT:'Type only the final answer. No negative marking for short-answer problems.'}},
- isi:{name:'ISI M.Math (PMA)',neg:q=>0,note:{MCQ:'ISI has not published a negative-marking rule, so this mock has none unless the table above says otherwise.'}},
- cmi:{name:'CMI M.Sc. Mathematics',neg:q=>0,note:{MSQ:'Credit only if <i>all</i> correct options are chosen and no incorrect option is chosen. Negative marking is not mentioned on the official paper.'}}
+ _:{name:'',calc:false,extra:[],neg:q=>0,note:{MCQ:'Negative marking, if any, is shown in the table above.',MSQ:'Full marks only if <i>all</i> correct options (and no wrong option) are selected. No partial marking.',NAT:NOTE_NAT}},
+ jam:{name:'IIT JAM',calc:true,extra:['The official IIT JAM paper is a computer-based test of <b>3 hours</b> with 60 questions for 100 marks: Section A (30 MCQ), Section B (10 MSQ) and Section C (20 NAT).','An on-screen virtual calculator is provided (calculator icon in the top bar), as in the real JAM CBT. Physical calculators, mobile phones and other electronic devices are not allowed in the exam.'],neg:q=>q.m/3,note:{MCQ:'1-mark question: −1/3 for a wrong answer. 2-mark question: −2/3 for a wrong answer.',MSQ:NOTE_MSQ,NAT:NOTE_NAT}},
+ gate:{name:'GATE',calc:true,extra:['The official GATE paper is a computer-based test of <b>3 hours</b> for 100 marks. Every question carries 1 or 2 marks, and General Aptitude carries 15 marks.','An on-screen virtual scientific calculator is provided (calculator icon in the top bar), as in the real GATE CBT. Physical calculators are not allowed in the exam.'],neg:q=>q.m/3,note:{MCQ:'1-mark question: −1/3 for a wrong answer. 2-mark question: −2/3 for a wrong answer.',MSQ:NOTE_MSQ,NAT:NOTE_NAT}},
+ cuetpg:{name:'CUET (PG)',calc:false,extra:['The official CUET (PG) paper is a computer-based test of <b>90 minutes</b> with 75 questions. A correct answer earns +4 and a wrong answer costs −1 mark.','Unanswered questions, and questions marked for review without an answer, carry no marks. In the real exam all rough work is done on the rough sheet provided at the centre.'],neg:q=>1,note:{MCQ:'Choose the most appropriate option. A correct answer earns the marks shown with the question (4 in the official exam); a wrong answer costs 1 mark.'}},
+ csir:{name:'CSIR-UGC NET',calc:false,extra:[],neg:q=>q.m*0.25,note:{MCQ:'A wrong answer costs 25% of that question\'s marks (the table above shows the exact deduction for each part).',MSQ:'As in Part C of Mathematical Sciences: credit only if <i>all</i> correct options are identified. No negative marking.',NAT:NOTE_NAT}},
+ tifr:{name:'TIFR GS Mathematics (Stage I)',calc:false,extra:[],neg:q=>q.m/2,note:{MCQ:'Part A has four options with exactly one correct; Part B is True / False. Correct answer +2, unanswered 0; a wrong answer costs 1 mark in Part A and 2 marks in Part B.'}},
+ nbhm:{name:'NBHM',calc:false,extra:[],neg:q=>0,note:{MCQ:'True / False problems carry negative marking in the real NBHM test — the deduction for this mock is shown in the table above.',NAT:'Type only the final answer. No negative marking for short-answer problems.'}},
+ isi:{name:'ISI M.Math (PMA)',calc:false,extra:[],neg:q=>0,note:{MCQ:'ISI has not published a negative-marking rule, so this mock has none unless the table above says otherwise.'}},
+ cmi:{name:'CMI M.Sc. Mathematics',calc:false,extra:[],neg:q=>0,note:{MSQ:'Credit only if <i>all</i> correct options are chosen and no incorrect option is chosen. Negative marking is not mentioned on the official paper.'}}
 };
-const EXID=String(CFG.exam||new URLSearchParams(location.search).get('t')||'').split('-')[0].toLowerCase(),RULE=RULES[EXID]||RULES._;
+const EXID=String(CFG.exam||TID||'').split('-')[0].toLowerCase(),RULE=RULES[EXID]||RULES._;
+const CALC=CFG.calc!==undefined?!!CFG.calc:!!RULE.calc;
 const neg=q=>{if(q.t!='MCQ')return 0;const a=CFG.negAbs,fq=CFG.negFrac;
  if(q.n!==undefined)return q.n;if(a&&a[q.s]!==undefined)return a[q.s];if(fq&&fq[q.s]!==undefined)return fq[q.s]*q.m;return RULE.neg(q)};
 const fr=x=>{if(Math.abs(x-Math.round(x))<1e-4)return String(Math.round(x));for(const d of [2,3,4,8]){const n=x*d;if(Math.abs(n-Math.round(n))<1e-4)return Math.round(n)+'/'+d}return String(+x.toFixed(3))};
-/* ===== Engine ===== */
+
+/* ===== Small helpers ===== */
 const $=s=>document.querySelector(s),app=$('#app'),LET='ABCD',f=n=>String(n).padStart(2,'0');
-let S,endT,tm,nm='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hms=s=>{s=Math.max(0,Math.floor(s));return f(Math.floor(s/3600))+':'+f(Math.floor(s%3600/60))+':'+f(s%60)};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SK='es_mock_run_'+TID,FSK='es_mock_fs';
+const SVG_TIMER='<svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>';
+
+/* ===== Engine state ===== */
+let S,endT,tm,nm='',lastT=0,tkc=0,palHidden=false;
 const has=i=>Q[i].t=='NAT'?S.ans[i]!=='':S.ans[i].length>0;
 const mk=i=>S.st[i]==3||S.st[i]==4;
 const pen=q=>{const n=neg(q);return n>0?'Negative −'+fr(n):'No negative'};
-const mth=()=>window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+const mth=()=>window.renderMathInElement&&renderMathInElement(app,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
 const CL=['nv','n','a','m','am'];
 const leg=`<div class=leg><span><i>1</i>Not Visited</span><span><i class=n>2</i>Not Answered</span><span><i class=a>3</i>Answered</span><span><i class=m>4</i>Marked for Review</span><span style="grid-column:span 2"><i class=am>5</i>Answered &amp; Marked for Review (will be evaluated)</span></div>`;
-function intro(){
+
+/* ===== Modals ===== */
+function closeModal(id){const o=document.getElementById('ov-'+id);if(o)o.remove()}
+function mkModal(id,html,cls,dismiss){
+ closeModal(id);const o=document.createElement('div');o.className='ov';o.id='ov-'+id;if(dismiss)o.dataset.esc='1';
+ o.innerHTML='<div class="card '+(cls||'')+'" role="dialog" aria-modal="true">'+html+'</div>';
+ if(dismiss)o.addEventListener('mousedown',e=>{if(e.target===o)closeModal(id)});
+ document.body.appendChild(o);return o}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...document.querySelectorAll('.ov[data-esc="1"]')].pop();if(o){e.preventDefault();o.remove()}});
+
+/* ===== Instructions (intro page + "View Instructions") — only THIS exam's rules ===== */
+function instrHTML(){
  const tot=Q.reduce((a,q)=>a+q.m,0),secs=[...new Set(Q.map(x=>x.s))];
  const mixTxt=z=>{const c={};z.forEach(q=>c[q.m]=(c[q.m]||0)+1);return Object.keys(c).map(Number).sort((a,b)=>a-b).map(m=>c[m]+' × '+m+' mark'+(m==1?'':'s')).join(', ')};
  const negTxt=z=>{const parts=[...new Set(z.map(q=>q.t))].map(t=>{const g={};z.filter(q=>q.t==t).forEach(q=>{g[q.m+'|'+neg(q)]=[q.m,neg(q)]});const a=Object.values(g).sort((x,y)=>x[0]-y[0]);
@@ -92,43 +182,87 @@ function intro(){
  const ns=secs.filter(s=>Q.some(q=>q.s==s&&neg(q)>0)),nsTxt=!ns.length?'None':ns.length==secs.length?'All sections':'Section '+ns.join(' &amp; ')+' only';
  const TN={MCQ:'MCQ (one correct option)',MSQ:'MSQ (one or more correct options)',NAT:'NAT (numerical answer)'};
  const ins=[...new Set(Q.map(x=>x.t))].map(t=>'<li><b>'+(TN[t]||t)+':</b> '+(RULE.note[t]||RULES._.note[t])+'</li>').join('');
- app.innerHTML=`<div class=card><h2>${CFG.title}</h2><p>Total Questions: <b>${Q.length}</b> &nbsp;·&nbsp; Maximum Marks: <b>${tot}</b> &nbsp;·&nbsp; Duration: <b>${CFG.minutes} minutes</b></p>
- <h3>Marking Scheme${RULE.name?' — '+RULE.name+' pattern':''}</h3><table><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Negative marking</th></tr>${pat}<tr><th>Total</th><th>${Q.length}</th><th>${tot}</th><th>${nsTxt}</th></tr></table><h3>Instructions</h3><ul>
- ${ins}
+ const ex=(RULE.extra||[]).map(x=>'<li>'+x+'</li>').join('');
+ const calcLine=CALC?'<li>A scientific calculator is available from the top bar (calculator icon). It can be dragged anywhere on the screen.</li>':'<li>No calculator is provided in this test. Do all rough work on paper.</li>';
+ const win=`<li><b>Save &amp; Next</b> saves your answer and opens the next question. <b>Mark for Review &amp; Next</b> flags it for later. <b>Clear Response</b> removes your answer.</li>
+ <li>Use the section tabs and the question palette to jump to any question.</li>
+ <li>The big clock is the exam time. The small stopwatch beside <b>A<sup>−</sup> / A<sup>+</sup></b> only shows how long you have spent on the current question.</li>
+ <li>Top bar: ${CALC?'<b>calculator</b>, ':''}<b>⚠ report</b> a wrong question (a screenshot can be attached; Google sign-in is needed), <b>ⓘ View Instructions</b>, <b>☰</b> hide / show the question palette, <b>⛶</b> full screen. <b>A<sup>−</sup> / A<sup>+</sup></b> make the question text smaller or bigger.</li>
+ <li>Refreshed or closed the page by mistake? Open this mock again in the same browser to resume with your saved answers and the remaining time.</li>`;
+ return `<h2>${CFG.title}</h2><p>Total Questions: <b>${Q.length}</b> &nbsp;·&nbsp; Maximum Marks: <b>${tot}</b> &nbsp;·&nbsp; Duration: <b>${CFG.minutes} minutes</b></p>
+ <h3>Marking Scheme${RULE.name?' — '+RULE.name+' pattern':''}</h3><table><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Negative marking</th></tr>${pat}<tr><th>Total</th><th>${Q.length}</th><th>${tot}</th><th>${nsTxt}</th></tr></table>
+ <h3>Instructions${RULE.name?' — '+RULE.name:''}</h3><ul>${ex}${ins}${calcLine}
  <li>Unattempted questions carry zero marks. The test auto-submits when the timer ends.</li>
- <li>Questions "Marked for Review" with an answer are evaluated; without an answer they are treated as unattempted.</li></ul>${leg}
- <p>Candidate name: <input type=text id=nm placeholder="Your name"></p>
+ <li>Questions "Marked for Review" with an answer are evaluated; without an answer they are treated as unattempted.</li></ul>
+ <h3>Question palette</h3>${leg}
+ <h3>Using this test window</h3><ul>${win}</ul>`;
+}
+function showInstr(){
+ mkModal('ins','<div style="text-align:right;margin:-6px 0 4px"><button class="btn" type="button" id="ins-x">✕ Close</button></div>'+instrHTML()+'<p style="margin-top:14px"><i>The exam timer keeps running while this window is open.</i></p><p style="text-align:right"><button class="btn pri" type="button" id="ins-x2">Close</button></p>','',true);
+ const c=()=>closeModal('ins');$('#ins-x').onclick=c;$('#ins-x2').onclick=c}
+
+/* ===== Intro / resume ===== */
+function okSave(sv){
+ try{return !!(sv&&sv.v==1&&sv.n==Q.length&&typeof sv.endT=='number'&&sv.S&&Number.isInteger(sv.S.i)&&sv.S.i>=0&&sv.S.i<Q.length
+  &&Array.isArray(sv.S.ans)&&sv.S.ans.length==Q.length&&Array.isArray(sv.S.st)&&sv.S.st.length==Q.length&&Array.isArray(sv.S.qt)&&sv.S.qt.length==Q.length
+  &&sv.S.st.every(x=>x>=0&&x<=4)&&sv.S.qt.every(x=>typeof x=='number'&&x>=0)
+  &&sv.S.ans.every((a,i)=>Q[i].t=='NAT'?typeof a=='string':Array.isArray(a)))}catch(e){return false}}
+function loadSave(){const raw=store.get(SK);if(!raw)return null;try{const sv=JSON.parse(raw);return okSave(sv)?sv:(store.del(SK),null)}catch(e){store.del(SK);return null}}
+function save(){if(!S||!S.run)return;store.set(SK,JSON.stringify({v:1,n:Q.length,nm:nm,endT:endT,S:{i:S.i,ans:S.ans,st:S.st,qt:S.qt.map(x=>Math.round(x*10)/10)}}))}
+function intro(sv){
+ const rs=sv?`<div class=resume><b>You have an unfinished attempt of this test.</b><br>Time left: <b>${hms((sv.endT-Date.now())/1000)}</b> &nbsp;·&nbsp; Candidate: <b>${esc(sv.nm||'Candidate')}</b><br><br><button class="go" type="button" id="rs-go">Resume test</button> &nbsp;<button class="btn" type="button" id="rs-new">Discard it and start fresh</button></div>`:'';
+ app.innerHTML=`<div class=card>${rs}${instrHTML()}
+ <p>Candidate name: <input type=text id=nm maxlength=60 placeholder="Your name"></p>
  <label><input type=checkbox id=ag> I have read and understood the instructions.</label><br><br><button class=go id=gb disabled>Start Test</button></div>`;
  $('#ag').onchange=e=>$('#gb').disabled=!e.target.checked;
  $('#gb').onclick=()=>{nm=$('#nm').value.trim()||'Candidate';start()};
+ if(sv){$('#rs-go').onclick=()=>resume(sv);$('#rs-new').onclick=()=>{store.del(SK);intro()}}
 }
-function start(){
- S={i:0,ans:Q.map(q=>q.t=='NAT'?'':[]),st:Q.map(()=>0)};S.st[0]=1;
- endT=Date.now()+CFG.minutes*60000;tm=setInterval(tick,500);tick();
- onbeforeunload=e=>{e.preventDefault();e.returnValue=''};$('#timer').style.display='block';document.body.classList.add('testing');draw();
+function boot(){
+ const sv=loadSave();
+ if(sv&&sv.endT<=Date.now()){S={i:sv.S.i,ans:sv.S.ans,st:sv.S.st,qt:sv.S.qt,run:true};nm=sv.nm||'Candidate';endT=sv.endT;finish();return}
+ intro(sv);
+}
+
+/* ===== Run ===== */
+function start(){S={i:0,ans:Q.map(q=>q.t=='NAT'?'':[]),st:Q.map(()=>0),qt:Q.map(()=>0)};S.st[0]=1;endT=Date.now()+CFG.minutes*60000;run()}
+function resume(sv){S={i:sv.S.i,ans:sv.S.ans,st:sv.S.st,qt:sv.S.qt};nm=sv.nm||'Candidate';endT=sv.endT;run()}
+function run(){
+ S.run=true;lastT=Date.now();tkc=0;clearInterval(tm);tm=setInterval(tick,500);
+ onbeforeunload=e=>{e.preventDefault();e.returnValue=''};
+ document.body.classList.add('testing');tick();if(S.run){draw();scrollTo(0,0);save()}
 }
 function tick(){
- const r=Math.max(0,Math.ceil((endT-Date.now())/1000));
- $('#timer').textContent='Time Left: '+f(Math.floor(r/3600))+':'+f(Math.floor(r%3600/60))+':'+f(r%60);
+ const now=Date.now(),r=Math.max(0,Math.ceil((endT-now)/1000));
+ if(S.run)S.qt[S.i]+=(now-lastT)/1000;lastT=now;
+ const tt=$('#tt');if(tt)tt.textContent=hms(r);const tb=$('#timer');if(tb)tb.classList.toggle('low',r<=300);
+ const qt=$('#qtimer');if(qt)qt.textContent=hms(S.qt[S.i]);
+ if(++tkc%10==0)save();
  if(!r)finish();
 }
 function commit(i,m){S.st[i]=has(i)?(m?4:2):(m?3:1)}
-function nav(n,m){commit(S.i,m);S.i=n;if(!S.st[n])S.st[n]=1;draw()}
-function pick(j,c){const q=Q[S.i];if(q.t=='MCQ')S.ans[S.i]=[j];else{const a=S.ans[S.i];S.ans[S.i]=c?[...a,j]:a.filter(x=>x!=j)}}
-function nat(v,inp){v=v.replace(/[^0-9.\-]/g,'');S.ans[S.i]=v;if(!inp)$('#nat').value=v}
-function clr(){S.ans[S.i]=Q[S.i].t=='NAT'?'':[];S.st[S.i]=1;draw()}
+function nav(n,m){commit(S.i,m);S.i=n;if(!S.st[n])S.st[n]=1;draw();scrollTo(0,0);save()}
+function pick(j,c){const q=Q[S.i];if(q.t=='MCQ')S.ans[S.i]=[j];else{const a=S.ans[S.i];S.ans[S.i]=c?[...a,j]:a.filter(x=>x!=j)}save()}
+function nat(v,inp){v=v.replace(/[^0-9.\-]/g,'');S.ans[S.i]=v;if(!inp)$('#nat').value=v;save()}
+function clr(){S.ans[S.i]=Q[S.i].t=='NAT'?'':[];S.st[S.i]=1;draw();save()}
+
+/* ===== Text size ===== */
+const FS=[13,15,17,19,22,26,30];let fsi=2;
+(()=>{const v=parseInt(store.get(FSK),10);if(v>=0&&v<FS.length)fsi=v;document.documentElement.style.setProperty('--qfs',FS[fsi]+'px')})();
+function fsz(d){fsi=Math.max(0,Math.min(FS.length-1,fsi+d));document.documentElement.style.setProperty('--qfs',FS[fsi]+'px');store.set(FSK,String(fsi));const a=$('#fs-d'),b=$('#fs-u');if(a)a.disabled=fsi==0;if(b)b.disabled=fsi==FS.length-1}
+
 function draw(){
  const q=Q[S.i],secs=[...new Set(Q.map(x=>x.s))];
  let body;
- if(q.t=='NAT')body=`<input id=nat class=nat value="${S.ans[S.i]}" oninput="nat(this.value,1)" inputmode=decimal placeholder="Type answer"><div class=kp>${[7,8,9,4,5,6,1,2,3,0,'.','-'].map(k=>`<button class=btn onclick="nat(S.ans[S.i]+'${k}')">${k}</button>`).join('')}<button class=btn onclick="nat(S.ans[S.i].slice(0,-1))">⌫</button><button class=btn style="grid-column:span 2" onclick="nat('')">Clear</button></div>`;
+ if(q.t=='NAT')body=`<input id=nat class=nat value="${esc(S.ans[S.i])}" oninput="nat(this.value,1)" inputmode=decimal placeholder="Type answer"><div class=kp>${[7,8,9,4,5,6,1,2,3,0,'.','-'].map(k=>`<button class=btn onclick="nat(S.ans[S.i]+'${k}')">${k}</button>`).join('')}<button class=btn onclick="nat(S.ans[S.i].slice(0,-1))">⌫</button><button class=btn style="grid-column:span 2" onclick="nat('')">Clear</button></div>`;
  else body=q.o.map((o,j)=>`<label class=opt><input type=${q.t=='MCQ'?'radio':'checkbox'} name=o ${S.ans[S.i].includes(j)?'checked':''} onchange="pick(${j},this.checked)"><b>${LET[j]}.</b> <span>${o}</span></label>`).join('');
  const cnt=CL.map((_,k)=>S.st.filter(x=>x==k).length),cs=q.s;
- app.innerHTML=`<div class=wrap><div class=main>
+ app.innerHTML=`<div class="wrap${palHidden?' nopal':''}"><div class=main>
  <div class=tabs>${secs.map(s=>`<button class="${s==cs?'on':''}" onclick="nav(${Q.findIndex(x=>x.s==s)},mk(S.i))">${CFG.secs[s]}</button>`).join('')}</div>
- <div class=qh><b>Question ${S.i+1} of ${Q.length}</b><span>${q.t} &nbsp;|&nbsp; Marks: +${q.m} &nbsp;|&nbsp; ${pen(q)}</span></div>
+ <div class=qh><b>Question ${S.i+1} of ${Q.length}</b><span class=qr><span>${q.t} &nbsp;|&nbsp; Marks: +${q.m} &nbsp;|&nbsp; ${pen(q)}</span><span class=qtm title="Time spent on this question">${SVG_TIMER}<b id=qtimer>${hms(S.qt[S.i])}</b></span><span class=fsz><button class=fb id=fs-d type="button" title="Smaller text" aria-label="Smaller text" onclick="fsz(-1)" ${fsi==0?'disabled':''}>A<sup>−</sup></button><button class=fb id=fs-u type="button" title="Bigger text" aria-label="Bigger text" onclick="fsz(1)" ${fsi==FS.length-1?'disabled':''}>A<sup>+</sup></button></span></span></div>
  <div class=qb><p>${q.q}</p>${q.t=='MSQ'?'<small><i>One or more options may be correct.</i></small>':''}${body}</div>
  <div class=btns><button class="btn war" onclick="nav((S.i+1)%Q.length,1)">Mark for Review &amp; Next</button><button class=btn onclick="clr()">Clear Response</button><span class=sp style="flex:1"></span><button class=btn onclick="nav(Math.max(0,S.i-1),mk(S.i))">&lt; Previous</button><button class="btn pri" onclick="nav((S.i+1)%Q.length,0)">Save &amp; Next</button></div></div>
- <div class=side><div class=who><img src="logo-icon.png" alt=""><div><b>${nm}</b><br><small>Emerging Sciences</small></div></div>
+ <div class=side><div class=who><img src="logo-icon.png" alt=""><div><b>${esc(nm)}</b><br><small>Emerging Sciences</small></div></div>
  <div class=leg style="grid-template-columns:1fr 1fr 1fr;padding:6px 8px"><span><i>${cnt[0]}</i>Not Visited</span><span><i class=n>${cnt[1]}</i>Not Ans.</span><span><i class=a>${cnt[2]}</i>Answered</span><span><i class=m>${cnt[3]}</i>Marked</span><span style="grid-column:span 2"><i class=am>${cnt[4]}</i>Ans. &amp; Marked</span></div>
  <div class=sh>${CFG.secs[cs]}</div><div class=pal>${Q.map((x,i)=>x.s==cs?`<button class="pb ${CL[S.st[i]]} ${i==S.i?'cur':''}" onclick="nav(${i},mk(S.i))">${i+1}</button>`:'').join('')}</div>
  <div style="padding:8px"><button class="go" style="width:100%" onclick="summary()">Submit Test</button></div></div></div>`;
@@ -138,9 +272,7 @@ function summary(){
  const secs=[...new Set(Q.map(x=>x.s))];commit(S.i,mk(S.i));
  const rows=secs.map(s=>{const ix=Q.map((_,i)=>i).filter(i=>Q[i].s==s),c=k=>ix.filter(i=>S.st[i]==k).length;
  return `<tr><td>${CFG.secs[s]}</td><td>${ix.length}</td><td>${c(2)+c(4)}</td><td>${c(1)+c(3)}</td><td>${c(3)+c(4)}</td><td>${c(0)}</td></tr>`}).join('');
- const o=document.createElement('div');o.className='ov';
- o.innerHTML=`<div class=card><h3>Exam Summary</h3><table><tr><th>Section</th><th>Questions</th><th>Answered</th><th>Not Answered</th><th>Marked for Review</th><th>Not Visited</th></tr>${rows}</table><p>Are you sure you want to submit? You cannot change answers after submitting.</p><button class=btn onclick="this.closest('.ov').remove()">No, go back</button> <button class=go onclick="finish()">Yes, Submit</button></div>`;
- document.body.appendChild(o);
+ mkModal('sum',`<h3>Exam Summary</h3><table><tr><th>Section</th><th>Questions</th><th>Answered</th><th>Not Answered</th><th>Marked for Review</th><th>Not Visited</th></tr>${rows}</table><p>Are you sure you want to submit? You cannot change answers after submitting.</p><button class=btn onclick="closeModal('sum')">No, go back</button> <button class=go onclick="finish()">Yes, Submit</button>`,'',false);
 }
 function score(i){
  const q=Q[i],a=S.ans[i];if(!has(i))return 0;
@@ -149,22 +281,251 @@ function score(i){
  const v=parseFloat(a);return !isNaN(v)&&v>=q.a[0]-1e-6&&v<=q.a[1]+1e-6?q.m:0;
 }
 function finish(){
- clearInterval(tm);onbeforeunload=null;document.body.classList.remove('testing');$('#timer').style.display='none';document.querySelectorAll('.ov').forEach(e=>e.remove());
+ clearInterval(tm);S.run=false;onbeforeunload=null;store.del(SK);Calc.close();document.body.classList.remove('testing');document.querySelectorAll('.ov').forEach(e=>e.remove());
  const sc=Q.map((_,i)=>score(i)),tot=Q.reduce((a,q)=>a+q.m,0),sum=sc.reduce((a,b)=>a+b,0);
  const att=Q.filter((_,i)=>has(i)).length,ok=sc.filter(x=>x>0).length,bad=sc.filter(x=>x<0).length;
  const secs=[...new Set(Q.map(x=>x.s))];
  const srows=secs.map(s=>{const ix=Q.map((_,i)=>i).filter(i=>Q[i].s==s);return `<tr><td>${CFG.secs[s]}</td><td>${(ix.reduce((a,i)=>a+sc[i],0)).toFixed(2)}</td><td>${ix.reduce((a,i)=>a+Q[i].m,0)}</td></tr>`}).join('');
  const ans=(q,a)=>q.t=='NAT'?(a===''?'—':a):(a.length?[...a].sort().map(j=>LET[j]).join(', '):'—');
  const rev=Q.map((q,i)=>{const correct=q.t=='NAT'?(q.a[0]==q.a[1]?q.a[0]:q.a[0]+' to '+q.a[1]):q.a.map(j=>LET[j]).join(', ');
- return `<div class="rv ${sc[i]>0?'ok':sc[i]<0||has(i)?'bad':''}"><b>Q${i+1}</b> · ${q.t} · <b>${sc[i]>0?'+':''}${+sc[i].toFixed(2)}</b> / ${q.m}<p>${q.q}</p>${q.o?'<ol type=A>'+q.o.map(o=>`<li>${o}</li>`).join('')+'</ol>':''}<p>Your answer: <b>${ans(q,S.ans[i])}</b> &nbsp;|&nbsp; Correct answer: <b>${correct}</b></p><p><i>Solution:</i> ${q.e}</p></div>`}).join('');
- app.innerHTML=`<div class=card><h2>Result — ${nm}</h2><div class=big>${sum.toFixed(2)} / ${tot}</div>
+ return `<div class="rv ${sc[i]>0?'ok':sc[i]<0||has(i)?'bad':''}"><div class=rvh><span><b>Q${i+1}</b> · ${q.t} · <b>${sc[i]>0?'+':''}${+sc[i].toFixed(2)}</b> / ${q.m} · <small>time ${hms(S.qt[i])}</small></span><button class=btn type="button" onclick="openReport(${i})">⚠ Report</button></div><p>${q.q}</p>${q.o?'<ol type=A>'+q.o.map(o=>`<li>${o}</li>`).join('')+'</ol>':''}<p>Your answer: <b>${ans(q,S.ans[i])}</b> &nbsp;|&nbsp; Correct answer: <b>${correct}</b></p><p><i>Solution:</i> ${q.e}</p></div>`}).join('');
+ app.innerHTML=`<div class=card><h2>Result — ${esc(nm)}</h2><div class=big>${sum.toFixed(2)} / ${tot}</div>
  <p>Attempted: <b>${att}</b> · Correct: <b>${ok}</b> · Wrong: <b>${bad}</b> · Not attempted: <b>${Q.length-att}</b> · Accuracy: <b>${att?Math.round(ok/att*100):0}%</b></p>
  <table><tr><th>Section</th><th>Score</th><th>Max</th></tr>${srows}</table>
  <button class="btn pri" onclick="location.reload()">Retake Test</button> <a class=btn href="mock.html" style="text-decoration:none;color:#000;display:inline-block">Back to Mock Tests</a>
  <h3>Detailed Solutions</h3>${rev}</div>`;
  mth();scrollTo(0,0);
 }
-intro();
+
+/* ===== Full screen ===== */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const FS_ON='<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',FS_OFF='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function toggleFS(){
+ try{let p;if(fsEl()){p=(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const e=document.documentElement;p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}if(p&&p.catch)p.catch(()=>{})}catch(x){}}
+function fsSync(){const b=$('#b-fs');if(!b)return;const on=!!fsEl();b.innerHTML=on?FS_ON:FS_OFF;b.title=on?'Exit full screen':'Full screen';b.classList.toggle('on',on)}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsSync));
+
+/* ===== Scientific calculator (own safe expression parser — no eval) ===== */
+const Calc=(()=>{
+ let expr='',ans=0,mem=0,deg=true,fresh=false,placed=false,drag=null;
+ const PI=Math.PI,FNS='asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|ln|log|sqrt|cbrt|exp|abs';
+ const KEYS=[
+  ['deg','DEG','cb-m'],['MC','MC','cb-m'],['MR','MR','cb-m'],['M+','M+','cb-m'],['M-','M−','cb-m'],['C','C','cb-c'],
+  ['sin(','sin','cb-f'],['cos(','cos','cb-f'],['tan(','tan','cb-f'],['(','(','cb-o'],[')',')','cb-o'],['back','⌫','cb-c'],
+  ['asin(','sin⁻¹','cb-f'],['acos(','cos⁻¹','cb-f'],['atan(','tan⁻¹','cb-f'],['^2','x²','cb-f'],['^3','x³','cb-f'],['^','xʸ','cb-f'],
+  ['sinh(','sinh','cb-f'],['cosh(','cosh','cb-f'],['tanh(','tanh','cb-f'],['√(','√','cb-f'],['∛(','∛','cb-f'],['inv','1/x','cb-f'],
+  ['ln(','ln','cb-f'],['log(','log','cb-f'],['exp(','eˣ','cb-f'],['10^(','10ˣ','cb-f'],['!','n!','cb-f'],['abs(','|x|','cb-f'],
+  ['7','7','cb-n'],['8','8','cb-n'],['9','9','cb-n'],['÷','÷','cb-o'],['π','π','cb-f'],['e','e','cb-f'],
+  ['4','4','cb-n'],['5','5','cb-n'],['6','6','cb-n'],['×','×','cb-o'],[' mod ','mod','cb-o'],['Ans','Ans','cb-f'],
+  ['1','1','cb-n'],['2','2','cb-n'],['3','3','cb-n'],['−','−','cb-o'],['neg','±','cb-o'],['%','%','cb-o'],
+  ['0','0','cb-n'],['.','.','cb-n'],['E','EXP','cb-f'],['+','+','cb-o'],['=','=','cb-e cb-w2']
+ ];
+ const norm=s=>s.replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/∛/g,'cbrt');
+ const TOK=new RegExp('\\s*(?:(\\d+\\.?\\d*(?:E[+-]?\\d+)?|\\.\\d+(?:E[+-]?\\d+)?)|('+FNS+')(?=\\s*\\()|(pi|Ans|e|M)|(mod)|([-+*/^!%()]))','y');
+ function tokenize(s){
+  const t=[];TOK.lastIndex=0;
+  while(TOK.lastIndex<s.length){
+   if(/^\s*$/.test(s.slice(TOK.lastIndex)))break;
+   const m=TOK.exec(s);if(!m)throw new Error('syntax');
+   if(m[1]!==undefined)t.push({k:'n',v:parseFloat(m[1])});
+   else if(m[2])t.push({k:'f',v:m[2]});
+   else if(m[3])t.push({k:'c',v:m[3]});
+   else if(m[4])t.push({k:'m',v:'mod'});
+   else t.push({k:'o',v:m[5]});
+  }
+  return t}
+ const snap=v=>Math.abs(v)<1e-15?0:v;
+ const red=a=>((a%360)+360)%360;
+ const sinF=a=>{if(!deg)return snap(Math.sin(a));const r=red(a);if(r%180===0)return 0;if(r===90)return 1;if(r===270)return -1;return snap(Math.sin(r*PI/180))};
+ const cosF=a=>{if(!deg)return snap(Math.cos(a));const r=red(a);if(r===90||r===270)return 0;if(r===0)return 1;if(r===180)return -1;return snap(Math.cos(r*PI/180))};
+ const tanF=a=>{if(!deg){if(Math.abs(Math.cos(a))<1e-15)return NaN;return snap(Math.tan(a))}const r=red(a);if(r%180===0)return 0;if(r===90||r===270)return NaN;return snap(Math.tan(r*PI/180))};
+ const back=x=>deg?x*180/PI:x;
+ const fact=n=>{if(!Number.isInteger(n)||n<0||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+ const FN={sin:sinF,cos:cosF,tan:tanF,
+  asin:x=>Math.abs(x)>1?NaN:back(Math.asin(x)),acos:x=>Math.abs(x)>1?NaN:back(Math.acos(x)),atan:x=>back(Math.atan(x)),
+  sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,ln:x=>x>0?Math.log(x):NaN,log:x=>x>0?Math.log10(x):NaN,
+  sqrt:x=>x>=0?Math.sqrt(x):NaN,cbrt:Math.cbrt,exp:Math.exp,abs:Math.abs};
+ function evaluate(src){
+  let s=norm(src),open=0;
+  for(const c of s){if(c=='(')open++;else if(c==')')open--;if(open<0)throw new Error('syntax')}
+  s+=')'.repeat(open);
+  const T=tokenize(s);let p=0;const peek=()=>T[p],eat=()=>T[p++];
+  const isO=(t,v)=>t&&t.k=='o'&&t.v===v;
+  const starts=t=>t&&(t.k=='n'||t.k=='f'||t.k=='c'||isO(t,'('));
+  function expression(){let v=term();for(;;){const t=peek();if(isO(t,'+')||isO(t,'-')){eat();const r=term();v=t.v=='+'?v+r:v-r}else break}return v}
+  function term(){let v=unary();for(;;){const t=peek();if(!t)break;
+   if(isO(t,'*')||isO(t,'/')){eat();const r=unary();v=t.v=='*'?v*r:v/r}
+   else if(t.k=='m'){eat();const r=unary();v=r===0?NaN:((v%r)+r)%r}
+   else if(starts(t)){v=v*unary()}
+   else break}return v}
+  function unary(){const t=peek();if(isO(t,'-')||isO(t,'+')){eat();const v=unary();return t.v=='-'?-v:v}return power()}
+  function power(){const b=postfix();if(isO(peek(),'^')){eat();return Math.pow(b,unary())}return b}
+  function postfix(){let v=primary();for(;;){const t=peek();if(isO(t,'!')){eat();v=fact(v)}else if(isO(t,'%')){eat();v=v/100}else break}return v}
+  function primary(){const t=eat();if(!t)throw new Error('syntax');
+   if(t.k=='n')return t.v;
+   if(t.k=='c')return t.v=='pi'?PI:t.v=='e'?Math.E:t.v=='Ans'?ans:mem;
+   if(isO(t,'(')){const v=expression();if(!isO(eat(),')'))throw new Error('syntax');return v}
+   if(t.k=='f'){if(!isO(eat(),'('))throw new Error('syntax');const a=expression();if(!isO(eat(),')'))throw new Error('syntax');return FN[t.v](a)}
+   throw new Error('syntax')}
+  const v=expression();if(p<T.length)throw new Error('syntax');return v}
+ function fmt(v){
+  if(!isFinite(v))return 'Math Error';if(v===0)return '0';
+  const a=Math.abs(v);
+  if(Number.isInteger(v)&&a<1e15)return String(v);
+  if(a>=1e12||a<1e-6){const [m,e]=v.toExponential(9).split('e');return m.replace(/\.?0+$/,'')+'E'+e}
+  return String(+v.toPrecision(12))}
+ const $c=id=>document.getElementById(id);
+ function render(){
+  $c('calc-expr').textContent=expr;$c('calc-expr').scrollLeft=1e6;
+  $c('calc-mode').textContent=deg?'DEG':'RAD';$c('calc-mem').textContent=mem!==0?'M':'';
+  const kb=document.querySelector('#calc-g [data-k="deg"]');if(kb)kb.textContent=deg?'DEG':'RAD';
+  if(fresh)return;
+  let r='';if(expr.trim()===''){r='0'}else{try{const v=evaluate(expr);r=isFinite(v)?fmt(v):''}catch(e){r=''}}
+  $c('calc-res').textContent=r}
+ const TRAILOP=/(?:[+−×÷^]| mod )$/;
+ const isBin=k=>['+','−','×','÷','^',' mod '].includes(k);
+ const isPost=k=>['!','%','^2','^3','inv'].includes(k);
+ function equals(){
+  if(expr.trim()==='')return;
+  try{const v=evaluate(expr);if(!isFinite(v))throw new Error('math');ans=v;$c('calc-res').textContent=fmt(v);fresh=true;$c('calc-expr').textContent=expr+' ='}
+  catch(e){$c('calc-res').textContent=e.message=='syntax'?'Syntax Error':'Math Error';fresh=false}}
+ function backspace(){expr=expr.replace(new RegExp('(?:(?:'+FNS+')\\(|√\\(|∛\\(|\\s*mod\\s*|Ans|.)$'),'')}
+ function negate(){
+  const m=/(\d+\.?\d*(?:E[+\-−]?\d+)?|\.\d+|π|e|Ans|M)$/.exec(expr);if(!m){expr='−('+expr+')';return}
+  const st=expr.length-m[0].length;
+  if(expr[st-1]=='−'&&(st-1==0||/[+−×÷^(]|mod\s*$/.test(expr[st-2])))expr=expr.slice(0,st-1)+expr.slice(st);
+  else expr=expr.slice(0,st)+'−'+expr.slice(st)}
+ function press(k){
+  if(k=='deg'){deg=!deg;render();return}
+  if(k=='MC'){mem=0;render();return}
+  if(k=='MR'){k='M'}
+  if(k=='M+'||k=='M-'){let v;try{v=expr.trim()===''?ans:evaluate(expr)}catch(e){return}if(!isFinite(v))return;mem+=k=='M+'?v:-v;render();return}
+  if(k=='C'){expr='';fresh=false;$c('calc-res').textContent='0';render();return}
+  if(k=='='){equals();render0();return}
+  if(fresh){
+   if(k=='back'){fresh=false}
+   else if(isBin(k)||isPost(k)||k=='neg'){expr='Ans';fresh=false}
+   else{expr='';fresh=false}
+  }
+  if(k=='back')backspace();
+  else if(k=='neg'){if(expr==='')expr='−';else negate()}
+  else if(k=='inv')expr+='^(−1)';
+  else if(k=='E'){const m=/(\d+\.?\d*(?:E[+\-−]?\d*)?|\.\d+)$/.exec(expr);if(m&&m[0].indexOf('E')<0)expr+='E'}
+  else{
+   if(expr===''&&isBin(k)&&k!='−'&&k!='+')expr='Ans';
+   if(isBin(k)&&k!='−'&&TRAILOP.test(expr))expr=expr.replace(TRAILOP,'');
+   if(k=='10^('&&/(?:[\d.)πeM]|Ans)$/.test(expr))expr+='×';
+   if(k=='.'&&(/[0-9.]*$/.exec(expr)[0].indexOf('.')>=0||/E[+\-−]?\d*$/.test(expr))){render();return}
+   expr+=k}
+  render()}
+ function render0(){/* after '=' keep the result line the evaluation produced */$c('calc-expr').scrollLeft=1e6;$c('calc-mode').textContent=deg?'DEG':'RAD';$c('calc-mem').textContent=mem!==0?'M':''}
+ function place(){
+  const el=$c('calc'),w=el.offsetWidth||344,h=el.offsetHeight||520;
+  let l=parseInt(el.style.left),t=parseInt(el.style.top);
+  if(!placed||isNaN(l)||isNaN(t)){l=Math.max(8,innerWidth-w-20);t=76;placed=true}
+  l=Math.min(Math.max(0,l),Math.max(0,innerWidth-w));t=Math.min(Math.max(0,t),Math.max(0,innerHeight-Math.min(h,innerHeight)));
+  el.style.left=l+'px';el.style.top=t+'px'}
+ function open(){const el=$c('calc');if(!CALC)return;el.hidden=false;place();const b=$c('b-calc');if(b)b.classList.add('on');el.focus({preventScroll:true})}
+ function close(){const el=$c('calc');if(!el)return;el.hidden=true;const b=$c('b-calc');if(b)b.classList.remove('on')}
+ function toggle(){$c('calc').hidden?open():close()}
+ function init(){
+  const g=$c('calc-g');
+  g.innerHTML=KEYS.map(k=>`<button type="button" tabindex="-1" class="${k[2]}" data-k="${k[0].replace(/"/g,'&quot;')}">${k[1]}</button>`).join('');
+  g.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){press(b.getAttribute('data-k'));$c('calc').focus({preventScroll:true})}});
+  $c('calc-x').onclick=close;
+  const el=$c('calc'),hd=$c('calc-drag');
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(matchMedia('(max-width:600px)').matches)return;drag={dx:e.clientX-el.offsetLeft,dy:e.clientY-el.offsetTop};hd.setPointerCapture(e.pointerId)});
+  hd.addEventListener('pointermove',e=>{if(!drag)return;el.style.left=Math.min(Math.max(0,e.clientX-drag.dx),Math.max(0,innerWidth-el.offsetWidth))+'px';el.style.top=Math.min(Math.max(0,e.clientY-drag.dy),Math.max(0,innerHeight-60))+'px'});
+  const end=e=>{drag=null;try{hd.releasePointerCapture(e.pointerId)}catch(x){}};hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+  addEventListener('resize',()=>{if(!el.hidden)place()});
+  el.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   const k=e.key;let a=null;
+   if(/^[0-9.]$/.test(k))a=k;else if(k=='+')a='+';else if(k=='-')a='−';else if(k=='*')a='×';else if(k=='/')a='÷';else if(k=='^')a='^';
+   else if(k=='('||k==')'||k=='!'||k=='%')a=k;else if(k=='Enter'||k=='=')a='=';else if(k=='Backspace')a='back';else if(k=='Delete'||k=='c'||k=='C')a='C';
+   else if(k=='Escape'){e.preventDefault();e.stopPropagation();close();return}
+   else if(k==' '){e.preventDefault();return}
+   if(a!==null){e.preventDefault();press(a)}});
+  el.addEventListener('keyup',e=>{if(e.key==' ')e.preventDefault()});
+  render()}
+ return{init,open,close,toggle,_eval:evaluate,_fmt:fmt,_press:press,_setDeg:v=>{deg=v},_state:()=>({expr,res:document.getElementById('calc-res').textContent})}
+})();
+
+/* ===== Report a question ===== */
+const REASONS=['Question statement is wrong or incomplete','Option(s) are wrong or missing','The marked correct answer is wrong','The solution / explanation is wrong','Math or image is not displaying properly','Other'];
+function plain(h){return String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim()}
+/* resize + compress a screenshot to a small JPEG data-URL (keeps the Firestore document tiny) */
+function shrink(file){
+ return new Promise((res,rej)=>{
+  if(!/^image\//.test(file.type))return rej(new Error('Please choose an image file.'));
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{
+   try{let sc=Math.min(1,1100/Math.max(im.width,im.height)),q=.72,out='';
+    for(let k=0;k<7;k++){
+     const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+     out=c.toDataURL('image/jpeg',q);if(out.length<=450000)break;q=Math.max(.4,q-.08);sc*=.85}
+    URL.revokeObjectURL(u);out.length<=550000?res(out):rej(new Error('That image is too large. Please crop it and try again.'))}
+   catch(e){URL.revokeObjectURL(u);rej(new Error('Could not read that image.'))}};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Could not read that image.'))};im.src=u})}
+function openReport(i){
+ const q=Q[i];let img='',busy=false;
+ mkModal('rp',`<h3>Report Question ${i+1}</h3><p class=rp-sub>${esc(CFG.title)} · ${esc(CFG.secs[q.s]||'')}</p>
+ <label class=rpl for=rp-r>What is wrong?</label><select id=rp-r><option value="">Select a reason…</option>${REASONS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
+ <label class=rpl for=rp-m>Details <small style="font-weight:400">(optional, required for “Other”)</small></label><textarea id=rp-m maxlength=500 placeholder="Tell us what is wrong, for example: option B should be …"></textarea><div class=rp-cc id=rp-cc>0 / 500</div>
+ <label class=rpl>Screenshot <small style="font-weight:400">(optional)</small></label>
+ <div class=rp-drop id=rp-drop><input type=file id=rp-f accept="image/*" hidden><button class=btn type="button" id=rp-pick>Choose image</button><span>or paste (Ctrl+V) / drop a screenshot here</span></div>
+ <div class=rp-prev id=rp-prev><img id=rp-img alt="Screenshot preview"><button class=btn type="button" id=rp-rm>Remove</button></div>
+ <div class=rp-auth id=rp-auth>Checking sign-in…</div><div class=rp-err id=rp-err role=alert></div>
+ <div class=rp-act><button class=btn type="button" id=rp-cancel>Cancel</button><button class=go type="button" id=rp-send disabled>Send Report</button></div>`,'rpf',true);
+ const E=id=>document.getElementById(id);let U=null,ready=false,cfgOk=!!(window.ESFB&&ESFB.configured());
+ const err=m=>{const x=E('rp-err');if(x)x.textContent=m||''};
+ const upd=()=>{const s=E('rp-send'),r=E('rp-r');if(s&&r)s.disabled=busy||!(ready&&U&&r.value)};
+ const authUI=()=>{const a=E('rp-auth');if(!a)return;
+  if(!window.ESFB||!cfgOk){a.innerHTML='Reporting is not set up on this site yet.';ready=false;upd();return}
+  if(!ready){a.textContent='Checking sign-in…';return}
+  if(U)a.innerHTML='Reporting as <b>'+esc(U.displayName||U.email||'your account')+'</b>'+(U.email&&U.displayName?' ('+esc(U.email)+')':'');
+  else{a.innerHTML='Sign in with Google to send a report (this keeps spam out). &nbsp;<button class="btn pri" type="button" id="rp-in">Sign in with Google</button>';
+   E('rp-in').onclick=()=>{E('rp-in').disabled=true;err('');ESFB.signIn().then(u=>{U=u;authUI();upd()}).catch(e=>{err(e&&e.code=='auth/popup-blocked'?'Your browser blocked the sign-in pop-up. Allow pop-ups for this site and try again.':e&&e.code=='auth/popup-closed-by-user'?'':'Sign-in failed. Please try again.');authUI()})}}
+  upd()};
+ if(cfgOk){ESFB.ready().then(u=>{U=u;ready=true;authUI()}).catch(()=>{ready=false;const a=E('rp-auth');if(a)a.innerHTML='Could not reach the report service. Check your internet connection and try again.'})}else authUI();
+ const setImg=async f=>{err('');try{img=await shrink(f);E('rp-img').src=img;E('rp-prev').style.display='block'}catch(e){img='';E('rp-prev').style.display='none';err(e.message||'Could not use that image.')}};
+ E('rp-r').onchange=upd;
+ E('rp-m').oninput=e=>{E('rp-cc').textContent=e.target.value.length+' / 500'};
+ E('rp-pick').onclick=()=>E('rp-f').click();
+ E('rp-f').onchange=e=>{if(e.target.files[0])setImg(e.target.files[0]);e.target.value=''};
+ E('rp-rm').onclick=()=>{img='';E('rp-prev').style.display='none'};
+ const dz=E('rp-drop');
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dz')});dz.addEventListener('dragleave',()=>dz.classList.remove('dz'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dz');const fl=e.dataTransfer&&e.dataTransfer.files[0];if(fl)setImg(fl)});
+ E('ov-rp').addEventListener('paste',e=>{const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type&&x.type.indexOf('image/')==0);if(it){e.preventDefault();const fl=it.getAsFile();if(fl)setImg(fl)}});
+ E('rp-cancel').onclick=()=>closeModal('rp');
+ E('rp-send').onclick=async()=>{
+  const reason=E('rp-r').value,msg=E('rp-m').value.trim();err('');
+  if(!reason){err('Please choose a reason.');return}
+  if(reason=='Other'&&!msg){err('Please describe the problem in the details box.');return}
+  if(!U){err('Please sign in first.');return}
+  busy=true;upd();E('rp-send').textContent='Sending…';
+  try{
+   await ESFB.addReport({testId:String(TID).slice(0,80),testTitle:String(CFG.title||'').slice(0,200),exam:String(EXID||'').slice(0,40),qNo:i+1,section:String(CFG.secs[q.s]||'').slice(0,80),qType:q.t,
+    qText:plain(q.q).slice(0,3000),reason:reason,message:msg.slice(0,500),image:img,uid:U.uid,name:String(U.displayName||'').slice(0,100),email:String(U.email||'').slice(0,120),status:'open',page:location.pathname.slice(-120)});
+   E('rp-auth').innerHTML='<span class=rp-ok>✔ Report sent. Thank you — we will fix it.</span>';E('rp-send').textContent='Sent';
+   setTimeout(()=>closeModal('rp'),1600)}
+  catch(e){busy=false;E('rp-send').textContent='Send Report';upd();
+   err(e&&e.message=='TIMEOUT'?'The network is slow, so we could not confirm that the report was sent. Please check your internet and try again.':e&&e.code=='permission-denied'?'The report was not accepted (permission denied). Please sign in again and retry.':'Could not send the report. Please try again.')}};
+ E('rp-r').focus()}
+
+/* ===== Wire the top bar ===== */
+(function(){
+ if(CALC){const b=$('#b-calc');b.hidden=false;b.onclick=()=>Calc.toggle()}
+ Calc.init();
+ $('#b-rep').onclick=()=>{if(S&&S.run)openReport(S.i)};
+ $('#b-ins').onclick=showInstr;
+ $('#b-pal').onclick=()=>{palHidden=!palHidden;const w=$('.wrap');if(w)w.classList.toggle('nopal',palHidden);$('#b-pal').classList.toggle('on',palHidden)};
+ if(document.fullscreenEnabled||document.webkitFullscreenEnabled){const b=$('#b-fs');b.hidden=false;b.onclick=toggleFS;fsSync()}
+})();
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+document.addEventListener('DOMContentLoaded',boot);
 </script>
 <script src="nav.js" data-part="nav"></script>
 </body></html>

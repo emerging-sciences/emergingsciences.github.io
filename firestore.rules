@@ -57,5 +57,24 @@ service cloud.firestore {
       allow update: if request.auth != null && request.auth.uid == uid
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
     }
+    // ---- Mock-test "Report question" (test.html). Students (signed in) can only CREATE a report;
+    //      only the owner (isAdmin) can read, mark resolved or delete them (reports.html). ----
+    match /mockReports/{reportId} {
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['testId','testTitle','exam','qNo','section','qType','qText','reason','message','image','uid','name','email','ts','status','page'])
+                    && request.resource.data.keys().hasAll(['testId','qNo','reason','uid','ts','status'])
+                    && request.resource.data.status == 'open'
+                    && request.resource.data.ts == request.time
+                    && request.resource.data.testId is string && request.resource.data.testId.size() <= 80
+                    && request.resource.data.qNo is int && request.resource.data.qNo >= 1 && request.resource.data.qNo <= 500
+                    && request.resource.data.reason is string && request.resource.data.reason.size() > 0 && request.resource.data.reason.size() <= 80
+                    && request.resource.data.get('message', '') is string && request.resource.data.get('message', '').size() <= 600
+                    && request.resource.data.get('qText', '') is string && request.resource.data.get('qText', '').size() <= 3000
+                    && request.resource.data.get('testTitle', '') is string && request.resource.data.get('testTitle', '').size() <= 200
+                    && request.resource.data.get('image', '') is string && request.resource.data.get('image', '').size() <= 600000;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin();
+    }
   }
 }

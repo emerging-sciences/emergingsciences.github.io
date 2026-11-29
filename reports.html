@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mock Reports — Emerging Sciences</title>
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--gold:#d4af37;--bg:#000;--card:#0d0f17;--line:#262a3a;--tx:#e8eaf2;--mut:#8b92ab;--g:#2e9b3e;--r:#d9381e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Segoe UI,Arial,sans-serif;line-height:1.5}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:3px solid var(--gold);background:#06070d;flex-wrap:wrap}
+header img{height:38px;border-radius:6px}header b{color:var(--gold);font-size:18px}.sp{flex:1}
+a{color:#7db4ff}
+.btn{border:1px solid #3a4160;background:#161a28;color:var(--tx);border-radius:6px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1f2540}.btn.pri{background:#1f6fd1;border-color:#1f6fd1}.btn.ok{background:#1d5c29;border-color:#2e9b3e}.btn.del{border-color:#7a2e2e;color:#ff9d8f}
+main{max-width:980px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#111423;color:var(--tx);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}.tab.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--mut)}.msg.bad{border-color:#7a2e2e;color:#ffb4a8}
+.rep{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--r);border-radius:10px;padding:14px 16px;margin:12px 0}.rep.done{border-left-color:var(--g);opacity:.8}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.ttl{font-weight:700}.sub{color:var(--mut);font-size:12.5px}
+.tag{display:inline-block;background:#2a2410;color:var(--gold);border:1px solid #5b4d17;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:6px 0}
+.txt{white-space:pre-wrap;word-break:break-word;margin:6px 0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
+.q{white-space:pre-wrap;word-break:break-word;background:#fff;color:#111;border-radius:6px;padding:10px 12px;margin-top:6px;font-size:15px}
+.shot{max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:6px;margin-top:8px;cursor:zoom-in;display:block}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.zoom{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:12px}.zoom img{max-width:100%;max-height:100%;border-radius:6px}
+</style></head><body>
+<header><img src="logo-icon.png" alt=""><b>Emerging Sciences</b><span style="color:var(--mut)">| Mock question reports (owner only)</span><span class="sp"></span><span id="who" class="sub"></span><button class="btn" id="auth" type="button" hidden></button><a class="btn" href="mock.html" style="text-decoration:none">Mock page</a></header>
+<main>
+ <div class="bar" id="bar" hidden>
+  <button class="tab on" data-f="open" type="button">Open <span id="c-open"></span></button>
+  <button class="tab" data-f="resolved" type="button">Resolved <span id="c-res"></span></button>
+  <button class="tab" data-f="all" type="button">All <span id="c-all"></span></button>
+ </div>
+ <div id="list"><div class="msg">Loading…</div></div>
+</main>
+<script src="es-firebase.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],filter='open',unsub=null,me=null;
+const list=$('#list');
+const imgOk=s=>typeof s==='string'&&s.length>30&&s.length<700000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+const when=r=>{try{const d=r.ts&&r.ts.toDate?r.ts.toDate():null;return d?d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'just now'}catch(e){return ''}};
+function say(html,bad){list.innerHTML='<div class="msg'+(bad?' bad':'')+'">'+html+'</div>'}
+
+function render(){
+ const open=rows.filter(r=>r.status!=='resolved'),res=rows.filter(r=>r.status==='resolved');
+ $('#c-open').textContent='('+open.length+')';$('#c-res').textContent='('+res.length+')';$('#c-all').textContent='('+rows.length+')';
+ const show=filter=='open'?open:filter=='resolved'?res:rows;
+ if(!show.length){say(filter=='open'?'No open reports. 🎉':'Nothing here yet.');return}
+ list.innerHTML='';
+ show.forEach(r=>{
+  const d=document.createElement('div');d.className='rep'+(r.status==='resolved'?' done':'');
+  const top=document.createElement('div');top.className='top';
+  const l=document.createElement('div');
+  const t=document.createElement('div');t.className='ttl';t.textContent=(r.testTitle||r.testId||'Unknown test')+'  ·  Q'+r.qNo+(r.section?'  ·  '+r.section:'');
+  const s=document.createElement('div');s.className='sub';s.textContent=[r.name,r.email].filter(Boolean).join(' · ')+(r.name||r.email?'  ·  ':'')+when(r)+'  ·  '+r.testId;
+  l.append(t,s);top.append(l);d.append(top);
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=r.reason||'';d.append(tag);
+  if(r.message){const m=document.createElement('div');m.className='txt';m.textContent=r.message;d.append(m)}
+  if(imgOk(r.image)){const im=document.createElement('img');im.className='shot';im.alt='Screenshot sent with the report';im.src=r.image;im.onclick=()=>{const z=document.createElement('div');z.className='zoom';const i2=document.createElement('img');i2.src=r.image;z.append(i2);z.onclick=()=>z.remove();document.body.append(z)};d.append(im)}
+  if(r.qText){const dt=document.createElement('details');const sm=document.createElement('summary');sm.textContent='Question text as the student saw it';const q=document.createElement('div');q.className='q';q.textContent=r.qText;dt.append(sm,q);d.append(dt);
+   dt.addEventListener('toggle',()=>{if(dt.open&&window.renderMathInElement)renderMathInElement(q,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})},{once:true})}
+  const a=document.createElement('div');a.className='act';
+  const op=document.createElement('a');op.className='btn';op.style.textDecoration='none';op.textContent='Open this mock';op.href='test.html?t='+encodeURIComponent(r.testId||'');op.target='_blank';op.rel='noopener';
+  const rs=document.createElement('button');rs.type='button';rs.className='btn '+(r.status==='resolved'?'':'ok');rs.textContent=r.status==='resolved'?'Re-open':'Mark resolved';
+  rs.onclick=()=>{rs.disabled=true;ESFB.db().collection(ESFB.COLL).doc(r.id).update({status:r.status==='resolved'?'open':'resolved'}).catch(()=>{rs.disabled=false;alert('Could not update. Check your connection.')})};
+  const dl=document.createElement('button');dl.type='button';dl.className='btn del';dl.textContent='Delete';
+  dl.onclick=()=>{if(!confirm('Delete this report permanently?'))return;dl.disabled=true;ESFB.db().collection(ESFB.COLL).doc(r.id).delete().catch(()=>{dl.disabled=false;alert('Could not delete. Check your connection.')})};
+  a.append(op,rs,dl);d.append(a);list.append(d)});
+}
+function listen(){
+ if(unsub){unsub();unsub=null}
+ unsub=ESFB.db().collection(ESFB.COLL).orderBy('ts','desc').limit(300).onSnapshot(snap=>{
+  rows=snap.docs.map(d=>Object.assign({id:d.id},d.data({serverTimestamps:'estimate'})));$('#bar').hidden=false;render()},
+ err=>{$('#bar').hidden=true;
+  if(err&&err.code==='permission-denied')say('<b>This page is only for the site owner.</b><br>You are signed in as <b>'+esc(me&&(me.email||me.displayName))+'</b> (UID <code>'+esc(me&&me.uid)+'</code>). Your UID must be the one listed in <code>isAdminUid</code> in the Firestore rules, and the rules containing <code>mockReports</code> must be published.',true);
+  else say('Could not load the reports. Check your internet connection and reload.',true)})}
+function authUI(u){
+ me=u;const b=$('#auth');b.hidden=false;
+ if(u){$('#who').textContent=u.email||u.displayName||'';b.textContent='Sign out';b.onclick=()=>ESFB.signOut().then(()=>{rows=[];if(unsub){unsub();unsub=null}$('#bar').hidden=true;$('#who').textContent=''})}
+ else{$('#who').textContent='';b.textContent='Sign in with Google';b.onclick=()=>ESFB.signIn().catch(e=>{if(!e||e.code!=='auth/popup-closed-by-user')alert('Sign-in failed. Allow pop-ups for this site and try again.')})}
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.f;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));render()});
+(function(){
+ if(!window.ESFB||!ESFB.configured()){say('<b>Firebase is not set up yet.</b> Open <code>es-firebase.js</code> and paste your <code>firebaseConfig</code> (the same one used in comments.js) into <code>CONFIG</code>, then upload it to the repo.',true);return}
+ ESFB.ready().then(u=>{
+  authUI(u);
+  if(u)listen();else say('Sign in with the owner Google account to see the reports.');
+  ESFB.onAuth(x=>{if((x&&x.uid)!==(me&&me.uid)){authUI(x);if(x)listen();else say('Sign in with the owner Google account to see the reports.')}})
+ }).catch(()=>say('Could not load the Firebase service. Check your internet connection and reload.',true))
+})();
+</script>
+</body></html>
