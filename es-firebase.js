@@ -13,7 +13,7 @@
   'use strict';
 
   var CONFIG = {
-    apiKey: "AIzaSyBNnO1fVE_q1RcSu4kfGDdbevZ-bBe_M38",
+     apiKey: "AIzaSyBNnO1fVE_q1RcSu4kfGDdbevZ-bBe_M38",
   authDomain: "emerging-sciences-msc.firebaseapp.com",
   projectId: "emerging-sciences-msc",
   storageBucket: "emerging-sciences-msc.firebasestorage.app",
