@@ -13,14 +13,13 @@
   'use strict';
 
   var CONFIG = {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
-  };
-
+    apiKey: "AIzaSyBNnO1fVE_q1RcSu4kfGDdbevZ-bBe_M38",
+  authDomain: "emerging-sciences-msc.firebaseapp.com",
+  projectId: "emerging-sciences-msc",
+  storageBucket: "emerging-sciences-msc.firebasestorage.app",
+  messagingSenderId: "948669837260",
+  appId: "1:948669837260:web:ea42ca7c4af42853dab769"
+};
   var VER = '10.12.2';
   var BASE = 'https://www.gstatic.com/firebasejs/' + VER + '/';
   var COLL = 'mockReports';
