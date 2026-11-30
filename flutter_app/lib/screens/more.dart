@@ -140,6 +140,7 @@ class MoreScreen extends StatelessWidget {
                 const SectionLabel('Tools'),
                 PickRow(icon: '⏱️', title: 'Focus mode', lines: const ['Study timer'], onTap: () => openSitePage(context, 'Focus mode', 'focus.html')),
                 PickRow(icon: '💬', title: 'Doubts', lines: const ['Ask a question'], onTap: () => openSitePage(context, 'Doubts', 'doubts.html')),
+                PickRow(icon: '📘', title: 'Short Notes', lines: const ['Revision notes, free if you cannot afford'], onTap: () => openSitePage(context, 'Short Notes', 'notes.html')),
                 PickRow(icon: '❤️', title: 'Support', lines: const ['Help keep everything free'], onTap: () => openSitePage(context, 'Support', 'support.html')),
                 const SectionLabel('🔖 Saved'),
                 if (savedLectures.isEmpty && savedMaterial.isEmpty) Padding(padding: EdgeInsets.only(bottom: 10), child: Text('Nothing saved yet.', style: kBody)),

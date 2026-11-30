@@ -17,7 +17,7 @@ window.ES_NOTES = {
   // The private Google Form that receives every order / request (it fills your Google Sheet).
   // Paste the "Get pre-filled link" URL here — NOTES-SETUP.md, step 2 explains how, in 3 minutes.
   form: {
-    prefillLink: "https://docs.google.com/forms/d/e/1FAIpQLSd7aXT4KWDr67lzxgolEKQxsIYxFJZDbD8kqQUtXNbk_XsxsQ/viewform?usp=pp_url&entry.1830335982=oid&entry.1041209754=namw&entry.1921146991=email&entry.1025202451=contact&entry.1371303597=item&entry.748323557=plan&entry.1381720820=pay&entry.1543202437=utr&entry.2022629464=income&entry.150680465=details"
+    prefillLink: ""
   },
 
   // Free / pay-what-you-can requests. Set open:false when this month's free copies are finished, then back to true.
