@@ -1,4 +1,4 @@
-const CACHE = "emerging-sciences-v14";
+const CACHE = "emerging-sciences-v15";
 
 // Core pages and assets to keep available offline
 const CORE = [
@@ -13,6 +13,7 @@ const CORE = [
   "./mock.html",
   "./test.html",
   "./mocks.js",
+  "./es-firebase.js",
   "./support.html",
   "./support-data.js",
   "./nav.js",

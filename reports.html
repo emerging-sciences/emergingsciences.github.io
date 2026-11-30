@@ -71,7 +71,30 @@ function render(){
   rs.onclick=()=>{rs.disabled=true;ESFB.db().collection(ESFB.COLL).doc(r.id).update({status:r.status==='resolved'?'open':'resolved'}).catch(()=>{rs.disabled=false;alert('Could not update. Check your connection.')})};
   const dl=document.createElement('button');dl.type='button';dl.className='btn del';dl.textContent='Delete';
   dl.onclick=()=>{if(!confirm('Delete this report permanently?'))return;dl.disabled=true;ESFB.db().collection(ESFB.COLL).doc(r.id).delete().catch(()=>{dl.disabled=false;alert('Could not delete. Check your connection.')})};
-  a.append(op,rs,dl);d.append(a);list.append(d)});
+  a.append(op,rs,dl);d.append(a);
+  /* ---- reply to the student by Gmail (opens a ready draft; you read it and press Send) ---- */
+  const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email||'')?r.email:'';
+  const rw=document.createElement('div');rw.className='act';
+  const lb=document.createElement('span');lb.className='sub';lb.textContent='Reply to student:';rw.append(lb);
+  [['fixed','✔ Fixed'],['looking','Looking into it'],['correct','Question is correct']].forEach(([k,t])=>{
+   const l=document.createElement('a');l.className='btn';l.style.textDecoration='none';l.textContent=t;
+   if(em){l.href=gmailUrl(r,em,k);l.target='_blank';l.rel='noopener';l.onclick=()=>{ESFB.db().collection(ESFB.COLL).doc(r.id).update({replied:k}).catch(()=>{})}}
+   else{l.style.opacity='.4';l.title='This report has no email address';l.setAttribute('aria-disabled','true')}
+   rw.append(l)});
+  if(r.replied){const tg=document.createElement('span');tg.className='tag';tg.style.margin='0';tg.textContent='Replied: '+(REPLIED[r.replied]||r.replied);rw.append(tg)}
+  d.append(rw);list.append(d)});
+}
+const OWNER_NAME='Piyush Agarwal';
+const REPLIED={fixed:'Fixed',looking:'Looking into it',correct:'Question is correct'};
+function gmailUrl(r,to,kind){
+ const first=String(r.name||'').trim().split(/\s+/)[0]||'',hi='Hi'+(first?' '+first:'')+',';
+ const q='Question '+r.qNo+' of "'+(r.testTitle||r.testId||'the mock')+'"',sign='\n\n— '+OWNER_NAME+'\nEmerging Sciences';
+ const B={
+  fixed:hi+'\n\nThank you for reporting '+q+'. Aapne sahi pakda — maine ise theek kar diya hai. Mock dobara khologe to updated question dikhega.\n\nAise hi help karte rehna. All the best for your preparation!'+sign,
+  looking:hi+'\n\nThank you for reporting '+q+'. Maine aapki report dekh li hai aur question check kar raha hoon. Jaldi hi update kar dunga.\n\nAll the best for your preparation!'+sign,
+  correct:hi+'\n\nThank you for reporting '+q+'. Maine ise dobara check kiya aur mere hisaab se question sahi hai.\n\n[Yahan 1-2 line me explanation likho]\n\nAgar phir bhi lage ki kuch galat hai to bata dena.'+sign};
+ const su='Re: Your report — Q'+r.qNo+', '+(r.testTitle||r.testId||'Mock test');
+ return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(B[kind]);
 }
 function listen(){
  if(unsub){unsub();unsub=null}
