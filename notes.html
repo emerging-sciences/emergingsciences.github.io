@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Short Notes for IIT JAM Mathematics — Emerging Sciences</title>
+<meta name="description" content="One-shot revision notes for IIT JAM Mathematics. Lectures, study material and mock tests stay free; these notes are free for any student who cannot afford them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06070d">
+<script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
+(function(){try{var t=localStorage.getItem('es_theme');if(t!=='light'&&t!=='dark')t='dark';
+document.documentElement.setAttribute('data-theme',t);
+if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#F7F8FC')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emerging Sciences">
+<meta property="og:title" content="Short Notes for IIT JAM Mathematics — Emerging Sciences">
+<meta property="og:description" content="One-shot revision notes for IIT JAM Mathematics. Free for any student who cannot afford them.">
+<meta property="og:url" content="https://emerging-sciences.github.io/emergingsciences.github.io/notes.html">
+<meta property="og:image" content="https://emerging-sciences.github.io/emergingsciences.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  .nt{max-width:860px;margin:0 auto;padding:26px 16px calc(120px + env(safe-area-inset-bottom,0px));color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6}
+  .nt h1,.nt h2,.nt h3{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--text);margin:0}
+  .nt h1{font-size:30px;line-height:1.15;margin-bottom:8px}
+  .nt h2{font-size:20px;margin:30px 0 12px}
+  .nt h3{font-size:17px;line-height:1.3}
+  .nt a{color:var(--blue)}
+  .nt .lead{color:var(--text2);margin:0 0 16px;font-size:15.5px}
+  .nt .card{background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:18px}
+
+  /* hero */
+  .nt-hero{background:linear-gradient(135deg,var(--blue-light),transparent 70%),var(--surface);border:1px solid var(--blue-mid);border-radius:20px;padding:22px 20px}
+  .nt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .nt-chips span{font-size:12.5px;font-weight:600;border:1px solid var(--blue-mid);background:var(--blue-light);color:var(--blue);border-radius:99px;padding:5px 12px}
+  .nt-soon{margin-top:14px;border:1px dashed var(--border-strong);border-radius:12px;padding:10px 14px;color:var(--text2);font-size:14px}
+
+  /* products */
+  .nt-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:720px){.nt-grid{grid-template-columns:1fr 1fr}}
+  .nt-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border-strong);border-radius:18px;overflow:hidden}
+  .nt-prev{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;aspect-ratio:900/700;overflow:hidden}
+  .nt-prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .nt-prev .nt-zoom{position:absolute;right:10px;top:10px;background:rgba(10,12,24,.82);color:#fff;font:600 12px 'Inter',sans-serif;border-radius:99px;padding:5px 11px}
+  .nt-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .nt-sub{color:var(--text2);font-size:13.5px;margin:-4px 0 0}
+  .nt-tp{margin:0;padding-left:18px;color:var(--text2);font-size:14px}
+  .nt-tp li{margin:3px 0}
+  .nt-pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .nt-pr .p{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:13px;color:var(--text2)}
+  .nt-pr .p b{font:700 18px 'Space Grotesk',sans-serif;color:var(--text);margin-right:4px}
+  .nt-pr .fr{font-size:13px;font-weight:600;color:var(--green)}
+  html[data-theme="light"] .nt-pr .fr{color:#15803d}
+  .nt-act{margin-top:auto;padding-top:4px}
+
+  /* buttons + inputs */
+  .nt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue-dark);color:#fff!important;border:0;border-radius:12px;padding:12px 18px;font:600 15px 'Inter',sans-serif;text-decoration:none;cursor:pointer;min-height:46px}
+  .nt-btn:hover{filter:brightness(1.1)}
+  .nt-btn.alt{background:var(--surface2);color:var(--text)!important;border:1px solid var(--border-strong)}
+  .nt-btn.full{width:100%}
+  .nt-btn[disabled]{opacity:.55;cursor:not-allowed;filter:none}
+  .nt-in,.nt-sel,.nt-ta{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);font:15px 'Inter',sans-serif;box-sizing:border-box}
+  .nt-ta{min-height:84px;resize:vertical}
+  .nt-in:focus,.nt-sel:focus,.nt-ta:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .nt-lab{display:block;font-size:13.5px;font-weight:500;color:var(--text);margin:14px 0 6px}
+  .nt-lab small{color:var(--text3);font-weight:400}
+  .nt-err{color:#f87171;font-size:13.5px;margin-top:6px;min-height:1px}
+  html[data-theme="light"] .nt-err{color:#dc2626}
+
+  /* steps / how it works */
+  .nt-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:620px){.nt-how{grid-template-columns:1fr}}
+  .nt-how div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .nt-how b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--blue-light);color:var(--blue);align-items:center;justify-content:center;font:700 14px 'Space Grotesk',sans-serif;margin-bottom:6px}
+  .nt-how p{margin:0;color:var(--text2);font-size:14px}
+
+  .nt-warn{border-color:rgba(251,191,36,.5)!important;background:rgba(251,191,36,.08)!important;color:#f3e3b3;font-size:14px}
+  html[data-theme="light"] .nt-warn{border-color:rgba(180,120,0,.45)!important;background:rgba(251,191,36,.16)!important;color:#6b4a00}
+  .nt details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .nt summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  .nt details p{margin:8px 0 0;color:var(--text2);font-size:14px}
+  .nt-mine{font-size:14px;color:var(--text2)}
+  .nt-mine div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+  .nt-mine code{font-family:'Space Grotesk',monospace;color:var(--text)}
+
+  /* dialog */
+  .nt-ov{position:fixed;inset:0;z-index:10000;background:rgba(2,3,8,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  @media(min-width:640px){.nt-ov{align-items:center;padding:20px}}
+  .nt-dlg{background:var(--surface);color:var(--text);width:100%;max-width:520px;max-height:94vh;max-height:94dvh;overflow:auto;border:1px solid var(--border-strong);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-overflow-scrolling:touch}
+  @media(min-width:640px){.nt-dlg{border-radius:22px}}
+  .nt-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .nt-dh h3{font:700 19px 'Space Grotesk',sans-serif;margin:0}
+  .nt-x{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;width:36px;height:36px;font-size:18px;line-height:1;cursor:pointer;flex:0 0 36px}
+  .nt-st{font-size:12.5px;color:var(--text3);margin-bottom:10px}
+  .nt-pill{display:block;border:1.5px solid var(--border-strong);border-radius:14px;padding:13px 14px;margin:10px 0;cursor:pointer;background:var(--bg)}
+  .nt-pill input{margin-right:10px;accent-color:#4F8CFF;transform:scale(1.15)}
+  .nt-pill b{font:700 16px 'Space Grotesk',sans-serif}
+  .nt-pill span{display:block;color:var(--text2);font-size:13.5px;margin:2px 0 0 28px}
+  .nt-pill.on{border-color:var(--blue);background:var(--blue-light)}
+  .nt-pill.off{opacity:.55;cursor:not-allowed}
+  .nt-row{display:flex;gap:10px;margin-top:18px}
+  .nt-row .nt-btn{flex:1}
+  .nt-amt{text-align:center;background:var(--surface2);border-radius:14px;padding:14px;margin:8px 0}
+  .nt-amt b{display:block;font:700 34px 'Space Grotesk',sans-serif}
+  .nt-amt small{color:var(--text2)}
+  .nt-code{font:600 16px 'Space Grotesk',monospace;background:var(--bg);border:1px dashed var(--border-strong);border-radius:10px;padding:8px 12px;display:inline-block;margin:4px 6px 4px 0;word-break:break-all}
+  .nt-qr{display:block;width:210px;max-width:70%;margin:12px auto;background:#fff;border-radius:12px;padding:8px}
+  .nt-qr svg{display:block;width:100%;height:auto}
+  .nt-ok{width:60px;height:60px;border-radius:50%;background:rgba(52,211,153,.16);color:#34D399;display:flex;align-items:center;justify-content:center;font-size:32px;margin:6px auto 10px}
+  .nt-oid{font:700 26px 'Space Grotesk',monospace;text-align:center;letter-spacing:1px;margin:6px 0}
+  .nt-list{margin:10px 0 0;padding-left:20px;color:var(--text2);font-size:14px}
+  .nt-list li{margin:5px 0}
+  .nt-lb{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+  .nt-lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+
+  /* setup check */
+  .nt-chk{font-size:14px}
+  .nt-chk table{width:100%;border-collapse:collapse;margin:8px 0}
+  .nt-chk td,.nt-chk th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  .nt-chk .y{color:#34D399;font-weight:700}.nt-chk .n{color:#f87171;font-weight:700}
+  .nt-chk code{background:var(--surface2);border-radius:6px;padding:1px 6px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo-full.png" alt=""><b>Emerging Sciences</b></div>
+<script>try{if(sessionStorage.getItem('es_splash')){document.getElementById('splash').remove()}else{sessionStorage.setItem('es_splash','1');setTimeout(function(){var s=document.getElementById('splash');s&&s.remove()},1900)}}catch(e){var s=document.getElementById('splash');s&&s.remove()}</script>
+
+<script src="nav.js" data-part="hdr"></script>
+
+<main class="nt" id="nt"><p>Loading…</p></main>
+
+<script src="nav.js" data-part="nav"></script>
+<script src="support-data.js"></script>
+<script src="notes-data.js"></script>
+<script src="qr.js"></script>
+<script src="main.js"></script>
+<script src="notes.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</body>
+</html>

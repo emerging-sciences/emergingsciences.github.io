@@ -28,3 +28,7 @@ Lectures / Study Material / Mock Test all follow: **Exam → Subject → content
   Subjects for GATE, CSIR NET, CUET PG, TIFR, NBHM, ISI, CMI were taken from public syllabi — please verify.
 - **Mock tests:** list in `data.js → mocks` `{id, e:"exam id", s:"full" or subject id, t:"Title", q:12, min:30}` and put the questions in `mocks.js` under the same `id` (format described at the top of that file).
 - Header + bottom navigation come from `nav.js` (edit once, applies to every page).
+
+
+## Short Notes (paid notes, free for students who cannot afford them)
+`notes.html` + `notes-data.js` (prices, notes, questions, FAQ: edit only this file) + `notes.js` + `qr.js`. Orders go to a private Google Form/Sheet; PDFs stay in your Drive, never in this repo. Full steps: `NOTES-SETUP.md`. Check everything at `notes.html?setup=1`.

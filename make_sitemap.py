@@ -17,7 +17,7 @@ def add(path, pr="0.6"):
         urls.append((path, pr))
 
 for p, pr in [("index.html", "1.0"), ("lectures.html", "0.9"), ("material.html", "0.9"),
-              ("mock.html", "0.9"), ("support.html", "0.3")]:
+              ("mock.html", "0.9"), ("notes.html", "0.6"), ("support.html", "0.3")]:
     add(p, pr)
 
 for ex in D["exams"]:
