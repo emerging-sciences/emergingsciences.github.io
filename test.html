@@ -165,6 +165,7 @@ body.testing header{position:sticky;top:0;z-index:40}
 
 <script src="mocks.js"></script>
 <script src="es-firebase.js"></script>
+<script src="es-report-alert.js"></script>
 <script>
 /* ===== EDIT HERE: test settings ===== */
 const T=(window.ES_MOCKS||{})[new URLSearchParams(location.search).get('t')];
@@ -502,7 +503,7 @@ const Calc=(()=>{
   while(TOK.lastIndex<s.length){
    if(/^\s*$/.test(s.slice(TOK.lastIndex)))break;
    const m=TOK.exec(s);if(!m)throw new Error('syntax');
-   if(m[1]!==undefined)t.push({k:'n',v:parseFloat(m[1])});
+   if(m[1]!==undefined){if(s.charAt(TOK.lastIndex)==='.')throw new Error('syntax');t.push({k:'n',v:parseFloat(m[1])})}
    else if(m[2])t.push({k:'f',v:m[2]});
    else if(m[3])t.push({k:'c',v:m[3]});
    else if(m[4])t.push({k:'m',v:'mod'});
@@ -682,8 +683,10 @@ function openReport(i){
   if(!U){err('Please sign in first.');return}
   busy=true;upd();E('rp-send').textContent='Sending…';
   try{
-   await ESFB.addReport({testId:String(TID).slice(0,80),testTitle:String(CFG.title||'').slice(0,200),exam:String(EXID||'').slice(0,40),qNo:i+1,section:String(CFG.secs[q.s]||'').slice(0,80),qType:q.t,
-    qText:plain(q.q).slice(0,3000),reason:reason,message:msg.slice(0,500),image:img,uid:U.uid,name:String(U.displayName||'').slice(0,100),email:String(U.email||'').slice(0,120),status:'open',page:location.pathname.slice(-120)});
+   const rep={testId:String(TID).slice(0,80),testTitle:String(CFG.title||'').slice(0,200),exam:String(EXID||'').slice(0,40),qNo:i+1,section:String(CFG.secs[q.s]||'').slice(0,80),qType:q.t,
+    qText:plain(q.q).slice(0,3000),reason:reason,message:msg.slice(0,500),image:img,uid:U.uid,name:String(U.displayName||'').slice(0,100),email:String(U.email||'').slice(0,120),status:'open',page:location.pathname.slice(-120)};
+   await ESFB.addReport(rep);
+   try{if(window.ESAlert)ESAlert.send(rep)}catch(x){}
    E('rp-auth').innerHTML='<span class=rp-ok>✔ Report sent. Thank you — we will fix it.</span>';E('rp-send').textContent='Sent';
    setTimeout(()=>closeModal('rp'),1600)}
   catch(e){busy=false;E('rp-send').textContent='Send Report';upd();
