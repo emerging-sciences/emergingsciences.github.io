@@ -82,9 +82,15 @@ table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #
 .rp-act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 
 /* ---- exam-style instruction screens (page 1: general, page 2: this exam's rules) ---- */
-.ov .card.ixm{max-width:none;width:100%;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}.ixm .ix{height:100%}.ix-nm{font:600 21px "Google Sans",Poppins,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:4px 2px;word-break:break-word}
+.ov .card.ixm{max-width:1180px;width:96vw;height:min(88vh,900px);height:min(88dvh,900px);max-height:none;margin:0;padding:0;border:0;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;background:#fff;line-height:1.5}
+.ixd-h{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 20px 14px 26px;border-bottom:1px solid #e3e6ec;font:600 27px "Google Sans",Poppins,"Segoe UI",Roboto,Arial,sans-serif;color:#1d1d1d}
+.ixd-x{border:0;background:transparent;font-size:24px;line-height:1;width:42px;height:42px;border-radius:50%;cursor:pointer;color:#222}.ixd-x:hover{background:#eef1f6}
+.ix-sc.ixd-b{padding:0 24px 18px 26px;font-family:"Times New Roman",Times,"Noto Serif Devanagari","Nirmala UI",Mangal,serif;line-height:1.95;color:#111}
+.ixd-hr{border:0;border-top:2px solid #e3e6ec;margin:26px 0 4px}
+.ixd-f{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px 12px 26px;border-top:1px solid #e3e6ec;font:14px "Google Sans",Poppins,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
+.ix-nm{font:600 21px "Google Sans",Poppins,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:4px 2px;word-break:break-word}
 body.ixp{padding-bottom:0}body.ixp .bnav{display:none}
-.ix{display:flex;flex-direction:column;height:calc(100vh - 60px);height:calc(100dvh - 60px);background:#fafbfe;color:#111;font-family:"Times New Roman",Times,serif}
+.ix{display:flex;flex-direction:column;height:calc(100vh - 60px);height:calc(100dvh - 60px);background:#fafbfe;color:#111;font-family:"Times New Roman",Times,"Noto Serif Devanagari","Nirmala UI",Mangal,serif}
 .ix-main{flex:1;display:flex;min-height:0}
 .ix-l{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;border-right:2px solid #111}
 .ix-hd{flex:none;height:64px;background:#b8e6fb;display:flex;align-items:center;padding:0 12px;font:600 27px "Google Sans",Poppins,"Segoe UI",Roboto,Arial,sans-serif;color:#1d1d1d}
@@ -103,7 +109,7 @@ table.sytb{width:calc(100% - 48px);margin:6px 0 10px 48px;border:1px solid #e2e5
 table.sytb td{border:0;border-top:1px solid #e2e5eb;text-align:left;vertical-align:top;padding:10px 14px}
 table.sytb tr:first-child td{border-top:0}
 table.sytb td:first-child{width:84px;text-align:center;border-right:1px solid #e2e5eb;vertical-align:middle}
-.sy{display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;color:#fff;font:500 16px "Times New Roman",Times,serif;position:relative;vertical-align:middle}
+.sy{display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;color:#fff;font:500 16px "Times New Roman",Times,"Noto Serif Devanagari","Nirmala UI",Mangal,serif;position:relative;vertical-align:middle}
 .sy.s1{background:linear-gradient(#fff,#e4e4e4);border:1px solid #9b9b9b;border-radius:6px;color:#222;box-shadow:0 1px 2px #0003}
 .sy.s2{background:linear-gradient(#ff8137,#e1460a);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%);padding-bottom:6px}
 .sy.s3{background:linear-gradient(#92de52,#37961a);clip-path:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%);padding-top:8px}
@@ -126,7 +132,7 @@ table.sytb td:first-child{width:84px;text-align:center;border-right:1px solid #e
 .ixb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ixb.rdy{background:#4c8df6;color:#fff;box-shadow:none;padding:12px 28px}.ixb.rdy:disabled{background:#8db5f8;cursor:not-allowed}
 .ix-nx{display:flex;justify-content:flex-end}
-@media(max-width:820px){.ix-nm{font-size:17px}.ix-main{flex-direction:column;overflow:hidden}.ix-sc{min-height:0}.ix-ft{max-height:42vh;overflow:auto}.ix-r{order:-1;width:auto;flex-direction:row;padding:8px 12px;gap:12px}.ix-av{width:52px}.ix-r input{font-size:17px}
+@media(max-width:820px){.ov .card.ixm{width:100vw;height:92vh;height:92dvh;border-radius:16px}.ixd-h{font-size:22px;padding:8px 10px 8px 16px}.ix-sc.ixd-b{padding:0 12px 14px 14px}.ix-nm{font-size:17px}.ix-main{flex-direction:column;overflow:hidden}.ix-sc{min-height:0}.ix-ft{max-height:42vh;overflow:auto}.ix-r{order:-1;width:auto;flex-direction:row;padding:8px 12px;gap:12px}.ix-av{width:52px}.ix-r input{font-size:17px}
  .ix-l{border-right:0;border-top:2px solid #111}.ix-sc{font-size:16px;line-height:1.7;padding:0 12px 14px 0}.ix-sc p{margin-left:22px}.ix-sc .ix-sub p{margin-left:44px}
  table.sytb{width:calc(100% - 22px);margin-left:22px}.ix-hd{font-size:22px;height:52px}.ixb{font-size:16px;padding:10px 18px}.ix-bt{grid-template-columns:auto 1fr auto;gap:8px}.ix-bt>.rdy{grid-column:3}.ix-bt>span{display:none}}
 
@@ -187,6 +193,18 @@ const RULES={
  isi:{name:'ISI M.Math (PMA)',calc:false,extra:[],neg:q=>0,note:{MCQ:'ISI has not published a negative-marking rule, so this mock has none unless the table above says otherwise.'}},
  cmi:{name:'CMI M.Sc. Mathematics',calc:false,extra:[],neg:q=>0,note:{MSQ:'Credit only if <i>all</i> correct options are chosen and no incorrect option is chosen. Negative marking is not mentioned on the official paper.'}}
 };
+/* ===== Hindi instruction text (hx = exam lines, hn = per-question-type notes). Missing -> falls back to English ===== */
+const NOTE_NAT_H='ऑन-स्क्रीन कीपैड से संख्यात्मक उत्तर टाइप करें। इसमें नेगेटिव मार्किंग नहीं है।';
+const NOTE_MSQ_H='पूरे अंक तभी मिलेंगे जब <i>सभी</i> सही विकल्प (और कोई गलत विकल्प नहीं) चुने जाएँ। इसमें न नेगेटिव मार्किंग है और न आंशिक अंक।';
+Object.assign(RULES._,{hn:{MCQ:'नेगेटिव मार्किंग, यदि कोई है, तो ऊपर तालिका में दी गई है।',MSQ:'पूरे अंक तभी मिलेंगे जब <i>सभी</i> सही विकल्प (और कोई गलत विकल्प नहीं) चुने जाएँ। आंशिक अंक नहीं मिलेंगे।',NAT:NOTE_NAT_H}});
+Object.assign(RULES.jam,{hx:['आधिकारिक IIT JAM पेपर <b>3 घंटे</b> की कंप्यूटर-आधारित परीक्षा है, जिसमें 60 प्रश्न और 100 अंक होते हैं: Section A (30 MCQ), Section B (10 MSQ) और Section C (20 NAT)।','असली JAM CBT की तरह टॉप बार (कैलकुलेटर आइकन) में ऑन-स्क्रीन वर्चुअल कैलकुलेटर दिया गया है। परीक्षा में फिज़िकल कैलकुलेटर, मोबाइल फोन और अन्य इलेक्ट्रॉनिक उपकरणों की अनुमति नहीं है।'],hn:{MCQ:'1-अंक का प्रश्न: गलत उत्तर पर −1/3। 2-अंक का प्रश्न: गलत उत्तर पर −2/3।',MSQ:NOTE_MSQ_H,NAT:NOTE_NAT_H}});
+Object.assign(RULES.gate,{hx:['आधिकारिक GATE पेपर <b>3 घंटे</b> की कंप्यूटर-आधारित परीक्षा है, जो 100 अंक की होती है। हर प्रश्न 1 या 2 अंक का होता है और General Aptitude के 15 अंक होते हैं।','असली GATE CBT की तरह टॉप बार (कैलकुलेटर आइकन) में ऑन-स्क्रीन वर्चुअल साइंटिफिक कैलकुलेटर दिया गया है। परीक्षा में फिज़िकल कैलकुलेटर की अनुमति नहीं है।'],hn:{MCQ:'1-अंक का प्रश्न: गलत उत्तर पर −1/3। 2-अंक का प्रश्न: गलत उत्तर पर −2/3।',MSQ:NOTE_MSQ_H,NAT:NOTE_NAT_H}});
+Object.assign(RULES.cuetpg,{hx:['आधिकारिक CUET (PG) पेपर <b>90 मिनट</b> की कंप्यूटर-आधारित परीक्षा है, जिसमें 75 प्रश्न होते हैं। सही उत्तर पर +4 और गलत उत्तर पर −1 अंक मिलता है।','अनुत्तरित प्रश्नों और बिना उत्तर के समीक्षा के लिए चिह्नित प्रश्नों के कोई अंक नहीं हैं। असली परीक्षा में सारा रफ़ काम परीक्षा केंद्र पर मिली रफ़ शीट पर किया जाता है।'],hn:{MCQ:'सबसे उपयुक्त विकल्प चुनें। सही उत्तर पर प्रश्न के साथ दिखाए गए अंक मिलते हैं (आधिकारिक परीक्षा में 4); गलत उत्तर पर 1 अंक कटता है।'}});
+Object.assign(RULES.csir,{hn:{MCQ:'गलत उत्तर पर उस प्रश्न के अंकों का 25% कटता है (हर भाग की सटीक कटौती ऊपर तालिका में दी गई है)।',MSQ:'Mathematical Sciences के Part C की तरह: अंक तभी मिलेंगे जब <i>सभी</i> सही विकल्प पहचाने जाएँ। नेगेटिव मार्किंग नहीं है।',NAT:NOTE_NAT_H}});
+Object.assign(RULES.tifr,{hn:{MCQ:'Part A में चार विकल्प होते हैं जिनमें से ठीक एक सही है; Part B True / False है। सही उत्तर +2, अनुत्तरित 0; गलत उत्तर पर Part A में 1 अंक और Part B में 2 अंक कटते हैं।'}});
+Object.assign(RULES.nbhm,{hn:{MCQ:'असली NBHM टेस्ट में True / False प्रश्नों में नेगेटिव मार्किंग होती है — इस मॉक में कटौती ऊपर तालिका में दी गई है।',NAT:'केवल अंतिम उत्तर टाइप करें। शॉर्ट-आंसर प्रश्नों में नेगेटिव मार्किंग नहीं है।'}});
+Object.assign(RULES.isi,{hn:{MCQ:'ISI ने नेगेटिव मार्किंग का कोई नियम प्रकाशित नहीं किया है, इसलिए इस मॉक में कोई नेगेटिव मार्किंग नहीं है (जब तक ऊपर तालिका में अलग न दिया हो)।'}});
+Object.assign(RULES.cmi,{hn:{MSQ:'अंक तभी मिलेंगे जब <i>सभी</i> सही विकल्प चुने जाएँ और कोई गलत विकल्प न चुना जाए। आधिकारिक पेपर में नेगेटिव मार्किंग का उल्लेख नहीं है।'}});
 const EXID=String(CFG.exam||TID||'').split('-')[0].toLowerCase(),RULE=RULES[EXID]||RULES._;
 const CALC=CFG.calc!==undefined?!!CFG.calc:!!RULE.calc;
 const neg=q=>{if(q.t!='MCQ')return 0;const a=CFG.negAbs,fq=CFG.negFrac;
@@ -198,7 +216,7 @@ const $=s=>document.querySelector(s),app=$('#app'),LET='ABCD',f=n=>String(n).pad
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hms=s=>{s=Math.max(0,Math.floor(s));return f(Math.floor(s/3600))+':'+f(Math.floor(s%3600/60))+':'+f(s%60)};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const SK='es_mock_run_'+TID,FSK='es_mock_fs';
+const SK='es_mock_run_'+TID,FSK='es_mock_fs',LGK='es_mock_lang';let LG=store.get(LGK)==='hi'?'hi':'en';
 const SVG_TIMER='<svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>';
 
 /* ===== Engine state ===== */
@@ -221,22 +239,24 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...d
 
 /* ===== Instructions (intro page + "View Instructions") — only THIS exam's rules ===== */
 function scheme(){
+ const hi=LG=='hi',NONE=hi?'कोई नहीं':'None';
  const tot=Q.reduce((a,q)=>a+q.m,0),secs=[...new Set(Q.map(x=>x.s))];
- const mixTxt=z=>{const c={};z.forEach(q=>c[q.m]=(c[q.m]||0)+1);return Object.keys(c).map(Number).sort((a,b)=>a-b).map(m=>c[m]+' × '+m+' mark'+(m==1?'':'s')).join(', ')};
+ const mixTxt=z=>{const c={};z.forEach(q=>c[q.m]=(c[q.m]||0)+1);return Object.keys(c).map(Number).sort((a,b)=>a-b).map(m=>c[m]+' × '+(hi?m+' अंक':m+' mark'+(m==1?'':'s'))).join(', ')};
  const negTxt=z=>{const parts=[...new Set(z.map(q=>q.t))].map(t=>{const g={};z.filter(q=>q.t==t).forEach(q=>{g[q.m+'|'+neg(q)]=[q.m,neg(q)]});const a=Object.values(g).sort((x,y)=>x[0]-y[0]);
-   return {t:t,txt:a.every(x=>!x[1])?'None':a.map(x=>(x[1]?'−'+fr(x[1]):'None')+(a.length>1?' ('+x[0]+'-mark)':'')).join(', ')}});
-  if(parts.length==1)return parts[0].txt+(parts[0].t=='MSQ'&&parts[0].txt=='None'?' (no partial marking)':'');
+   return {t:t,txt:a.every(x=>!x[1])?NONE:a.map(x=>(x[1]?'−'+fr(x[1]):NONE)+(a.length>1?' ('+x[0]+(hi?'-अंक':'-mark')+')':'')).join(', ')}});
+  if(parts.length==1)return parts[0].txt+(parts[0].t=='MSQ'&&parts[0].txt==NONE?(hi?' (आंशिक अंक नहीं)':' (no partial marking)'):'');
   return parts.map(x=>x.t+': '+x.txt).join('; ')};
  const pat=secs.map(s=>{const z=Q.filter(x=>x.s==s);return '<tr><td>'+CFG.secs[s]+'</td><td>'+z.length+' ('+mixTxt(z)+')</td><td>'+z.reduce((a,x)=>a+x.m,0)+'</td><td>'+negTxt(z)+'</td></tr>'}).join('');
- const ns=secs.filter(s=>Q.some(q=>q.s==s&&neg(q)>0)),nsTxt=!ns.length?'None':ns.length==secs.length?'All sections':'Section '+ns.join(' &amp; ')+' only';
+ const ns=secs.filter(s=>Q.some(q=>q.s==s&&neg(q)>0)),nsTxt=!ns.length?NONE:ns.length==secs.length?(hi?'सभी सेक्शन':'All sections'):(hi?'केवल Section '+ns.join(' और '):'Section '+ns.join(' &amp; ')+' only');
  return{tot,secs,pat,ns,nsTxt}}
+/* "View Instructions" during the test: a dialog on top of the running mock (the timer keeps running, nothing is paused or closed) */
 function showInstr(){
- mkModal('ins',`<div class=ix><div class=ix-main><div class=ix-l><div class=ix-hd>Instructions</div><div class=ix-sc id=im-sc></div></div><aside class=ix-r>${AVATAR}<div class=ix-nm>${esc(nm||'Candidate')}</div></aside></div><div class=ix-ft id=im-ft></div></div>`,'ixm',true);
- const lang='<div class=ix-lang>View instructions in: <select aria-label="Instruction language"><option>English</option></select></div>',sc=$('#im-sc'),ft=$('#im-ft'),note='<span style="font-size:14px;color:#555">The exam timer keeps running while this window is open.</span>';
- const pg=n=>{sc.scrollTop=0;
-  if(n==1){sc.innerHTML=lang+genInstrHTML();ft.innerHTML='<div class=ix-nx style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'+note+'<button class=ixb id=im-nx type="button">Next '+CHEV+'</button></div>';$('#im-nx').onclick=()=>pg(2)}
-  else{sc.innerHTML=lang+examInstrHTML();ft.innerHTML='<div class=ix-bt><button class=ixb id=im-pv type="button">'+CHEVL+' Previous</button><button class="ixb rdy" id=im-x type="button">Close</button><span></span></div><div style="text-align:center;margin-top:8px">'+note+'</div>';$('#im-pv').onclick=()=>pg(1);$('#im-x').onclick=()=>closeModal('ins')}};
- pg(1)}
+ mkModal('ins',`<div class=ixd-h><span>Instructions</span><button type="button" class=ixd-x id=im-c aria-label="Close">✕</button></div><div class="ix-sc ixd-b" id=im-sc></div><div class=ixd-f><span id=im-note></span><button class="ixb rdy" id=im-x type="button">Close</button></div>`,'ixm',true);
+ const render=()=>{const sc=$('#im-sc'),top=sc.scrollTop;
+  sc.innerHTML=langRow()+genInstrHTML()+'<hr class=ixd-hr>'+examInstrHTML();sc.scrollTop=top;
+  $('#im-note').textContent=LG=='hi'?'यह विंडो खुली रहने पर भी परीक्षा का टाइमर चलता रहता है।':'The exam timer keeps running while this window is open.';
+  bindLang(render)};
+ render();$('#im-c').onclick=$('#im-x').onclick=()=>closeModal('ins')}
 
 /* ===== Intro / resume ===== */
 function okSave(sv){
@@ -249,18 +269,44 @@ function save(){if(!S||!S.run)return;store.set(SK,JSON.stringify({v:1,n:Q.length
 const NMK='es_mock_nm';
 const AVATAR='<svg class="ix-av" viewBox="0 0 150 190" aria-hidden="true"><defs><linearGradient id="av1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset=".45" stop-color="#9db6c9"/><stop offset="1" stop-color="#1e3a55"/></linearGradient><linearGradient id="av2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4d6b"/><stop offset="1" stop-color="#0f2236"/></linearGradient></defs><path d="M10 185c0-48 22-70 50-76h30c28 6 50 28 50 76z" fill="url(#av1)" stroke="#1e3a55" stroke-width="2"/><path d="M62 109l13 14 13-14z" fill="#fff" stroke="#1e3a55"/><path d="M75 123l-9 14 9 36 9-36z" fill="url(#av2)"/><ellipse cx="75" cy="55" rx="40" ry="46" fill="url(#av1)" stroke="#1e3a55" stroke-width="2"/><path d="M36 50c2-30 20-44 40-44s38 14 40 44c-10-12-26-20-40-20S46 38 36 50z" fill="url(#av2)"/></svg>';
 const CHEV='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',CHEVL='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
-const SYM=[['s1','1','You have not visited the question yet.'],['s2','2','You have not answered the question.'],['s3','3','You have answered the question.'],['s4','4','You have NOT answered the question, but have marked the question for review.'],['s5','5','The question(s) "Answered and Marked for Review" will be considered for evaluation.'],['s6','6','The question(s) "Marked for Review" will be not considered for evaluation. Hence, no marks will be allocated for the same.']];
+const SYM=[['s1','1','You have not visited the question yet.','आप अभी तक प्रश्न पर नहीं गए हैं।'],['s2','2','You have not answered the question.','आपने प्रश्न का उत्तर नहीं दिया है।'],['s3','3','You have answered the question.','आप प्रश्न का उत्तर दे चुके हैं।'],['s4','4','You have NOT answered the question, but have marked the question for review.','आपने प्रश्न का उत्तर नहीं दिया है, लेकिन प्रश्न को समीक्षा के लिए चिह्नित किया है।'],['s5','5','The question(s) "Answered and Marked for Review" will be considered for evaluation.','"उत्तर दिया गया और समीक्षा के लिए चिह्नित" प्रश्न का मूल्यांकन किया जाएगा।'],['s6','6','The question(s) "Marked for Review" will be not considered for evaluation. Hence, no marks will be allocated for the same.','"समीक्षा के लिए चिह्नित" प्रश्न का मूल्यांकन नहीं किया जाएगा। अतः इसके लिए कोई अंक नहीं दिए जाएँगे।']];
+/* language dropdown (English / Hindi) — shared by the start screens and the in-test popup; the choice is remembered */
+function langRow(){return `<div class=ix-lang>View instructions in: <select id=ix-lg aria-label="Instruction language"><option value=en${LG=='en'?' selected':''}>English</option><option value=hi${LG=='hi'?' selected':''}>Hindi</option></select></div>`}
+function bindLang(cb){const e=$('#ix-lg');if(e)e.onchange=()=>{LG=e.value=='hi'?'hi':'en';store.set(LGK,LG);cb()}}
 /* PAGE 1 — general instructions (same for every exam; only duration / question types / sections change) */
 function genInstrHTML(){
- const types=[...new Set(Q.map(x=>x.t))],multi=new Set(Q.map(x=>x.s)).size>1;
- const kinds=(types.includes('MSQ')?'<p>For a multiple select (MSQ) question, tick <b>all</b> the options you think are correct; un-tick an option to remove it.</p>':'')
-  +(types.includes('NAT')?'<p>For a numerical answer type (NAT) question, type the answer with the on-screen keypad (or your keyboard). Use <b>⌫</b> to delete a digit and <b>Clear</b> to empty the box.</p>':'');
+ const hi=LG=='hi',types=[...new Set(Q.map(x=>x.t))],multi=new Set(Q.map(x=>x.s)).size>1;
+ const kinds=(types.includes('MSQ')?'<p>'+(hi?'बहुविकल्पीय चयन (MSQ) प्रश्न में उन <b>सभी</b> विकल्पों पर टिक करें जिन्हें आप सही मानते हैं; किसी विकल्प को हटाने के लिए उसका टिक हटा दें।':'For a multiple select (MSQ) question, tick <b>all</b> the options you think are correct; un-tick an option to remove it.')+'</p>':'')
+  +(types.includes('NAT')?'<p>'+(hi?'संख्यात्मक उत्तर (NAT) वाले प्रश्न में उत्तर ऑन-स्क्रीन कीपैड (या अपने कीबोर्ड) से टाइप करें। अंक मिटाने के लिए <b>⌫</b> और पूरा बॉक्स खाली करने के लिए <b>Clear</b> दबाएँ।':'For a numerical answer type (NAT) question, type the answer with the on-screen keypad (or your keyboard). Use <b>⌫</b> to delete a digit and <b>Clear</b> to empty the box.')+'</p>':'');
+ const tbl=`<table class=sytb>${SYM.map(r=>`<tr><td><span class="sy ${r[0]}">${r[1]}</span></td><td>${hi?r[3]:r[2]}</td></tr>`).join('')}</table>`;
+ if(hi)return `<div class=ix-ctr>कृपया निम्नलिखित निर्देशों को ध्यान से पढें</div>
+ <h4>सामान्य अनुदेश:</h4>
+ <p>सभी प्रश्नों को हल करने के लिए आपको ${CFG.minutes} मिनट का समय दिया जाएगा।</p>
+ <p>स्क्रीन के दाहिने कोने में शीर्ष पर काउंटडाउन टाइमर आपके लिए परीक्षा समाप्त करने के लिए शेष समय प्रदर्शित करेगा। समय समाप्त होने पर परीक्षा अपने आप बंद हो जाएगी; आपको अपनी परीक्षा बंद या जमा करने की ज़रूरत नहीं है।</p>
+ <p>स्क्रीन के दाहिने ओर प्रश्न पैलेट, प्रत्येक प्रश्न के लिए निम्न में से कोई एक स्थिति प्रकट करता है:</p>
+ ${tbl}
+ <p class=f style="margin-left:48px">किसी प्रश्न की "समीक्षा के लिए चिह्नित" स्थिति केवल यह दर्शाती है कि आप उस प्रश्न को दोबारा देखना चाहते हैं।</p>
+ <p style="margin-left:48px">टॉप बार के <b>☰</b> बटन पर क्लिक करके आप प्रश्न पैलेट को छिपा सकते हैं, जिससे प्रश्न वाली विंडो बड़ी हो जाती है। प्रश्न पैलेट दोबारा देखने के लिए उसी बटन पर फिर क्लिक करें।</p>
+ <h4 style="margin-left:0">प्रश्न पर जाना:</h4>
+ <p>बहुविकल्पीय प्रकार के प्रश्न का उत्तर देने की प्रक्रिया:</p>
+ <div class=ix-sub><p>अपना उत्तर चुनने के लिए, किसी एक विकल्प के बटन पर क्लिक करें</p>
+ <p>चुना हुआ उत्तर हटाने के लिए, <b>Clear Response</b> बटन पर क्लिक करें</p>
+ <p>चुना हुआ उत्तर बदलने के लिए, किसी दूसरे विकल्प के बटन पर क्लिक करें</p>
+ <p>अपना उत्तर सेव करने के लिए, आपको <b>Save &amp; Next</b> बटन पर क्लिक करना ज़रूरी है</p>
+ <p>प्रश्न को समीक्षा के लिए चिह्नित करने के लिए, <b>Mark for Review &amp; Next</b> बटन पर क्लिक करें।</p></div>
+ ${kinds}
+ <p>पहले से उत्तर दिए गए प्रश्न का उत्तर बदलने के लिए, पहले उस प्रश्न को चुनें और फिर उस प्रकार के प्रश्न का उत्तर देने की प्रक्रिया अपनाएँ।</p>
+ ${multi?`<h4>सेक्शन में नेविगेट करना:</h4>
+ <div class=ix-sub><p>इस प्रश्न पत्र के सेक्शन स्क्रीन की शीर्ष पट्टी पर दिखाए गए हैं। सेक्शन के नाम पर क्लिक करके उस सेक्शन के प्रश्न देखे जा सकते हैं। जो सेक्शन आप अभी देख रहे हैं वह हाइलाइट रहता है।</p>
+ <p>किसी सेक्शन के अंतिम प्रश्न पर Save &amp; Next बटन दबाने के बाद आप अपने आप अगले सेक्शन के पहले प्रश्न पर पहुँच जाएँगे।</p>
+ <p>आप परीक्षा के दौरान, निर्धारित समय में ही, अपनी सुविधा अनुसार किसी भी समय सेक्शनों और प्रश्नों के बीच जा सकते हैं।</p>
+ <p>उम्मीदवार प्रश्न पैलेट के ऊपर हर सेक्शन में दिखने वाली लीजेंड में उस सेक्शन का सारांश देख सकता है।</p></div>`:''}`;
  return `<div class=ix-ctr>Please read the instructions carefully</div>
  <h4>General Instructions:</h4>
  <p>Total duration of examination is ${CFG.minutes} minutes.</p>
  <p>The countdown timer in the top right corner of screen will display the remaining time available for you to complete the examination. When the timer reaches zero, the examination will end by itself. You will not be required to end or submit your examination.</p>
  <p>The Question Palette displayed on the right side of screen will show the status of each question using one of the following symbols:</p>
- <table class=sytb>${SYM.map(r=>`<tr><td><span class="sy ${r[0]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('')}</table>
+ ${tbl}
  <p class=f style="margin-left:48px">The Marked for Review status for a question simply indicates that you would like to look at that question again.</p>
  <p style="margin-left:48px">You can click on the <b>☰</b> button in the top bar to hide the question palette, thereby maximizing the question window. Click on it again to view the question palette.</p>
  <h4 style="margin-left:0">Navigating to a Question:</h4>
@@ -278,12 +324,28 @@ function genInstrHTML(){
  <p>You can shuffle between sections and questions anytime during the examination as per your convenience only during the time stipulated.</p>
  <p>Candidate can view the corresponding section summary as part of the legend that appears in every section above the question palette.</p></div>`:''}`;
 }
-/* PAGE 2 — THIS exam's own rules (marking scheme table + RULES[exam].extra / note + calculator + common bullets) */
+/* PAGE 2 — THIS exam's own rules (marking scheme table + RULES[exam].extra / note + calculator + common bullets), English or Hindi */
 function examInstrHTML(){
- const{tot,pat,ns,nsTxt}=scheme(),types=[...new Set(Q.map(x=>x.t))];
+ const hi=LG=='hi',{tot,pat,ns,nsTxt}=scheme(),types=[...new Set(Q.map(x=>x.t))];
  const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
- const spec=[...(RULE.extra||[]),...types.map(t=>'<b>'+t+':</b> '+(RULE.note[t]||RULES._.note[t])),CALC?'A scientific calculator is available from the top bar (calculator icon). It can be dragged anywhere on the screen.':'No calculator is provided in this test. Do all rough work on paper.'];
- const gen=['Ensure you have a stable internet connection before starting the test.',
+ const ex=hi?(RULE.hx||RULE.extra||[]):(RULE.extra||[]);
+ const nt=t=>hi?((RULE.hn&&RULE.hn[t])||(RULES._.hn&&RULES._.hn[t])||RULE.note[t]||RULES._.note[t]):(RULE.note[t]||RULES._.note[t]);
+ const calc=hi?(CALC?'टॉप बार में साइंटिफिक कैलकुलेटर उपलब्ध है (कैलकुलेटर आइकन)। इसे स्क्रीन पर कहीं भी खींचकर रखा जा सकता है।':'इस टेस्ट में कैलकुलेटर उपलब्ध नहीं है। रफ़ काम कागज़ पर करें।'):(CALC?'A scientific calculator is available from the top bar (calculator icon). It can be dragged anywhere on the screen.':'No calculator is provided in this test. Do all rough work on paper.');
+ const spec=[...ex,...types.map(t=>'<b>'+t+':</b> '+nt(t)),calc];
+ const gen=hi?['टेस्ट शुरू करने से पहले सुनिश्चित करें कि आपका इंटरनेट कनेक्शन स्थिर है।',
+  'सभी प्रश्नों को हल करना अनिवार्य नहीं है। अनुत्तरित प्रश्नों और बिना उत्तर के समीक्षा के लिए चिह्नित प्रश्नों के कोई अंक नहीं मिलते।',
+  'प्रश्नों की संख्या, अवधि और अधिकतम अंक ऊपर बताए गए हैं।',
+  ns.length?'कुछ प्रश्नों में नेगेटिव मार्किंग है ('+nsTxt+')। कृपया सोच-समझकर प्रयास करें।':'इस टेस्ट में कोई नेगेटिव मार्किंग नहीं है।',
+  'आपको टेस्ट निर्धारित समय में पूरा करना होगा। टाइमर समाप्त होने पर टेस्ट अपने आप जमा हो जाता है।',
+  RULE.name?'यह टेस्ट '+RULE.name+' के परीक्षा पैटर्न के अनुसार बनाया गया है।':'यह टेस्ट ऊपर दिए गए परीक्षा पैटर्न के अनुसार बनाया गया है।',
+  'टेस्ट जमा करने से पहले उसे पूरा कर लें। टेस्ट पूरा होने से पहले ब्राउज़र बंद न करें। गलती से बंद हो जाए तो इसी ब्राउज़र में यह मॉक दोबारा खोलें, आपके सेव किए उत्तर और बचा हुआ समय वापस मिल जाएगा।',
+  'समय सीमा समाप्त होने से पहले अपने उत्तर जमा करें।',
+  'टेस्ट को कॉपी करने, प्रिंट करने या उसके स्क्रीनशॉट लेने का कोई भी प्रयास सख्ती से प्रतिबंधित है।',
+  'टेस्ट प्लेटफ़ॉर्म द्वारा दिए गए किसी भी ऑन-स्क्रीन संकेत या निर्देश का पालन करें।',
+  'बचे हुए समय पर ध्यान दें और उसी के अनुसार अपनी गति रखें।',
+  'हर प्रश्न को ध्यान से पढ़ें और जमा करने से पहले अपने उत्तर दोबारा जाँच लें।',
+  'मैंने सभी निर्देश ध्यान से पढ़ और समझ लिए हैं। मैं इस परीक्षा में नकल या अनुचित साधनों का उपयोग न करने के लिए सहमत हूँ। मैं समझता/समझती हूँ कि अपने या किसी और के लाभ के लिए किसी भी प्रकार के अनुचित साधन का उपयोग करने पर मुझे तुरंत अयोग्य घोषित कर दिया जाएगा।']
+ :['Ensure you have a stable internet connection before starting the test.',
   'It is not compulsory to attempt all the questions. Unattempted questions, and questions marked for review without an answer, carry zero marks.',
   'The number of questions, duration and maximum marks have been specified above.',
   ns.length?'Some questions carry negative marking ('+nsTxt+'). Please attempt them carefully.':'There is no negative marking in this test.',
@@ -296,11 +358,13 @@ function examInstrHTML(){
   'Pay attention to the time remaining and pace yourself accordingly.',
   'Read each question carefully and double-check your answers before submitting.',
   'I have read all the instructions carefully and have understood them. I agree not to cheat or use unfair means in this examination. I understand that using unfair means of any sort for my own or someone else\'s advantage will lead to my immediate disqualification.'];
+ const T=hi?{q:'कुल प्रश्न',m:'अधिकतम अंक',d:'अवधि',u:' मिनट',h:['सेक्शन','प्रश्न','अंक','नेगेटिव मार्किंग'],s:'परीक्षा-विशिष्ट निर्देश',g:'सामान्य निर्देश'}
+  :{q:'Total Questions',m:'Maximum Marks',d:'Duration',u:' minutes',h:['Section','Questions','Marks','Negative marking'],s:'Exam-specific instructions',g:'General instructions'};
  return `<h3>${CFG.title}</h3>
- <div class=sum>Total Questions: <b>${Q.length}</b> &nbsp;·&nbsp; Maximum Marks: <b>${tot}</b> &nbsp;·&nbsp; Duration: <b>${CFG.minutes} minutes</b></div>
- <table class=pat><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Negative marking</th></tr>${pat}</table>
- <h3>${RULE.name?esc(RULE.name)+' — ':''}Exam-specific instructions</h3><ul class=ix-ul>${li(spec)}</ul>
- <h3>General instructions</h3><ul class=ix-ul>${li(gen)}</ul>`;
+ <div class=sum>${T.q}: <b>${Q.length}</b> &nbsp;·&nbsp; ${T.m}: <b>${tot}</b> &nbsp;·&nbsp; ${T.d}: <b>${CFG.minutes}${T.u}</b></div>
+ <table class=pat><tr>${T.h.map(x=>'<th>'+x+'</th>').join('')}</tr>${pat}</table>
+ <h3>${RULE.name?esc(RULE.name)+' — ':''}${T.s}</h3><ul class=ix-ul>${li(spec)}</ul>
+ <h3>${T.g}</h3><ul class=ix-ul>${li(gen)}</ul>`;
 }
 function intro(sv){
  document.body.classList.add('ixp');
@@ -309,20 +373,24 @@ function intro(sv){
  <aside class=ix-r>${AVATAR}<input type=text id=nm maxlength=60 placeholder="Enter your name" value="${esc(n0)}" aria-label="Candidate name" autocomplete=name></aside></div>
  <div class=ix-ft id=ix-ft></div></div>`;
  const rs=sv?`<div class=resume><b>You have an unfinished attempt of this test.</b><br>Time left: <b>${hms((sv.endT-Date.now())/1000)}</b> &nbsp;·&nbsp; Candidate: <b>${esc(sv.nm||'Candidate')}</b><br><br><button class="go" type="button" id="rs-go">Resume test</button> &nbsp;<button class="btn" type="button" id="rs-new">Discard it and start fresh</button></div>`:'';
- const lang='<div class=ix-lang>View instructions in: <select id=ix-lg aria-label="Instruction language"><option>English</option></select></div>';
  const sc=$('#ix-sc'),ft=$('#ix-ft');
- const pg=n=>{
-  sc.scrollTop=0;
-  if(n==1){sc.innerHTML=rs+lang+genInstrHTML();
+ const pg=(n,keep)=>{
+  const top=keep?sc.scrollTop:0;
+  if(n==1){sc.innerHTML=rs+langRow()+genInstrHTML();
    ft.innerHTML='<div class=ix-nx><button class=ixb id=ix-nx type="button">Next '+CHEV+'</button></div>';
    $('#ix-nx').onclick=()=>pg(2);
-   if(sv){$('#rs-go').onclick=()=>resume(sv);$('#rs-new').onclick=()=>{store.del(SK);intro()}}}
-  else{sc.innerHTML=lang+examInstrHTML();
-   ft.innerHTML=`<label class=ix-dc><input type=checkbox id=ag><span>“I have read and understood the instructions. I declare that I will not use any prohibited material or unfair means (books, notes, other devices, help from others) during this test. I agree that in case of not adhering to the instructions, I shall be liable to disqualification from this test.”</span></label>
-   <div class=ix-bt><button class=ixb id=ix-pv type="button">${CHEVL} Previous</button><button class="ixb rdy" id=gb type="button" disabled>I am ready to begin</button><span></span></div>`;
+   if(sv){$('#rs-go').onclick=()=>resume(sv);$('#rs-new').onclick=()=>{store.del(SK);intro()}}
+   bindLang(()=>pg(1,1))}
+  else{sc.innerHTML=langRow()+examInstrHTML();
+   const dec=LG=='hi'?'“मैंने निर्देश पढ़ और समझ लिए हैं। मैं घोषणा करता/करती हूँ कि इस टेस्ट के दौरान मैं किसी भी प्रतिबंधित सामग्री या अनुचित साधन (किताबें, नोट्स, अन्य उपकरण, दूसरों की मदद) का उपयोग नहीं करूँगा/करूँगी। निर्देशों का पालन न करने पर मैं इस टेस्ट से अयोग्य घोषित किए जाने का पात्र रहूँगा/रहूँगी।”':'“I have read and understood the instructions. I declare that I will not use any prohibited material or unfair means (books, notes, other devices, help from others) during this test. I agree that in case of not adhering to the instructions, I shall be liable to disqualification from this test.”';
+   const was=$('#ag')&&$('#ag').checked;
+   ft.innerHTML=`<label class=ix-dc><input type=checkbox id=ag${was?' checked':''}><span>${dec}</span></label>
+   <div class=ix-bt><button class=ixb id=ix-pv type="button">${CHEVL} Previous</button><button class="ixb rdy" id=gb type="button" ${was?'':'disabled'}>I am ready to begin</button><span></span></div>`;
    $('#ag').onchange=e=>$('#gb').disabled=!e.target.checked;
    $('#ix-pv').onclick=()=>pg(1);
-   $('#gb').onclick=()=>{nm=$('#nm').value.trim()||'Candidate';store.set(NMK,nm==='Candidate'?'':nm);start()}}};
+   $('#gb').onclick=()=>{nm=$('#nm').value.trim()||'Candidate';store.set(NMK,nm==='Candidate'?'':nm);start()};
+   bindLang(()=>pg(2,1))}
+  sc.scrollTop=top};
  pg(1);
 }
 function boot(){
