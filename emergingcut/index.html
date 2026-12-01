@@ -272,7 +272,7 @@ $('#zm2').oninput=e=>{S.z=+e.target.value;redraw()};$('#q').onchange=e=>{S.q=+e.
 const redraw=()=>{if(!playing&&clips[sel])draw(clips[sel].v);else if(!playing)draw(null)};
 $('#ar').onchange=redraw;$('#fit').onchange=e=>{S.fit=e.target.value;redraw()};
 ['br','co','sa','gr'].forEach(k=>$('#'+k).oninput=e=>{S[k]=+e.target.value;redraw()});
-$('#txt').oninput=e=>{S.txt=e.target.value;redraw()};$('#wm').onchange=e=>{S.wm=e.target.checked;redraw()};
+$('#wm').onchange=e=>{S.wm=e.target.checked;redraw()};
 $('#rot').onclick=()=>{S.rot=(S.rot+90)%360;redraw()};$('#flp').onclick=()=>{S.flip=!S.flip;redraw()};
 $('#tv').onclick=()=>{$('#tl').style.display='';$('#vid').style.display='';$('#pdf').style.display='none';$('#tv').className='on';$('#tp').className=''};
 $('#tp').onclick=()=>{$('#tl').style.display='none';$('#vid').style.display='none';$('#pdf').style.display='';$('#tp').className='on';$('#tv').className=''};
