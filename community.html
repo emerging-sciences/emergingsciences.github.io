@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Lectures — Emerging Sciences</title>
+<meta name="description" content="Free lectures and PDFs made by teachers and students. Every item is checked by the Emerging Sciences team before it is published.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06070d">
+<style>
+.cm-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.cm-tools .a-in{width:auto;flex:1 1 150px;min-width:0}
+.cm-tools #cm-q{flex:2 1 220px}
+.cm-count{font-size:13px;color:var(--text3);margin:4px 0 10px}
+.cm-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cm-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}
+.cm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(0,0,0,.65);border:2px solid #fff;color:#fff;font-size:20px}
+.cm-thumb:hover .cm-play{border-color:var(--blue);color:var(--blue)}
+.cm-thumb.nov{cursor:default;display:grid;place-items:center;color:var(--text3);font-size:14px;background:var(--blue-light)}
+.cm-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.cm-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cm-body h3{margin:0;color:var(--text);font-size:16px;line-height:1.35}
+.cm-by{font-size:13px;color:var(--text2);margin:0}
+.cm-desc{font-size:14px;color:var(--text2);margin:0;overflow-wrap:anywhere}
+.cm-act{margin-top:auto;padding-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cm-act a{padding:7px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;color:var(--text);font-weight:500;text-decoration:none}
+.cm-act a:hover{border-color:var(--blue);color:var(--blue)}
+.cm-act a.cm-rep{margin-left:auto;border-color:transparent;color:var(--text3);font-size:12px}
+.cm-state{border:1px dashed var(--border-strong);border-radius:var(--radius);padding:24px;color:var(--text2);text-align:center;margin:10px 0}
+.cm-note{margin-top:2rem;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text3)}
+.cm-note b{color:var(--text2)}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo-full.png" alt=""><b>Emerging Sciences</b></div>
+<script>try{if(sessionStorage.getItem('es_splash')){document.getElementById('splash').remove()}else{sessionStorage.setItem('es_splash','1');setTimeout(function(){var s=document.getElementById('splash');s&&s.remove()},1900)}}catch(e){}</script>
+
+<script src="nav.js" data-part="hdr"></script>
+
+<section class="section" id="community">
+<div class="section-inner">
+  <div class="crumbs"><a href="lectures.html">Lectures</a> <span>/ Community</span></div>
+  <h1 class="a-h">Community Lectures</h1>
+  <p>Teachers aur students ke banaye free lectures aur PDFs. Publish hone se pehle har item Emerging Sciences team check karti hai.</p>
+
+  <div class="btns">
+    <a id="cm-submit" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" hidden>Apna lecture bhejo</a>
+    <a href="studio/">Studio</a>
+    <a href="emergingcut/">Emerging Cut</a>
+  </div>
+  <small>Video banane aur edit karne ke liye Studio aur Emerging Cut free use karo. Phir video YouTube par daal ke yahan bhejo.</small>
+
+  <div class="cm-tools">
+    <input id="cm-q" class="a-in" type="search" placeholder="Topic, subject ya teacher ka naam" aria-label="Search lectures">
+    <select id="cm-exam" class="a-in" aria-label="Exam"><option value="">All exams</option></select>
+    <select id="cm-sub" class="a-in" aria-label="Subject"><option value="">All subjects</option></select>
+  </div>
+  <div id="cm-count" class="cm-count" aria-live="polite"></div>
+
+  <div id="cm-list" class="a-grid"></div>
+  <div id="cm-state" class="cm-state">Loading lectures…</div>
+
+  <div class="cm-note"><b>Dhyan rakho:</b> Ye content teachers ne khud banaya hai aur unke apne YouTube / Google Drive par rehta hai.
+    Emerging Sciences sirf platform deta hai. Kuch galat ya copyrighted dikhe to us card ka <i>Report</i> dabao, hum jaldi hata denge.</div>
+</div>
+</section>
+
+<script src="nav.js" data-part="nav"></script>
+<script>
+/* ===== SETTINGS: sirf ye 3 links bharne hain (NOTES: community-setup.md dekho) ===== */
+var CM_CSV    = "";   /* Approved tab ka "Publish to web" CSV link */
+var CM_SUBMIT = "";   /* Teacher submission Google Form ka link */
+var CM_REPORT = "";   /* Report wale Google Form ka link */
+/* ================================================================================ */
+
+(function(){
+var KEYS=["teacher","exam","subject","title","youtube","pdf","description"];
+var $=function(id){return document.getElementById(id)};
+var items=[];
+
+function parseCSV(t){
+  var rows=[],r=[],f="",q=false,i,c;
+  for(i=0;i<t.length;i++){c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){r.push(f);f=""}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=""}
+    else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  return rows}
+
+/* sirf https + allowed host, baaki sab ignore */
+function safe(s,hosts){try{var u=new URL((s||"").trim());return(u.protocol==="https:"&&hosts.indexOf(u.hostname)>-1)?u:null}catch(e){return null}}
+function ytId(s){
+  var u=safe(s,["www.youtube.com","youtube.com","m.youtube.com","youtu.be"]);if(!u)return null;
+  var id=u.hostname==="youtu.be"?u.pathname.slice(1):(/^\/(embed|shorts)\//.test(u.pathname)?u.pathname.split("/")[2]:u.searchParams.get("v"));
+  return(id&&/^[A-Za-z0-9_-]{11}$/.test(id))?id:null}
+function drive(s){var u=safe(s,["drive.google.com","docs.google.com"]);return u?u.href:null}
+function clip(s,n){return(s||"").trim().slice(0,n)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+function toItems(rows){
+  var head=rows[0].map(function(h){return h.trim().toLowerCase()}),idx={};
+  KEYS.forEach(function(k){idx[k]=head.findIndex(function(h){return h.indexOf(k)>-1})});
+  return rows.slice(1).map(function(r){
+    var g=function(k){return idx[k]>=0?(r[idx[k]]||""):""};
+    return{teacher:clip(g("teacher"),60),exam:clip(g("exam"),40),subject:clip(g("subject"),40),
+      title:clip(g("title"),120),desc:clip(g("description"),300),yt:ytId(g("youtube")),pdf:drive(g("pdf"))}
+  }).filter(function(x){return x.title&&(x.yt||x.pdf)})}
+
+function fill(sel,vals){
+  var seen={};vals.filter(Boolean).sort().forEach(function(v){if(seen[v])return;seen[v]=1;var o=el("option","",v);o.value=v;sel.appendChild(o)})}
+
+function card(x){
+  var c=el("article","a-card cm-card");
+  if(x.yt){
+    var b=el("button","cm-thumb");b.type="button";b.setAttribute("aria-label","Play: "+x.title);
+    var im=el("img");im.loading="lazy";im.alt="";im.src="https://i.ytimg.com/vi/"+x.yt+"/hqdefault.jpg";
+    b.appendChild(im);b.appendChild(el("span","cm-play","▶"));
+    b.addEventListener("click",function(){
+      var f=document.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+x.yt+"?autoplay=1&rel=0";
+      f.title=x.title;f.allowFullscreen=true;f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+      b.replaceWith(f)});
+    c.appendChild(b)
+  }else c.appendChild(el("div","cm-thumb nov","PDF only"));
+  var body=el("div","cm-body");
+  body.appendChild(el("h3","",x.title));
+  if(x.teacher)body.appendChild(el("p","cm-by","By "+x.teacher));
+  var tags=el("div","tags");
+  [x.exam,x.subject].filter(Boolean).forEach(function(t){tags.appendChild(el("span","tag",t))});
+  if(tags.children.length)body.appendChild(tags);
+  if(x.desc)body.appendChild(el("p","cm-desc",x.desc));
+  var act=el("div","cm-act");
+  if(x.pdf){var a=el("a","","Open PDF");a.href=x.pdf;a.target="_blank";a.rel="noopener noreferrer nofollow ugc";act.appendChild(a)}
+  if(/^https:\/\//.test(CM_REPORT)){var r=el("a","cm-rep","Report");r.href=CM_REPORT;r.target="_blank";r.rel="noopener noreferrer";act.appendChild(r)}
+  body.appendChild(act);c.appendChild(body);return c}
+
+function render(){
+  var q=$("cm-q").value.trim().toLowerCase(),ex=$("cm-exam").value,sb=$("cm-sub").value;
+  var list=items.filter(function(x){
+    return(!ex||x.exam===ex)&&(!sb||x.subject===sb)&&
+      (!q||(x.title+" "+x.teacher+" "+x.subject+" "+x.exam+" "+x.desc).toLowerCase().indexOf(q)>-1)});
+  var box=$("cm-list");box.replaceChildren.apply(box,list.map(card));
+  $("cm-count").textContent=list.length+" lecture"+(list.length===1?"":"s");
+  var st=$("cm-state");
+  if(list.length){st.hidden=true}else{st.hidden=false;
+    st.textContent=items.length?"Is search se kuch nahi mila. Filter badal ke dekho.":"Abhi koi community lecture publish nahi hua. Pehla lecture aap bhejo!"}}
+
+async function init(){
+  var sb=$("cm-submit");
+  if(/^https:\/\//.test(CM_SUBMIT)){sb.href=CM_SUBMIT;sb.hidden=false}
+  var st=$("cm-state");
+  if(!/^https:\/\//.test(CM_CSV)){st.textContent="Community lectures jald aa rahe hain.";return}
+  try{
+    var res=await fetch(CM_CSV);if(!res.ok)throw new Error(res.status);
+    var rows=parseCSV(await res.text());
+    items=rows.length>1?toItems(rows):[];
+    fill($("cm-exam"),items.map(function(x){return x.exam}));
+    fill($("cm-sub"),items.map(function(x){return x.subject}));
+    ["cm-q","cm-exam","cm-sub"].forEach(function(id){$(id).addEventListener("input",render)});
+    render()
+  }catch(e){st.textContent="Lectures load nahi ho paaye. Internet check karke page dobara kholo."}}
+init();
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</body>
+</html>
