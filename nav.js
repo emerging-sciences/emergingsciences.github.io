@@ -4,7 +4,7 @@
 (function(){
   var me=document.currentScript,part=me&&me.getAttribute('data-part');
   var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  var cur={'index.html':'home','':'home','lectures.html':'lectures','watch.html':'lectures','material.html':'material','notes.html':'material','mock.html':'mock','test.html':'mock','doubts.html':'doubts','focus.html':'focus'}[file];
+  var cur={'index.html':'home','':'home','lectures.html':'lectures','watch.html':'lectures','material.html':'material','notes.html':'material','mock.html':'mock','test.html':'mock','doubts.html':'doubts','focus.html':'focus','studio.html':'studio'}[file];
   /* ---- dark / light theme (saved in localStorage as es_theme) ---- */
   var TK='es_theme',root=document.documentElement;
   function savedTheme(){try{var t=localStorage.getItem(TK);if(t==='light'||t==='dark')return t}catch(e){}return 'dark'}
