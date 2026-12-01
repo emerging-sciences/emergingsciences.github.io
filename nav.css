@@ -168,6 +168,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .hdr::after,.hdr-om,.hdr-om::after,.hdr-om .sp,.hdr-om .jsr,.hdr-om .om,.hdr-om .bow,.hdr-om .flag{animation:none}
+  @media (max-width:768px){.hdr-r .hdr-studio{display:none}}
 }
  
 
