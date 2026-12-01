@@ -43,7 +43,7 @@
      The owner pastes the "pre-filled link" (each question filled with its key word: oid, name, email ...).
      We read the form id and the entry numbers from it, so nothing has to be typed by hand. */
   function parseForm() {
-    var f = C.form || {}, res = { ok: false, id: '', map: {}, missing: [], err: '' };
+    var f = C.form || {}, res = { ok: false, id: '', map: {}, missing: [], err: '', others: [], auto: null };
     if (f.id && f.entries) { res.id = String(f.id); KEYS.forEach(function (k) { if (f.entries[k]) res.map[k] = String(f.entries[k]); }); }
     else {
       var link = String(f.prefillLink || '').trim();
@@ -52,9 +52,19 @@
       if (!m) { res.err = 'This is not a Google Form link. It must contain /forms/d/e/.../viewform'; return res; }
       res.id = m[1];
       var u; try { u = new URL(link); } catch (e) { res.err = 'The link could not be read. Copy it again.'; return res; }
-      u.searchParams.forEach(function (v, k) { if (/^entry\.\d+$/.test(k)) { var key = String(v).trim().toLowerCase(); if (KEYS.indexOf(key) > -1) res.map[key] = k; } });
+      u.searchParams.forEach(function (v, k) {
+        if (!/^entry\.\d+$/.test(k)) return;
+        var key = String(v).trim().toLowerCase();
+        if (KEYS.indexOf(key) > -1 && !res.map[key]) res.map[key] = k; else res.others.push({ k: k, v: String(v) });
+      });
     }
     res.missing = KEYS.filter(function (k) { return !res.map[k]; });
+    /* Browsers often autofill the real name/email into a pre-filled box. If exactly one key word is missing and exactly one
+       box has some other text, that box is the missing one. */
+    if (res.missing.length === 1 && res.others.length === 1) {
+      res.map[res.missing[0]] = res.others[0].k; res.auto = { key: res.missing[0], entry: res.others[0].k, value: res.others[0].v };
+      res.others = []; res.missing = [];
+    }
     res.ok = !!res.id && res.missing.length === 0;
     if (!res.ok && !res.err) res.err = 'These questions were not found in the link: ' + res.missing.join(', ');
     return res;
@@ -96,7 +106,9 @@
       + '<table><tr><td>Google Form id</td><td class="' + (F.id ? 'y' : 'n') + '">' + (F.id ? '\u2713 <code>' + esc(F.id.slice(0, 14)) + '\u2026</code>' : '\u2717 ' + esc(F.err)) + '</td></tr>'
       + '<tr><td>UPI id</td><td class="' + (upiId ? 'y' : 'n') + '">' + (upiId ? '\u2713 <code>' + esc(upiId) + '</code> \u00b7 name: ' + esc(payee) : '\u2717 add it in support-data.js or notes-data.js') + '</td></tr></table>'
       + '<b>Form questions found in your link</b><table>' + rows + '</table>'
-      + (F.id && F.missing.length ? '<p class="n" style="margin:0 0 8px">Missing: ' + esc(F.missing.join(', ')) + '. In the pre-filled link, type exactly this word in that question.</p>' : '')
+      + (F.auto ? '<p style="margin:0 0 8px;color:var(--text2)">\u2713 <code>' + esc(F.auto.key) + '</code> was matched automatically to <code>' + esc(F.auto.entry) + '</code> (its text in your link was \u201c' + esc(F.auto.value) + '\u201d, probably browser autofill). It works, but it is better to make a fresh pre-filled link and type exactly <code>' + esc(F.auto.key) + '</code> there.</p>' : '')
+      + (F.id && F.missing.length ? '<p class="n" style="margin:0 0 8px">Missing: ' + esc(F.missing.join(', ')) + '. In the pre-filled link, type exactly this word in that question.</p>'
+        + (F.others.length ? '<p style="margin:0 0 4px;color:var(--text2)">These boxes in your link contain other text:</p><table>' + F.others.map(function (o) { return '<tr><td><code>' + esc(o.k) + '</code></td><td><code>' + esc(o.v || '(empty)') + '</code></td></tr>'; }).join('') + '</table>' : '<p style="margin:0 0 8px;color:var(--text2)">The link has no box for it at all. Make sure the form has that question, then copy the pre-filled link again.</p>') : '')
       + '<b>Notes</b><table>' + prod + '</table>'
       + '<button type="button" class="nt-btn alt" data-act="test"' + (F.ok ? '' : ' disabled') + '>Send a test request</button>'
       + '<div id="ntTest" style="margin-top:8px;color:var(--text2)"></div></section>';
@@ -195,14 +207,16 @@
       var qr = ''; try { var q = qrcode(0, 'M'); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: 'UPI payment QR code' }); } catch (e) { qr = ''; }
       h += head('Pay ' + rs(st.amount) + ' by UPI', 'Last step')
         + '<div class="nt-amt"><small>Pay exactly</small><b>' + rs(st.amount) + '</b><small>to ' + esc(payee) + '</small></div>'
-        + (mobile ? '<a class="nt-btn full" href="' + esc(link) + '">Pay ' + rs(st.amount) + ' with UPI app</a>' : '')
-        + (qr ? (mobile ? '<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--text2);font-size:14px">Show QR code (to scan from another phone)</summary><div class="nt-qr">' + qr + '</div></details>' : '<div class="nt-qr">' + qr + '</div><p style="text-align:center;margin:0;color:var(--text2);font-size:14px">Scan with any UPI app.</p>') : '')
-        + '<p style="margin:12px 0 4px;color:var(--text2);font-size:14px">Or pay manually. UPI id:</p><span class="nt-code">' + esc(upiId) + '</span><button type="button" class="nt-btn alt" style="min-height:38px;padding:8px 12px" data-act="copyupi">Copy UPI id</button>'
-        + '<p style="margin:8px 0 0;color:var(--text2);font-size:13.5px">Order ID (write it in the UPI remark): <b style="color:var(--text)">' + esc(st.oid) + '</b></p>'
+        + '<ol class="nt-list" style="margin-top:6px"><li>Copy the UPI id below.</li>'
+        + '<li>Open any UPI app (PhonePe, Google Pay, Paytm, BHIM) and choose <b>Pay to UPI ID</b>.</li>'
+        + '<li>Paste it, check that the name shows <b>' + esc(payee) + '</b>, and enter exactly <b>' + rs(st.amount) + '</b>. Write <b>' + esc(st.oid) + '</b> in the remark.</li>'
+        + '<li>After paying, type the 12-digit UTR below.</li></ol>'
+        + '<div style="margin:10px 0 4px"><span class="nt-code">' + esc(upiId) + '</span><button type="button" class="nt-btn alt" style="min-height:38px;padding:8px 12px" data-act="copyupi">Copy UPI id</button></div>'
+        + (qr ? '<p style="margin:12px 0 0;color:var(--text2);font-size:14px">Or scan this QR with any UPI app. On one phone: take a screenshot, then in your UPI app choose <b>Scan</b> and pick the screenshot from your gallery.</p><div class="nt-qr">' + qr + '</div>' : '')
         + '<label class="nt-lab" for="f_utr">UTR / UPI reference number <small>(12 digits, shown in your payment app after paying)</small></label>'
         + '<input class="nt-in" id="f_utr" data-f="utr" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="e.g. 412345678901" value="' + esc(st.utr) + '">'
         + errBox() + '<div class="nt-row"><button type="button" class="nt-btn alt" data-act="back">Back</button><button type="button" class="nt-btn" data-act="next"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? 'Sending\u2026' : 'I have paid') + '</button></div>'
-        + '<p style="margin:12px 0 0;color:var(--text3);font-size:12.5px">Pay only to this UPI id. We never ask for your PIN or OTP.</p>';
+        + '<p style="margin:12px 0 0;color:var(--text3);font-size:12.5px">Pay only to this UPI id. We never ask for your PIN or OTP. If a UPI app shows a \u201cpayment may fail\u201d alert, use the UPI id or QR above instead of a payment link.</p>';
     } else if (st.step === 'done') {
       var paid = st.amount > 0;
       h += '<div class="nt-dh"><span></span><button type="button" class="nt-x" data-act="close" aria-label="Close">\u2715</button></div>'
