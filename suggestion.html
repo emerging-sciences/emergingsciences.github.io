@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Suggestions &amp; Problems — Emerging Sciences</title>
+<meta name="description" content="Tell us what problem you are facing on Emerging Sciences — website, lectures, study material, mocks, whiteboard, focus mode or editor — and what we can do about it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06070d">
+<script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
+(function(){try{var t=localStorage.getItem('es_theme');if(t!=='light'&&t!=='dark')t='dark';
+document.documentElement.setAttribute('data-theme',t);
+if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#F7F8FC')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  body{overflow-x:hidden}
+  .hdr-r a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}
+  .bnav{padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (max-width:768px){
+    footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+    .hdr-r{gap:2px}
+  }
+</style>
+<style>
+  /* Suggestion page */
+  .sg-wrap{max-width:760px;margin:0 auto}
+  .sg-card{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:1.4rem;margin-top:1.1rem}
+  .sg-step{display:flex;align-items:center;gap:10px;margin:0 0 .35rem}
+  .sg-step i{font-style:normal;flex-shrink:0;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:13px;background:var(--accent,#4f46e5);color:#fff}
+  .sg-step b{font-family:var(--font-d);font-size:16.5px;color:var(--text)}
+  .sg-hint{margin:0 0 .9rem 36px;font-size:13px;line-height:1.55;color:var(--text2)}
+  .sg-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sg-chip{position:relative}
+  .sg-chip input{position:absolute;opacity:0;pointer-events:none}
+  .sg-chip span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;font-size:14px;color:var(--text2);cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+  .sg-chip input:checked + span{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:#fff}
+  .sg-chip input:focus-visible + span{outline:2px solid var(--accent,#4f46e5);outline-offset:2px}
+  .sg-ta{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:16px;line-height:1.55}
+  .sg-ta:focus{outline:2px solid var(--accent,#4f46e5);outline-offset:1px}
+  .sg-count{text-align:right;font-size:12px;color:var(--text2);margin-top:4px}
+  .sg-send{display:flex;flex-wrap:wrap;gap:10px;margin-top:.4rem}
+  .sg-btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:600;color:#fff;cursor:pointer}
+  .sg-btn.tg{background:#229ED9}
+  .sg-btn.gm{background:#EA4335}
+  .sg-btn:active{transform:scale(.98)}
+  .sg-copy{margin-top:10px;background:none;border:0;padding:6px 0;font:inherit;font-size:13px;color:var(--text2);text-decoration:underline;cursor:pointer}
+  .sg-status{margin-top:.9rem;padding:.8rem 1rem;border-radius:10px;font-size:13.5px;line-height:1.6;display:none}
+  .sg-status.show{display:block}
+  .sg-status.err{background:rgba(239,68,68,.12);color:#ef4444}
+  .sg-status.ok{background:var(--blue-light);color:var(--text2)}
+  .sg-note{margin-top:1rem;font-size:12.5px;line-height:1.6;color:var(--text2)}
+</style>
+</head>
+<body>
+
+<script src="nav.js" data-part="hdr"></script>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="sg-wrap">
+      <div class="sec-label">Suggestions</div>
+      <h1 class="sec-title">Aapko kya problem aa rahi hai?</h1>
+      <p class="sec-sub">Website, lectures, study material, mocks, whiteboard, focus mode ya editor &mdash; jo bhi cheez aapko theek nahi lagi ya jo behtar ho sakti hai, yahan likh do. Hum har message padhte hain aur jawab dete hain.</p>
+
+      <div class="sg-card">
+        <div class="sg-step"><i>1</i><b>Problem kis cheez me hai?</b></div>
+        <p class="sg-hint">Ek ya zyada chun sakte ho.</p>
+        <div class="sg-chips" id="sgCats">
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Website UI"><span>🖥 Website UI</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Lectures"><span>▶ Lectures</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Study Material"><span>📄 Study Material</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Mocks design"><span>📝 Mocks design</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Whiteboard"><span>🖊 Whiteboard</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Focus"><span>🎯 Focus</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Editor"><span>✂ Editor</span></label>
+          <label class="sg-chip"><input type="checkbox" name="cat" value="Other"><span>✨ Other</span></label>
+        </div>
+      </div>
+
+      <div class="sg-card">
+        <div class="sg-step"><i>2</i><b>Actual problem kya hai?</b></div>
+        <p class="sg-hint">Jo bhi dikkat aa rahi hai, apne shabdon me poori likho. Kaunsa page ya lecture tha, wo bhi bata do.</p>
+        <textarea class="sg-ta" id="sgProblem" maxlength="600" placeholder="Jaise: Mock test me timer ke saath question palette chhupa jata hai..." aria-label="Actual problem"></textarea>
+        <div class="sg-count"><span id="sgProblemN">0</span>/600</div>
+      </div>
+
+      <div class="sg-card">
+        <div class="sg-step"><i>3</i><b>What we can do &mdash; hum kya kar sakte hain?</b></div>
+        <p class="sg-hint">Aapke hisab se isse kaise theek kiya ja sakta hai ya kya naya add ho sakta hai? (optional, par bahut kaam ka)</p>
+        <textarea class="sg-ta" id="sgIdea" maxlength="600" placeholder="Jaise: Palette ko ek button se dikhane aur chhupane ka option de sakte ho..." aria-label="What we can do"></textarea>
+        <div class="sg-count"><span id="sgIdeaN">0</span>/600</div>
+      </div>
+
+      <div class="sg-card">
+        <div class="sg-step"><i>4</i><b>Hume bhejo</b></div>
+        <p class="sg-hint">Button dabate hi aapka likha hua message pehle se bhara hua khul jayega. Bas wahan <b>Send</b> dabana hai.</p>
+        <div class="sg-send">
+          <button type="button" class="sg-btn tg" id="sgTg">✈ Send on Telegram</button>
+          <button type="button" class="sg-btn gm" id="sgGm">✉ Send on Gmail</button>
+        </div>
+        <button type="button" class="sg-copy" id="sgCopy">Message copy karo (agar app na khule)</button>
+        <div class="sg-status" id="sgStatus" role="status" aria-live="polite"></div>
+        <p class="sg-note">Aapka message hume Telegram ya Gmail par aapke naam/ID ke saath milta hai, isliye hum seedha aapko jawab de sakte hain. Is page par aapka koi data save nahi hota.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Emerging Sciences</div>
+    <p><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="support.html">Support</a> &middot; <a href="notes.html">Short Notes</a> &middot; <a href="how-to-use.html">Focus Mode guide</a></p>
+    <p>Free for every student. Created by Piyush Agarwal.</p>
+  </div>
+</footer>
+
+<script src="nav.js" data-part="nav"></script>
+
+<script>
+(function(){
+  var TG_USER = 'emergingsciences';
+  var MAIL_TO = 'pk481821@gmail.com';
+
+  function $(id){ return document.getElementById(id); }
+  var prob = $('sgProblem'), idea = $('sgIdea'), box = $('sgStatus');
+
+  function bindCount(ta, out){
+    var n = $(out);
+    function upd(){ n.textContent = ta.value.length; }
+    ta.addEventListener('input', upd); upd();
+  }
+  bindCount(prob, 'sgProblemN');
+  bindCount(idea, 'sgIdeaN');
+
+  function show(kind, text){
+    box.className = 'sg-status show ' + kind;
+    box.textContent = text;
+  }
+
+  function cats(){
+    var a = [];
+    var els = document.querySelectorAll('input[name="cat"]:checked');
+    for (var i = 0; i < els.length; i++) a.push(els[i].value);
+    return a;
+  }
+
+  /* returns {subject, text} or null (and shows the error) */
+  function build(){
+    var c = cats(), p = prob.value.trim(), s = idea.value.trim();
+    if (!c.length){ show('err', 'Pehle upar se kam se kam ek cheez chuno (jaise Lectures ya Whiteboard).'); return null; }
+    if (p.length < 5){ show('err', 'Actual problem box me apni problem likho, phir bhejo.'); return null; }
+    var cat = c.join(', ');
+    var text =
+      'Emerging Sciences - Suggestion\n\n' +
+      'Category: ' + cat + '\n\n' +
+      'Problem:\n' + p + '\n\n' +
+      'What we can do:\n' + (s || '-');
+    return { subject: 'Suggestion: ' + cat + ' - Emerging Sciences', text: text };
+  }
+
+  function openUrl(url){
+    var w = window.open(url, '_blank');
+    if (w){ try{ w.opener = null; }catch(e){} } else { location.href = url; }
+  }
+
+  $('sgTg').addEventListener('click', function(){
+    var m = build(); if (!m) return;
+    openUrl('https://t.me/' + TG_USER + '?text=' + encodeURIComponent(m.text));
+    show('ok', 'Telegram khul gaya. Ab wahan message ke neeche wala Send button dabao, tabhi hume milega. Dhanyavaad! 🙏');
+  });
+
+  $('sgGm').addEventListener('click', function(){
+    var m = build(); if (!m) return;
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile){
+      location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.text);
+    } else {
+      openUrl('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_TO) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.text));
+    }
+    show('ok', 'Gmail khul gaya. Ab wahan Send dabao, tabhi hume milega. Dhanyavaad! 🙏');
+  });
+
+  $('sgCopy').addEventListener('click', function(){
+    var m = build(); if (!m) return;
+    function done(){ show('ok', 'Message copy ho gaya. Ab Telegram me @' + TG_USER + ' ko ya ' + MAIL_TO + ' par paste karke bhej do.'); }
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = m.text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ show('err', 'Copy nahi ho paya. Upar likha hua text khud select karke copy kar lo.'); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(m.text).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
