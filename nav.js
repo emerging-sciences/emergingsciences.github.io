@@ -30,6 +30,7 @@
      +'<a href="https://x.com/emergingsc28041" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">'+fill('<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>')+'</a>'
      +'<a href="focus.html" aria-label="Focus mode"'+(file==='focus.html'?' style="color:var(--blue)"':'')+'>'+ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>')+'</a>'
             +'<a href="studio/" class="hdr-studio" aria-label="Studio" title="Emerging Sciences Studio">'+ic('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 3 4-4"/>')+'</a>'
+       '<a href="emergingcut/" aria-label="Emerging Cut" title="Emerging Cut">' + ic('<path d="..."/>') + '</a>'
      +'<a href="search.html" aria-label="Search">'+ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')+'</a><button type="button" class="th-toggle" aria-label="Switch to light theme">'
      +ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>').replace('<svg ','<svg class="th-sun" ')
      +ic('<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>').replace('<svg ','<svg class="th-moon" ')
