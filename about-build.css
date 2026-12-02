@@ -1,0 +1,66 @@
+/* ==========================================================================
+   About — "self-assembling" animation (about-build.js)
+   Sirf About card ko affect karta hai. Colors theme.css ke variables se aate hain,
+   isliye dark/light dono theme me chalta hai.
+   ========================================================================== */
+.about-card{position:relative}
+.ab-wrap{position:relative}
+
+/* ---- wireframe stage ---- */
+.about-card.ab-building [data-ab]{
+  position:relative;
+  outline:1.5px dashed var(--blue);
+  outline-offset:3px;
+  background:var(--blue-light);
+  border-radius:6px;
+  color:var(--text3)!important;
+  transition:outline-color .5s,background .5s,color .6s;
+}
+.about-card.ab-building .about-avatar{background:transparent;color:var(--blue)}
+.about-card.ab-building [data-ab] strong{color:inherit}
+.about-card.ab-building [data-ab] a{color:inherit;text-decoration:none}
+
+/* size label (like 412 × 56) */
+.ab-dim{
+  position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);
+  background:var(--blue);color:#fff;font:600 9.5px/1 var(--font-d,sans-serif);
+  padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:3;
+  opacity:0;transition:opacity .3s;
+}
+.ab-show-dim .ab-dim{opacity:1}
+
+/* ---- styling pass ---- */
+.about-card.ab-styled [data-ab]{outline-color:transparent;background:transparent}
+.about-card.ab-styled .about-avatar{background:var(--blue)!important;color:#fff!important;transition:background .6s,color .6s,transform .5s cubic-bezier(.2,1.4,.4,1);transform:scale(1.08)}
+.about-card.ab-styled .about-avatar{animation:abPop .6s cubic-bezier(.2,1.4,.4,1)}
+.about-card.ab-styled .about-text h3{color:var(--text)!important}
+.about-card.ab-styled .about-text p{color:var(--text2)!important}
+.about-card.ab-styled .about-text strong{color:var(--text)}
+.about-card.ab-styled .about-text a{color:var(--blue)}
+@keyframes abPop{0%{transform:scale(.7)}100%{transform:scale(1.08)}}
+.about-card.ab-done .about-avatar{transform:none}
+
+/* ---- cursors ---- */
+.ab-cursor{
+  position:absolute;left:0;top:0;z-index:5;pointer-events:none;
+  will-change:transform;transition:opacity .4s;
+}
+.ab-cursor svg{display:block;width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.ab-cursor span{
+  position:absolute;left:12px;top:13px;color:#06070d;font:700 10px/1 var(--font-d,sans-serif);
+  padding:3px 7px;border-radius:5px;white-space:nowrap;letter-spacing:.2px;
+}
+.ab-cursor.ab-out{opacity:0}
+
+/* ---- footer row: caption + replay ---- */
+.ab-foot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px auto 0;font-size:12.5px;color:var(--text3)}
+.ab-replay{
+  background:transparent;color:var(--text2);border:1px solid var(--border-strong);border-radius:99px;
+  padding:6px 14px;font:600 12.5px var(--font-b,sans-serif);cursor:pointer;transition:border-color .2s,color .2s;
+}
+.ab-replay:hover,.ab-replay:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+.ab-replay[disabled]{opacity:.45;cursor:default;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ab-cursor,.ab-foot{display:none!important}
+}
