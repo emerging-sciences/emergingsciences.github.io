@@ -85,7 +85,12 @@ footer#tl{padding:8px 12px;background:var(--p);border-top:1px solid var(--ln);ma
 <div class="bar"><button class="b" id="shot">Save frame</button><button class="b" id="clr">Clear all</button></div>
 </section>
 
-<section><h2>Text and images</h2><div class="row" style="margin:0 0 10px;flex-wrap:wrap"><button class="b" id="addt2">Add text</button><button class="b" id="addi2">Add image</button><button class="b" id="addsub">Import subtitles (.srt)</button></div><input id="sfile" type="file" accept=".srt,.vtt,text/plain" hidden><input id="ifile" type="file" accept="image/*" hidden><div id="op" style="margin-bottom:14px"></div><h2>Edit</h2>
+<section><h2>Text and images</h2><div class="row" style="margin:0 0 10px;flex-wrap:wrap"><button class="b" id="addt2">Add text</button><button class="b" id="addi2">Add image</button><button class="b" id="addsub">Import subtitles (.srt)</button></div><input id="sfile" type="file" accept=".srt,.vtt,text/plain" hidden><input id="ifile" type="file" accept="image/*" hidden><div id="op" style="margin-bottom:14px"></div>
+<h2>Auto subtitles</h2>
+<div class="f"><label>Spoken language</label><select id="al"><option value="auto">Auto (English / Hindi / Hinglish)</option><option value="en">English</option><option value="hi">Hindi (देवनागरी)</option><option value="hing">Hinglish (Roman letters)</option></select></div>
+<div class="f"><label>Model</label><select id="am"><option value="small">Accurate (about 250 MB, slower)</option><option value="base">Fast (about 75 MB)</option></select></div>
+<div class="row" style="flex-wrap:wrap"><button class="b" id="acap">Generate subtitles</button><button class="b" id="srt">Download .srt</button></div>
+<div id="amsg" style="color:var(--m);font-size:12px;margin:8px 0 14px"></div><h2>Edit</h2>
 <div class="f"><label>Canvas size</label><select id="ar"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></div>
 <div class="f"><label>Fit</label><select id="fit"><option value="contain">Fit inside (black bars)</option><option value="cover">Fill (crop)</option><option value="blur">Fit + blurred background</option></select></div>
 <div class="f"><label>Rotate / flip</label><div class="row"><button class="b" id="rot">Rotate 90°</button><button class="b" id="flp">Flip</button></div></div>
@@ -221,7 +226,7 @@ $('#empty').onclick=()=>$('#file').click();$('#file').onchange=e=>{files(e.targe
 document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)($('#pdf').style.display=='none'?files:padd)(e.dataTransfer.files)};
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function drawO(gt){const W=cv.width,H=cv.height;O.forEach(o=>{o.box=null;if(gt<o.s||gt>o.e)return;let w,h;cx.save();
-  if(o.t=='text'){const fs=o.sz*H;cx.font=`700 ${fs}px Calibri,Segoe UI,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';w=Math.min(W*.92,Math.max(40,cx.measureText(o.text).width));h=fs*1.25;cx.lineWidth=fs/7;cx.lineJoin='round';cx.strokeStyle='rgba(0,0,0,.85)';cx.strokeText(o.text,o.x*W,o.y*H,W*.92);cx.fillStyle=o.c;cx.fillText(o.text,o.x*W,o.y*H,W*.92)}
+  if(o.t=='text'){const fs=o.sz*H;cx.font=`700 ${fs}px Calibri,Segoe UI,Nirmala UI,Mangal,Noto Sans Devanagari,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';w=Math.min(W*.92,Math.max(40,cx.measureText(o.text).width));h=fs*1.25;cx.lineWidth=fs/7;cx.lineJoin='round';cx.strokeStyle='rgba(0,0,0,.85)';cx.strokeText(o.text,o.x*W,o.y*H,W*.92);cx.fillStyle=o.c;cx.fillText(o.text,o.x*W,o.y*H,W*.92)}
   else{w=o.sz*W;h=w*o.im.naturalHeight/o.im.naturalWidth;cx.drawImage(o.im,o.x*W-w/2,o.y*H-h/2,w,h)}
   cx.restore();o.box=[o.x*W-w/2,o.y*H-h/2,w,h]});
   const o=O.find(o=>o.id==osel);if(o&&o.box&&!rec){const[x,y,w,h]=o.box;cx.save();cx.strokeStyle='#D9B96A';cx.lineWidth=3;cx.setLineDash([10,6]);cx.strokeRect(x,y,w,h);cx.setLineDash([]);cx.fillStyle='#D9B96A';cx.fillRect(x+w-9,y+h-9,18,18);cx.restore()}}
@@ -373,6 +378,59 @@ ecv.onpointermove=e=>{if(!edr)return;const[x,y]=ept(e),o=edr.o,W=ecv.width,H=ecv
   if(edr.m=='mv'){o.x=Math.max(0,Math.min(1,(x-edr.dx)/W));o.y=Math.max(0,Math.min(1,(y-edr.dy)/H))}
   else o.sz=Math.max(.02,Math.min(1,edr.s0*Math.hypot(x-o.x*W,y-o.y*H)/edr.d0));edraw()};
 ecv.onpointerup=()=>{if(edr){edr=null;eop()}};
+
+const DV={'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o'};
+const DM={'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o'};
+const DC={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h'};
+const DN={'क':'q','ख':'kh','ग':'g','ज':'z','ड':'d','ढ':'dh','फ':'f'};
+const DX={'नमस्ते':'namaste','नमस्कार':'namaskar','धन्यवाद':'dhanyavaad'};
+function dev2rom(w){if(DX[w])return DX[w];w=w.replace(/ज्ञ/g,'ग्य');const U=[];let i=0,pend='';
+  while(i<w.length){const ch=w[i];
+    if(DC[ch]){let b=DC[ch];i++;if(w[i]=='\u093C'){b=DN[ch]||b;i++}
+      if(w[i]=='\u094D'){pend+=b;i++;continue}
+      const c=pend+b;pend='';let v='a',inh=true;if(DM[w[i]]){v=DM[w[i]];inh=false;i++}U.push({c,v,inh})}
+    else if(DV[ch]){U.push({c:'',v:DV[ch],inh:false});i++}
+    else if(ch=='ं'||ch=='ँ'){if(U.length)U[U.length-1].s=(U[U.length-1].s||'')+'n';i++}
+    else if(ch=='ः'){if(U.length)U[U.length-1].s=(U[U.length-1].s||'')+'h';i++}
+    else if(ch=='।'){U.push({c:'.',v:'',inh:false});i++}
+    else if(ch>='०'&&ch<='९'){U.push({c:String(ch.charCodeAt(0)-2406),v:'',inh:false});i++}
+    else{U.push({c:ch,v:'',inh:false});i++}}
+  if(pend)U.push({c:pend,v:'',inh:false});
+  const n=U.length,del=new Array(n).fill(false);
+  if(n>1&&U[n-1].inh)del[n-1]=true;
+  for(let k=n-2;k>=1;k--)if(U[k].inh&&!del[k+1]&&!U[k+1].s&&U[k-1])del[k]=true;
+  return U.map((u,k)=>u.c+(del[k]?'':u.v)+(u.s||'')).join('').replace(/ae/g,'aye').replace(/aa$/,'a')}
+const toRoman=t=>t.replace(/[\u0900-\u097F]+/g,dev2rom);
+const TFJS='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1',ASR={},amsg=t=>$('#amsg').textContent=t;
+async function getAsr(m){if(ASR[m])return ASR[m];const tf=await import(TFJS),id='onnx-community/whisper-'+m;
+  const cb={progress_callback:p=>{if(p.status=='progress'&&p.total)amsg('Downloading model… '+Math.round(p.progress)+'% (only the first time)')}};let p=null;
+  if(navigator.gpu){try{p=await tf.pipeline('automatic-speech-recognition',id,{...cb,device:'webgpu',dtype:{encoder_model:'fp32',decoder_model_merged:'q4'}})}catch(e){p=null}}
+  if(!p)p=await tf.pipeline('automatic-speech-recognition',id,{...cb,device:'wasm',dtype:'q8'});return ASR[m]=p}
+async function pcm(c){const ac=new AudioContext({sampleRate:16000});let b;
+  try{b=await ac.decodeAudioData(await(await fetch(c.url)).arrayBuffer())}catch(e){return null}finally{ac.close()}
+  const n=b.numberOfChannels,m=new Float32Array(b.length);for(let k=0;k<n;k++){const d=b.getChannelData(k);for(let j=0;j<m.length;j++)m[j]+=d[j]/n}
+  return m.slice(Math.floor(c.in*16000),Math.floor(c.out*16000))}
+async function autoCap(){if(!clips.length)return amsg('Add a video first.');if(rec||playing)stop();const b=$('#acap');b.disabled=true;
+  try{const mode=pv('al');amsg('Loading the speech model…');const asr=await getAsr(pv('am'));let cues=[],found=[];
+    for(let i=0;i<clips.length;i++){const c=clips[i];amsg('Listening to clip '+(i+1)+' of '+clips.length+'… this can take a few minutes.');
+      const a=await pcm(c);if(!a||a.length<8000){found.push('no audio');continue}
+      const g0=clips.slice(0,i).reduce((x,y)=>x+eff(y),0),dur=c.out-c.in;
+      const r=await asr(a,{chunk_length_s:30,stride_length_s:5,return_timestamps:true,task:'transcribe',...(mode=='en'?{language:'english'}:mode=='auto'?{}:{language:'hindi'})});
+      const ch=(r.chunks&&r.chunks.length?r.chunks:[{text:r.text,timestamp:[0,dur]}]).filter(x=>x.text&&x.text.trim());
+      const all=ch.map(x=>x.text).join(' '),dv=(all.match(/[\u0900-\u097F]/g)||[]).length,la=(all.match(/[A-Za-z]/g)||[]).length;
+      let kind=dv==0?'English':(mode=='hi'?'Hindi':(mode=='hing'||la>dv*.12?'Hinglish':'Hindi'));found.push(kind);
+      ch.forEach(x=>{let t=x.text.trim();if(kind=='Hinglish')t=toRoman(t);const w=t.split(/\s+/),t0=x.timestamp[0]||0,t1=x.timestamp[1]==null?dur:x.timestamp[1],g=Math.ceil(w.length/7),sz=Math.ceil(w.length/g);
+        for(let k=0;k<g;k++){const p=w.slice(k*sz,(k+1)*sz);if(!p.length)continue;const a0=t0+(t1-t0)*(k*sz)/w.length,a1=t0+(t1-t0)*Math.min(w.length,(k+1)*sz)/w.length;
+          cues.push({text:p.join(' '),s:g0+a0/c.sp,e:g0+Math.max(a1,a0+.3)/c.sp})}})}
+    if(!cues.length){amsg('No speech found in the audio.');b.disabled=false;return}
+    O=O.filter(o=>!o.sub);cues.forEach(q=>O.push({id:++oid,t:'text',sub:1,text:q.text,x:.5,y:.88,sz:.055,c:'#ffffff',s:q.s,e:q.e}));
+    osel=null;op();tl();redraw();amsg(cues.length+' subtitles added ('+[...new Set(found)].join(', ')+'). Click one to fix a word. Old subtitles were replaced.')}
+  catch(e){amsg('Could not finish: '+(e.message||e)+'. Check your internet for the first download, and use Chrome or Edge.')}
+  b.disabled=false}
+$('#acap').onclick=autoCap;
+const stc=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.round(t%1*1000);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+','+String(ms).padStart(3,'0')};
+$('#srt').onclick=()=>{const L=O.filter(o=>o.sub).sort((a,b)=>a.s-b.s);if(!L.length)return amsg('No subtitles to save yet.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map((o,i)=>(i+1)+'\n'+stc(o.s)+' --> '+stc(o.e)+'\n'+o.text+'\n').join('\n')],{type:'text/plain;charset=utf-8'}));a.download='subtitles.srt';a.click()};
 let OP=[],odr=-1;
 function ogr(){$('#og').innerHTML=OP.map((o,k)=>`<div class="pg" draggable="true" data-k="${k}"><div class="im"><img src="${o.th}" style="transform:rotate(${o.rot}deg)"></div><small>Page ${o.i+1}</small><div class="row"><button class="b" data-a="r" data-k="${k}">Rotate</button><button class="b" data-a="x" data-k="${k}">Delete</button></div></div>`).join('')}
 async function oload(){pmsg('Opening…');await need('js');const d=await pdfjsLib.getDocument({data:await pf[0].arrayBuffer()}).promise;OP=[];
