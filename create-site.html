@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apni teaching website banao — Emerging Sciences</title>
+<meta name="description" content="Teachers ke liye free website builder: apna naam, logo aur favicon, lectures aur PDFs Google Sheet se jodo. Koi coding nahi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="create-site.css?v=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06070d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<div id="splash"><img src="logo-full.png" alt=""><b>Emerging Sciences</b></div>
+<script>try{if(sessionStorage.getItem('es_splash')){document.getElementById('splash').remove()}else{sessionStorage.setItem('es_splash','1');setTimeout(function(){var s=document.getElementById('splash');s&&s.remove()},1900)}}catch(e){}</script>
+
+<script src="nav.js" data-part="hdr"></script>
+
+<section class="section">
+<div class="section-inner cs">
+  <div class="crumbs"><a href="community.html">Community</a> <span>/ Apni website</span></div>
+  <h1 class="a-h">Apni teaching website banao</h1>
+  <p>Free. Aapke apne naam, logo aur favicon ke saath. Website par kahin <b>"Made by"</b> nahi likha aayega. Lectures aur PDFs baad me bas ek Google Sheet me row jodkar add hote hain.</p>
+  <p class="cs-h">Sab kuch aapke browser me hota hai. Aapka logo aur details hamare server par nahi jaate.</p>
+
+  <div id="cs-admin" class="cs-admin" hidden>
+    <b>Admin: access code ka hash</b>
+    <p class="cs-h">Koi code likho, hash copy karke <code style="display:inline">create-site-config.js</code> ke ACCESS_HASHES me daalo.</p>
+    <input id="adm-code" class="a-in" type="text" placeholder="Teacher ke liye code" maxlength="60" autocomplete="off">
+    <code id="adm-hash"></code>
+  </div>
+
+  <div id="cs-errors" class="cs-err" role="alert" tabindex="-1" hidden></div>
+
+  <form id="cs-form" novalidate autocomplete="off">
+    <fieldset id="cs-verify" hidden>
+      <legend>0. Teacher verification</legend>
+      <p class="cs-h" style="margin-bottom:12px">Ye builder sirf approved teachers ke liye hai. Pehle form bharo; approve hone par aapko access code milega.</p>
+      <div class="btns"><a id="cs-vform" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Verification form bharo</a></div>
+      <div class="cs-f"><label for="f-code">Access code <span class="req">*</span></label><input id="f-code" class="a-in" type="password" maxlength="60" autocomplete="off"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>1. Website ki pehchaan</legend>
+      <div class="cs-f"><label for="f-name">Website ka naam <span class="req">*</span></label><input id="f-name" class="a-in" type="text" maxlength="40" placeholder="Jaise: Sharma Maths Classes"><p class="cs-h">3 se 40 akshar. Header, title aur Google me yahi dikhega.</p></div>
+      <div class="cs-f"><label for="f-tagline">Ek line ki tagline</label><input id="f-tagline" class="a-in" type="text" maxlength="90" placeholder="Jaise: IIT JAM aur CUET PG ke liye simple Maths"></div>
+      <div class="cs-f"><label for="f-teacher">Teacher ka naam <span class="req">*</span></label><input id="f-teacher" class="a-in" type="text" maxlength="60"></div>
+      <div class="cs-f"><label for="f-about">About (3 se 4 line)</label><textarea id="f-about" class="a-in" maxlength="600" placeholder="Aap kya padhate ho, kitne saal ka experience, students ko kya milega…"></textarea><p class="cs-h">Naya paragraph chahiye to Enter dabao. Max 600 akshar.</p></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Logo aur look</legend>
+      <div class="cs-f"><span class="cs-lbl">Logo <span class="req">*</span></span>
+        <div class="cs-logo"><img id="logo-prev" alt="" hidden><input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <p class="cs-h">PNG, JPG ya WEBP, 3 MB tak. Isi se favicon aur app-icon apne aap ban jayenge. Square logo sabse achha dikhta hai.</p></div>
+      <div class="cs-row">
+        <div class="cs-f"><span class="cs-lbl">Main color</span><div class="cs-color"><input id="f-accent" type="color" value="#4f8cff" aria-label="Main color"><span class="cs-h">Buttons aur highlights me use hoga.</span></div></div>
+        <div class="cs-f"><span class="cs-lbl">Theme</span><div class="cs-radio"><label><input type="radio" name="theme" value="dark" checked> Dark</label><label><input type="radio" name="theme" value="light"> Light</label></div><p class="cs-h">Visitor khud bhi badal sakta hai.</p></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Links (jo hon wahi bharo)</legend>
+      <div id="f-social"></div>
+      <div class="cs-f"><label for="f-email">Contact email</label><input id="f-email" class="a-in" type="email" maxlength="120" placeholder="name@example.com"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Lectures aur PDFs ki Google Sheet</legend>
+      <details>
+        <summary>Sheet kaise banani hai (5 minute)</summary>
+        <ol>
+          <li><a id="cs-copy" href="#" target="_blank" rel="noopener noreferrer" hidden>Sheet template ki copy banao</a><span id="cs-copy-none">Emerging Sciences se Sheet template maango.</span> Ye aapke Google account me copy hogi.</li>
+          <li>Har lecture ya PDF ke liye ek row bharo: <b>type</b> (lecture ya pdf), <b>title</b>, <b>link</b> (YouTube ya Drive), subject, description, show (yes ya no).</li>
+          <li>PDF ka Drive link "Anyone with the link: Viewer" hona chahiye.</li>
+          <li>Sheet me <b>File → Share → Publish to web</b> kholo. <b>Link</b> tab me <b>content</b> sheet chuno ("Entire document" nahi), format <b>Comma-separated values (.csv)</b> chuno, Publish dabao.</li>
+          <li>Jo link mile use neeche paste karo.</li>
+        </ol>
+      </details>
+      <div class="cs-f"><label for="f-sheet">Published CSV link <span class="req">*</span></label><input id="f-sheet" class="a-in" type="url" maxlength="400" placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv"><p class="cs-h">Dhyan rakho: published Sheet public hoti hai. Usme private cheez (phone, password) mat likho.</p></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Zimmedaari</legend>
+      <label class="cs-chk"><input id="f-a1" type="checkbox"> Is website par jo lectures aur PDFs honge wo mere apne hain, ya unhe use karne ki mujhe permission hai.</label>
+      <label class="cs-chk"><input id="f-a2" type="checkbox"> Mai samajhta/samajhti hoon ki website meri hai: hosting, content aur Sheet ka access mai sambhalunga/sambhalungi.</label>
+    </fieldset>
+
+    <div class="cs-go">
+      <button id="cs-btn" class="btn-primary" type="submit">Meri website ki ZIP banao</button>
+      <span id="cs-status" class="cs-h" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div id="cs-done" class="cs-done" hidden tabindex="-1">
+    <h2>Ho gaya! Ab bas upload karna hai</h2>
+    <a id="cs-dl" class="btn-primary" href="#" download="site.zip">ZIP download karo</a>
+    <p><b>Option A: sabse aasaan (Netlify Drop)</b></p>
+    <ol>
+      <li>ZIP ko <b>Extract / Unzip</b> karo. Ek folder banega.</li>
+      <li><a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">app.netlify.com/drop</a> kholo, free account banao aur <b>2-step verification on karo</b>.</li>
+      <li>Folder ko page par <b>drag and drop</b> karo. Kuch second me website live ho jaayegi.</li>
+      <li>Netlify me <b>Site configuration → Change site name</b> se apna address chuno (jaise <i>sharma-maths.netlify.app</i>).</li>
+      <li>Website khol ke check karo. Phir Sheet me lecture jodo, wo apne aap dikhega.</li>
+    </ol>
+    <p class="cs-h">Dhyan rakho: Netlify ke free plan me har mahine limited credits milte hain. Zyada students aaye aur credits khatam hue to site rukk sakti hai. Isliye bade audience ke liye Option B behtar hai.</p>
+    <details open><summary>Option B: GitHub Pages (site kabhi credits ki wajah se pause nahi hoti)</summary>
+      <ol><li>ZIP extract karo. github.com par free account banao (2-step verification on karo) aur naya <b>public</b> repository banao.</li><li><b>Add file → Upload files</b> se folder ke andar ki saari files daalo (folder nahi, uske andar ki files) aur Commit karo.</li><li><b>Settings → Pages</b> me Branch: <b>main</b>, folder <b>/ (root)</b> chuno aur Save karo.</li><li>1 se 2 minute baad address milega: <i>username.github.io/repo-naam</i>.</li></ol></details>
+    <p class="cs-sec">Naam, logo ya color badalna ho to ye form dobara bharo aur nayi ZIP upload karo. Lecture ya PDF jodne ke liye kuch dobara upload nahi karna, sirf Sheet me row jodo.</p>
+  </div>
+
+  <p class="cs-sec"><b>Security:</b> website me koi bahar ka tracking script ya ad nahi hota. Sheet ka text hamesha safe tareeke se dikhaya jaata hai, aur sirf YouTube aur Google Drive ke links khulte hain. Phir bhi apne Netlify/GitHub/Google account par 2-step verification zaroor on rakho.</p>
+</div>
+</section>
+
+<script src="nav.js" data-part="nav"></script>
+<script src="create-site-config.js"></script>
+<script src="create-site.js"></script>
+</body>
+</html>

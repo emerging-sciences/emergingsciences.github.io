@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="boot.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top"><img id="brand-logo" src="logo.png" alt="" width="32" height="32"><span id="brand-name"></span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#lectures">Lectures</a><a href="#material">Study material</a><a href="#about">About</a>
+  </nav>
+  <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch between dark and light theme"><span aria-hidden="true">◐</span></button>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-name"></h1>
+        <p id="hero-tag" class="tagline"></p>
+        <p id="hero-count" class="count" aria-live="polite"></p>
+        <ul id="hero-links" class="pills"></ul>
+      </div>
+      <div class="hero-logo"><img id="hero-logo" src="logo.png" alt="" width="160" height="160"></div>
+    </div>
+  </section>
+
+  <section class="wrap find" aria-label="Find a lecture or PDF">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" placeholder="Search topic, subject…" maxlength="80" autocomplete="off">
+    <label class="sr" for="subj">Subject</label>
+    <select id="subj"><option value="">All subjects</option></select>
+    <label class="sr" for="sort">Order</label>
+    <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  </section>
+
+  <section class="wrap block" id="lectures" aria-labelledby="h-lec">
+    <h2 id="h-lec">Lectures</h2>
+    <div id="lec-list" class="grid"></div>
+    <p id="lec-empty" class="state" hidden></p>
+  </section>
+
+  <section class="wrap block" id="material" aria-labelledby="h-pdf">
+    <h2 id="h-pdf">Study material</h2>
+    <ul id="pdf-list" class="rows"></ul>
+    <p id="pdf-empty" class="state" hidden></p>
+  </section>
+
+  <section class="wrap block about" id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div id="about-text" class="prose"></div>
+    <p id="about-by" class="by"></p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span id="foot-text"></span>
+  <span id="foot-credit"></span>
+</footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div class="p-head"><h3 id="player-title"></h3><button id="p-close" class="icon-btn" type="button" aria-label="Close video"><span aria-hidden="true">✕</span></button></div>
+  <div id="player-box" class="p-box"></div>
+  <p class="p-foot"><a id="p-yt" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>
+</dialog>
+
+<noscript><p class="state">Is website ko dekhne ke liye JavaScript on karo.</p></noscript>
+</body>
+</html>
