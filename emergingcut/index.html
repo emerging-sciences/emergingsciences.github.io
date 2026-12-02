@@ -67,6 +67,7 @@ footer#tl{padding:8px 12px;background:var(--p);border-top:1px solid var(--ln);ma
 .stage{position:relative}
 #empty{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;padding:20px 36px;background:var(--p)}
 #pdf{grid-template-columns:260px 1fr}
+.pg{width:130px;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px;text-align:center;cursor:grab}.pg .im{height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}.pg img{max-width:100%;max-height:100%;transition:transform .15s;background:#fff}.pg small{color:var(--m)}.pg .row{justify-content:center}.pg.dg{border-color:var(--g)}
 .b.on{border-color:var(--g);color:var(--g)}
 @media(max-width:1000px){#pdf{grid-template-columns:1fr}body{height:auto}main{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -106,7 +107,14 @@ footer#tl{padding:8px 12px;background:var(--p);border-top:1px solid var(--ln);ma
 <section><h2>PDF tools</h2><div id="pt"></div></section>
 <section><h2 id="ptitle"></h2><small id="phint" style="color:var(--m)"></small>
 <div id="drop" style="margin-top:12px">Drop files here or click to choose</div><input id="pfile" type="file" multiple hidden>
-<div id="pl" style="max-width:560px"></div><div id="pdopt" style="margin-top:14px;max-width:360px"></div>
+<div id="pl" style="max-width:560px"></div><div id="ed" style="display:none;margin-top:14px">
+<div class="row" style="flex-wrap:wrap"><button class="b" id="e_prev">Prev page</button><small id="e_pg" style="color:var(--m)"></small><button class="b" id="e_next">Next page</button><button class="b" id="e_t">Add text</button><button class="b" id="e_i">Add image</button><button class="b" id="e_s">Draw signature</button></div>
+<input id="e_if" type="file" accept="image/*" hidden>
+<div id="e_sg" style="display:none;margin-top:10px"><canvas id="sgc" width="400" height="160" style="background:#fff;border-radius:6px;touch-action:none;max-width:100%;cursor:crosshair"></canvas><div class="row"><button class="b" id="sg_ok">Use signature</button><button class="b" id="sg_cl">Clear</button></div></div>
+<div id="e_op" style="margin-top:10px;max-width:360px"></div>
+<canvas id="ecv" style="max-width:100%;border:1px solid var(--ln);border-radius:6px;margin-top:10px;touch-action:none;cursor:move"></canvas></div>
+<div id="og" style="display:none;flex-wrap:wrap;gap:10px;margin-top:14px"></div>
+<div id="pdopt" style="margin-top:14px;max-width:360px"></div>
 <button class="gold" id="prun" style="max-width:260px;margin-top:6px">Run</button><div id="pmsg" style="color:var(--m);margin-top:10px"></div></section></main>
 <footer id="tl"><div class="tlh"><small>Timeline</small><button class="b" id="addt">+ Text</button><button class="b" id="addi">+ Image</button><input type="range" id="zm" min="6" max="60" value="20" title="Zoom"></div><div id="sc"><div id="inner"><div id="rl"></div><div id="vl"></div><div id="ol"></div><i id="ph"></i></div></div></footer>
 
@@ -291,6 +299,13 @@ const inp=(id,ph,val)=>`<div class="f"><input type="text" id="${id}" placeholder
 const sl=(id,lab,opts)=>`<div class="f"><label>${lab}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
 const T={
  merge:{n:'Merge PDFs',m:1,h:'Add two or more PDFs. They join in the order of the list.',o:'',r:async()=>{const out=await PDFLib.PDFDocument.create();for(const f of pf){const d=await pdoc(f);(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}return[await out.save(),'merged.pdf']}},
+ org:{n:'Organize pages',h:'Drag pages to reorder. Rotate or delete single pages. Then press Run.',o:'',r:async()=>{if(!OP.length)throw new Error('No pages left.');const d=await pdoc(pf[0]),out=await PDFLib.PDFDocument.create();
+  for(const o of OP){const[p]=await out.copyPages(d,[o.i]);p.setRotation(PDFLib.degrees((p.getRotation().angle+o.rot)%360));out.addPage(p)}return[await out.save(),'organized.pdf']}},
+ edit:{n:'Edit PDF (text, image, sign)',h:'Add text, images or your signature on any page. Drag to move, drag the gold corner to resize.',o:'',r:async()=>{const d=await pdoc(pf[0]),ft=await d.embedFont(PDFLib.StandardFonts.Helvetica),pgs=d.getPages();
+  for(const it of EI){const p=pgs[it.p-1],{width:W,height:H}=p.getSize();
+    if(it.t=='text'){const sz=it.sz*H,tw=ft.widthOfTextAtSize(it.text,sz),h=it.c;p.drawText(it.text,{x:it.x*W-tw/2,y:H-it.y*H-sz*.3,size:sz,font:ft,color:PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255)})}
+    else{const im=await d.embedPng(it.d.split(',')[1]),w=it.sz*W,h=w*it.h0/it.w0;p.drawImage(im,{x:it.x*W-w/2,y:H-it.y*H-h/2,width:w,height:h})}}
+  return[await d.save(),'edited.pdf']}},
  split:{n:'Extract pages',h:'Keep only the pages you type. Example: 1-3,5,8-10',o:inp('o1','Pages: 1-3,5'),r:async()=>{const d=await pdoc(pf[0]),out=await PDFLib.PDFDocument.create();(await out.copyPages(d,rng(pv('o1'),d.getPageCount()))).forEach(p=>out.addPage(p));return[await out.save(),'extracted.pdf']}},
  remove:{n:'Delete pages',h:'Remove the pages you type. Example: 2,4-6',o:inp('o1','Pages to delete: 2,4-6'),r:async()=>{const d=await pdoc(pf[0]),x=rng(pv('o1'),d.getPageCount()).sort((a,b)=>b-a);if(x.length>=d.getPageCount())throw new Error('You cannot delete every page.');x.forEach(i=>d.removePage(i));return[await d.save(),'edited.pdf']}},
  rotate:{n:'Rotate pages',h:'Rotates every page of the PDF.',o:sl('o1','Rotate by',[[90,'90° clockwise'],[180,'180°'],[270,'90° anticlockwise']]),r:async()=>{const d=await pdoc(pf[0]);d.getPages().forEach(p=>p.setRotation(PDFLib.degrees((p.getRotation().angle+ +pv('o1'))%360)));return[await d.save(),'rotated.pdf']}},
@@ -308,9 +323,9 @@ const T={
   await raster(pf[0],sc,'image/jpeg',q,async(i,b,v)=>{const im=await out.embedJpg(await b.arrayBuffer());out.addPage([v.width,v.height]).drawImage(im,{x:0,y:0,width:v.width,height:v.height})});return[await out.save(),'compressed.pdf']}}
 };
 let pf=[],tool='merge';
-function stool(k){tool=k;pf=[];const t=T[k];$('#ptitle').textContent=t.n;$('#phint').textContent=t.h;$('#pdopt').innerHTML=t.o;$('#pfile').accept=t.a||'application/pdf';$('#pfile').multiple=!!t.m;pmsg('');pl();
+function stool(k){tool=k;pf=[];const t=T[k];$('#ptitle').textContent=t.n;$('#phint').textContent=t.h;$('#pdopt').innerHTML=t.o;$('#pfile').accept=t.a||'application/pdf';$('#pfile').multiple=!!t.m;pmsg('');pl();$('#ed').style.display=k=='edit'?'':'none';ep=null;EI=[];esel=null;$('#og').style.display=k=='org'?'flex':'none';OP=[];ogr();
   $('#pt').innerHTML=Object.keys(T).map(x=>`<button class="b ${x==k?'on':''}" data-t="${x}" style="display:block;width:100%;text-align:left;margin-bottom:6px">${T[x].n}</button>`).join('')}
-function padd(fl){[...fl].forEach(f=>{if(T[tool].m)pf.push(f);else pf=[f]});pl()}
+function padd(fl){[...fl].forEach(f=>{if(T[tool].m)pf.push(f);else pf=[f]});pl();if(tool=='org'&&pf[0])oload().catch(x=>pmsg('Could not open this PDF: '+(x.message||x)));if(tool=='edit'&&pf[0])eload().catch(x=>pmsg('Could not open this PDF: '+(x.message||x)))}
 function pl(){$('#pl').innerHTML=pf.map((f,i)=>`<div class="clip"><div class="n"><em>${esc(f.name)}</em><small>${(f.size/1048576).toFixed(2)} MB</small></div><div class="row"><button class="b" data-i="${i}" data-a="u">Up</button><button class="b" data-i="${i}" data-a="d">Down</button><button class="b" data-i="${i}" data-a="x">Remove</button></div></div>`).join('')}
 $('#pt').onclick=e=>{const b=e.target.closest('[data-t]');if(b)stool(b.dataset.t)};
 $('#pl').onclick=e=>{const a=e.target.dataset.a,i=+e.target.dataset.i;if(!a)return;if(a=='x')pf.splice(i,1);
@@ -321,6 +336,52 @@ $('#prun').onclick=async()=>{const t=T[tool];if(!pf.length)return pmsg('Add a fi
   try{await need('lib');const[r,n,ty]=await t.r(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:ty||'application/pdf'}));a.download=n;a.click();pmsg('Done. Saved '+n+'.')}
   catch(e){pmsg('Error: '+(e.message||e)+' (Encrypted or damaged PDFs may not open.)')}
   $('#prun').disabled=false};
+
+let ep=null,en=0,ei=1,EI=[],esel=null,eid=0,edr=null;
+const ecv=$('#ecv'),ecx=ecv.getContext('2d'),ebg=document.createElement('canvas');
+async function eload(){pmsg('Opening…');await need('js');ep=await pdfjsLib.getDocument({data:await pf[0].arrayBuffer()}).promise;en=ep.numPages;ei=1;EI=[];esel=null;eop();await erender();pmsg('')}
+async function erender(){const p=await ep.getPage(ei),vp=p.getViewport({scale:1.4}),b=ebg.getContext('2d');ecv.width=ebg.width=vp.width;ecv.height=ebg.height=vp.height;b.fillStyle='#fff';b.fillRect(0,0,vp.width,vp.height);
+  await p.render({canvasContext:b,viewport:vp}).promise;$('#e_pg').textContent='Page '+ei+' of '+en;edraw()}
+function edraw(){const W=ecv.width,H=ecv.height;ecx.drawImage(ebg,0,0);
+  EI.forEach(it=>{it.box=null;if(it.p!=ei)return;let w,h;ecx.save();
+    if(it.t=='text'){const fs=it.sz*H;ecx.font=fs+'px Helvetica,Arial,sans-serif';ecx.textAlign='center';ecx.textBaseline='middle';ecx.fillStyle=it.c;w=Math.max(30,ecx.measureText(it.text).width);h=fs*1.2;ecx.fillText(it.text,it.x*W,it.y*H)}
+    else{if(!it.im.complete){ecx.restore();return}w=it.sz*W;h=w*it.h0/it.w0;ecx.drawImage(it.im,it.x*W-w/2,it.y*H-h/2,w,h)}
+    ecx.restore();it.box=[it.x*W-w/2,it.y*H-h/2,w,h]});
+  const o=EI.find(x=>x.id==esel);if(o&&o.box){const[x,y,w,h]=o.box;ecx.save();ecx.strokeStyle='#D9B96A';ecx.lineWidth=2;ecx.setLineDash([8,5]);ecx.strokeRect(x,y,w,h);ecx.setLineDash([]);ecx.fillStyle='#D9B96A';ecx.fillRect(x+w-7,y+h-7,14,14);ecx.restore()}}
+function eadd(o){if(!ep)return pmsg('Add a PDF first.');EI.push(Object.assign({id:++eid,p:ei,x:.5,y:.5},o));esel=eid;eop();edraw()}
+function eop(){const it=EI.find(x=>x.id==esel);$('#e_op').innerHTML=!it?'<small style="color:var(--m)">Add text, an image or a signature, then drag it on the page.</small>':
+  (it.t=='text'?`<div class="f"><input type="text" id="e_tx" value="${esc(it.text)}"></div><div class="f"><input type="color" id="e_c" value="${it.c}"></div>`:'')+
+  `<div class="f"><label>Size</label><input type="range" id="e_sz" min="2" max="100" value="${it.sz*100}"></div><button class="b" id="e_del">Delete</button>`}
+$('#e_op').oninput=e=>{const it=EI.find(x=>x.id==esel);if(!it)return;const i=e.target.id,v=e.target.value;if(i=='e_tx')it.text=v;if(i=='e_c')it.c=v;if(i=='e_sz')it.sz=v/100;edraw()};
+$('#e_op').onclick=e=>{if(e.target.id=='e_del'){EI=EI.filter(x=>x.id!=esel);esel=null;eop();edraw()}};
+$('#e_prev').onclick=()=>{if(ep&&ei>1){ei--;esel=null;eop();erender()}};$('#e_next').onclick=()=>{if(ep&&ei<en){ei++;esel=null;eop();erender()}};
+$('#e_t').onclick=()=>eadd({t:'text',text:'Your text',sz:.03,c:'#000000'});
+$('#e_i').onclick=()=>$('#e_if').click();
+$('#e_if').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const d=c.toDataURL('image/png'),i2=new Image();i2.src=d;i2.onload=()=>eadd({t:'img',d,im:i2,w0:c.width,h0:c.height,sz:.3})};im.src=URL.createObjectURL(f)};
+$('#e_s').onclick=()=>{$('#e_sg').style.display=''};
+const sg=$('#sgc'),sx=sg.getContext('2d'),sp=e=>{const r=sg.getBoundingClientRect();return[(e.clientX-r.left)*sg.width/r.width,(e.clientY-r.top)*sg.height/r.height]};let sd=false;
+sg.onpointerdown=e=>{sd=true;sg.setPointerCapture(e.pointerId);const[x,y]=sp(e);sx.beginPath();sx.moveTo(x,y)};
+sg.onpointermove=e=>{if(!sd)return;const[x,y]=sp(e);sx.lineWidth=3;sx.lineCap='round';sx.strokeStyle='#111';sx.lineTo(x,y);sx.stroke()};sg.onpointerup=()=>sd=false;
+$('#sg_cl').onclick=()=>sx.clearRect(0,0,sg.width,sg.height);
+$('#sg_ok').onclick=()=>{const d=sg.toDataURL('image/png'),im=new Image();im.onload=edraw;im.src=d;$('#e_sg').style.display='none';eadd({t:'img',d,im,w0:sg.width,h0:sg.height,sz:.25});sx.clearRect(0,0,sg.width,sg.height)};
+const ept=e=>{const r=ecv.getBoundingClientRect();return[(e.clientX-r.left)*ecv.width/r.width,(e.clientY-r.top)*ecv.height/r.height]};
+ecv.onpointerdown=e=>{const[x,y]=ept(e),so=EI.find(o=>o.id==esel),W=ecv.width,H=ecv.height;
+  if(so&&so.box){const[bx,by,bw,bh]=so.box;if(Math.hypot(x-bx-bw,y-by-bh)<20){edr={m:'rs',o:so,d0:Math.max(15,Math.hypot(x-so.x*W,y-so.y*H)),s0:so.sz};ecv.setPointerCapture(e.pointerId);return}}
+  const hit=[...EI].reverse().find(o=>o.box&&x>=o.box[0]&&x<=o.box[0]+o.box[2]&&y>=o.box[1]&&y<=o.box[1]+o.box[3]);
+  esel=hit?hit.id:null;if(hit){edr={m:'mv',o:hit,dx:x-hit.x*W,dy:y-hit.y*H};ecv.setPointerCapture(e.pointerId)}eop();edraw()};
+ecv.onpointermove=e=>{if(!edr)return;const[x,y]=ept(e),o=edr.o,W=ecv.width,H=ecv.height;
+  if(edr.m=='mv'){o.x=Math.max(0,Math.min(1,(x-edr.dx)/W));o.y=Math.max(0,Math.min(1,(y-edr.dy)/H))}
+  else o.sz=Math.max(.02,Math.min(1,edr.s0*Math.hypot(x-o.x*W,y-o.y*H)/edr.d0));edraw()};
+ecv.onpointerup=()=>{if(edr){edr=null;eop()}};
+let OP=[],odr=-1;
+function ogr(){$('#og').innerHTML=OP.map((o,k)=>`<div class="pg" draggable="true" data-k="${k}"><div class="im"><img src="${o.th}" style="transform:rotate(${o.rot}deg)"></div><small>Page ${o.i+1}</small><div class="row"><button class="b" data-a="r" data-k="${k}">Rotate</button><button class="b" data-a="x" data-k="${k}">Delete</button></div></div>`).join('')}
+async function oload(){pmsg('Opening…');await need('js');const d=await pdfjsLib.getDocument({data:await pf[0].arrayBuffer()}).promise;OP=[];
+  for(let i=1;i<=d.numPages;i++){const p=await d.getPage(i),vp=p.getViewport({scale:.3}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await p.render({canvasContext:x,viewport:vp}).promise;OP.push({i:i-1,rot:0,th:c.toDataURL('image/jpeg',.6)});if(i%5==0||i==d.numPages)ogr();pmsg('Page '+i+' of '+d.numPages)}pmsg('Drag pages to reorder.')}
+$('#og').onclick=e=>{const a=e.target.dataset.a,k=+e.target.dataset.k;if(!a)return;if(a=='r')OP[k].rot=(OP[k].rot+90)%360;if(a=='x')OP.splice(k,1);ogr()};
+$('#og').ondragstart=e=>{const c=e.target.closest('.pg');if(c)odr=+c.dataset.k};
+$('#og').ondragover=e=>e.preventDefault();
+$('#og').ondrop=e=>{const c=e.target.closest('.pg');if(odr<0||!c)return;e.preventDefault();e.stopPropagation();const j=+c.dataset.k,[o]=OP.splice(odr,1);OP.splice(j,0,o);odr=-1;ogr()};
 stool('merge');
 logo.onload=redraw;draw(null);tl();op();
 </script></body></html>
