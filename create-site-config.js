@@ -2,7 +2,7 @@
 window.ES_WIZ = {
   // Teacher ke liye Google Sheet template ka "copy" link (link /copy par khatam hona chahiye).
   // Khali chhodo to "Sheet ki copy banao" button nahi dikhega.
-  SHEET_COPY: "https://docs.google.com/spreadsheets/d/1_Im-baHuMITLkyqkt_siuNeqmaBt7RmP/edit?gid=211636427#gid=211636427",
+  SHEET_COPY: "https://docs.google.com/spreadsheets/d/1pGZ4zapDHZCG_iowHBakfn4zTxRx_xIN8KzxeVOe14E/copy",
 
   // Teacher verification ka Google Form link. Ye tabhi dikhta hai jab neeche ACCESS_HASHES bhare ho.
   VERIFY_FORM: "",
