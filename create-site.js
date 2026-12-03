@@ -6,7 +6,8 @@
   var W = window.ES_WIZ || {};
   var $ = function (id) { return document.getElementById(id); };
   var enc = new TextEncoder();
-  var TEMPLATE = ['index.html', 'style.css', 'boot.js', 'app.js', '_headers', 'robots.txt', 'README.txt'];
+  // [file on this site, name inside the ZIP]. GitHub Pages hides files starting with '_', so _headers is stored as headers.txt.
+  var TEMPLATE = [['index.html', 'index.html'], ['style.css', 'style.css'], ['boot.js', 'boot.js'], ['app.js', 'app.js'], ['headers.txt', '_headers', true], ['robots.txt', 'robots.txt', true], ['README.txt', 'README.txt', true]];   // 3rd item true = optional
   var LIM = { name: 40, tagline: 90, teacher: 60, about: 600 };
   var SOCIAL = [
     { k: 'youtube', label: 'YouTube channel', hosts: ['youtube.com', 'youtu.be'] },
@@ -167,10 +168,14 @@
   }
 
   /* ---------- build ---------- */
-  async function fetchText(name) {
-    var r = await fetch('site-template/' + name, { cache: 'no-store', credentials: 'omit' });
-    if (!r.ok) throw new Error('Template file nahi mili: ' + name);
-    return r.text();
+  async function fetchText(name) {   // returns null when the file is missing (404, or an HTML error page instead of the file)
+    try {
+      var r = await fetch('site-template/' + name + '?t=' + Date.now(), { cache: 'no-store', credentials: 'omit' });
+      if (!r.ok) return null;
+      var t = await r.text();
+      if (name !== 'index.html' && /^\s*<(!doctype|html)/i.test(t)) return null;
+      return t;
+    } catch (e) { return null; }
   }
   $('cs-form').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -187,15 +192,19 @@
       status('Website ki files ban rahi hain…');
       var cfg = { name: v.name, tagline: v.tagline, teacher: v.teacher, about: v.about, accent: v.accent, theme: v.theme, sheet: v.sheet, links: v.links, email: v.email || '', showCredit: false, year: new Date().getFullYear() };
       var files = [{ name: 'config.js', data: enc.encode('window.SITE = ' + jsonSafe(cfg) + ';\nObject.freeze(window.SITE);\n') }];
+      var got = await Promise.all(TEMPLATE.map(function (t) { return fetchText(t[0]); }));
+      var missing = TEMPLATE.filter(function (t, k) { return got[k] === null && !t[2]; }).map(function (t) { return 'site-template/' + t[0]; });
+      if (missing.length) throw new Error('Ye files GitHub repo me nahi mili: ' + missing.join(', ') + '. Inhe repo ke site-template folder ke andar upload karo, phir 2 minute baad Ctrl+F5 dabake dobara try karo.');
       for (var i = 0; i < TEMPLATE.length; i++) {
-        var txt = await fetchText(TEMPLATE[i]);
-        if (TEMPLATE[i] === 'index.html') {
+        var txt = got[i];
+        if (txt === null) continue;   // optional file missing: skip
+        if (TEMPLATE[i][1] === 'index.html') {
           var desc = v.tagline || v.about.split('\n')[0] || (v.name + ' — lectures aur study material');
           txt = txt.replace('{{TITLE}}', function () { return esc(v.name + (v.tagline ? ' | ' + v.tagline : '')); })
                    .replace('{{DESC}}', function () { return esc(desc.slice(0, 160)); })
                    .replace('{{THEME_COLOR}}', bg);
         }
-        files.push({ name: TEMPLATE[i], data: enc.encode(txt) });
+        files.push({ name: TEMPLATE[i][1], data: enc.encode(txt) });
       }
       files.push({ name: 'logo.png', data: p512 }, { name: 'icon-192.png', data: p192 }, { name: 'icon-512.png', data: p512 },
         { name: 'apple-touch-icon.png', data: p180 }, { name: 'favicon.png', data: p32 },
