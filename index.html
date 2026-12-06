@@ -98,6 +98,25 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
 <!-- MAIN APP CONTENT CONTAINER (daily goal, streak, next exam) -->
 <main id="app" data-page="home"></main>
 
+<!-- PREVIEW VIDEO: YouTube link neeche href me paste karo (PASTE_YOUTUBE_LINK_HERE ki jagah). Link na daalo to ye section apne aap chhup jata hai. -->
+<section class="section" id="preview">
+  <div class="section-inner">
+    <div class="sec-label">Preview</div>
+    <h2 class="sec-title">Emerging Sciences ek video mein</h2>
+    <a class="es-prev" id="es-prev" href="https://youtu.be/vqp2inhpd2g" target="_blank" rel="noopener noreferrer" aria-label="Watch the Emerging Sciences preview on YouTube">
+      <img src="preview-poster.jpg" alt="Emerging Sciences preview video" width="1280" height="720" loading="lazy">
+      <span class="es-prev-tag">&#9654; Watch on YouTube</span>
+    </a>
+  </div>
+</section>
+<style>
+.es-prev{position:relative;display:block;border-radius:var(--radius,14px);overflow:hidden;border:1px solid var(--border,rgba(255,255,255,.08));background:var(--surface,#0d0f1a);line-height:0;transition:transform .2s,border-color .2s}
+.es-prev:hover{transform:translateY(-2px);border-color:var(--blue,#4F8CFF)}
+.es-prev img{width:100%;height:auto;display:block}
+.es-prev-tag{position:absolute;right:12px;bottom:12px;line-height:1;background:rgba(6,7,13,.82);color:#fff;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18)}
+</style>
+<script>(function(){var a=document.getElementById('es-prev');if(a&&/PASTE_YOUTUBE/.test(a.getAttribute('href'))){var s=document.getElementById('preview');if(s)s.style.display='none'}})();</script>
+
 <!-- ANDROID APP -->
 <section class="section" id="app-download">
   <div class="section-inner">
