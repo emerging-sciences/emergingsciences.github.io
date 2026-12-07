@@ -40,23 +40,35 @@ window.ES_NOTES = {
       price: { supporter: 25, student: 15 },
       topics: [
         "Convergence, bounded and monotone sequences, Cauchy sequences, Bolzano–Weierstrass, limsup and liminf",
-        "All series tests: comparison, ratio, root, Raabe, Gauss, integral, Leibniz, Dirichlet, Abel",
-        "Absolute and conditional convergence, rearrangement, Cauchy product",
-        "Power series: radius, interval, term-wise calculus, standard expansions, common traps"
+        "Range of a sequence",
+        "Limit point and Limit of a Sequence",
+        "Subsequences"
       ]
     },
     {
-      id: "jam-sequences-handwritten",
-      title: "Sequences of Real Numbers: Handwritten Notes",
-      sub: "IIT JAM Mathematics · Real Analysis · 2 pages (A4)",
-      pages: 2,
-      preview: "notes-preview/sequences-real-numbers.jpg",
-      price: { supporter: 29, student: 19 },
+      id: "jam-series-handwritten",
+      title: "Infinite Series: Handwritten Notes",
+      sub: "IIT JAM Mathematics · Real Analysis · 9 pages (A4)",
+      pages: 9,
+      preview: "notes-preview/series-oneshot.jpg",
+      price: { supporter: 15, student: 10 },
       topics: [
         "Real sequence, range set, finite and infinite range",
-        "Constant, equal, bounded and unbounded sequences; sup and inf",
-        "Monotonic, strictly monotonic and eventually monotone sequences with examples"
+        "All series tests: comparison, ratio, root, Raabe, Gauss, integral, Leibniz, Dirichlet, Abel",
+        "Absolute and conditional convergence, rearrangement, Cauchy product",
+         "Power series: radius, interval, term-wise calculus, standard expansions, common traps"
       ]
+    },
+        {
+      id: "jam-functions-handwritten",          
+      title: "Functions and Its Properties",
+      sub: "IIT JAM Mathematics · Functions · 14 pages (A4)",
+      pages: 14,
+      preview: "notes-preview/functions-oneshot.jpg",
+      price: { supporter: 25, student: 15 },
+      topics: [
+        "Functions - Definition, Types, Standard functions with graph, Transformation",
+        "Properties, Even and odd, periodicity"
     }
   ],
 
