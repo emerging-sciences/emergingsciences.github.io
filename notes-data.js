@@ -32,12 +32,12 @@ window.ES_NOTES = {
   // The PDF itself is NEVER uploaded to GitHub — keep it in your private Google Drive and share it after payment.
   products: [
     {
-      id: "jam-seq-series-oneshot",
-      title: "Sequences & Series of Real Numbers: One-Shot Notes",
-      sub: "IIT JAM Mathematics · Real Analysis · 3 pages (A4)",
-      pages: 3,
-      preview: "notes-preview/seq-series-oneshot.jpg",
-      price: { supporter: 49, student: 29 },
+      id: "jam-seq-oneshot",
+      title: "Sequences of Real Numbers: One-Shot Notes",
+      sub: "IIT JAM Mathematics · Real Analysis · 18 pages (A4)",
+      pages: 18,
+      preview: "notes-preview/sequence-oneshot.jpg",
+      price: { supporter: 25, student: 15 },
       topics: [
         "Convergence, bounded and monotone sequences, Cauchy sequences, Bolzano–Weierstrass, limsup and liminf",
         "All series tests: comparison, ratio, root, Raabe, Gauss, integral, Leibniz, Dirichlet, Abel",
