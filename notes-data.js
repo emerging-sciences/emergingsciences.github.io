@@ -53,7 +53,7 @@ window.ES_NOTES = {
       preview: "notes-preview/series-oneshot.jpg",
       price: { supporter: 15, student: 10 },
       topics: [
-        "Real sequence, range set, finite and infinite range",
+        "Infinite and Telescopic Series and Sequence of Partial sums",
         "All series tests: comparison, ratio, root, Raabe, Gauss, integral, Leibniz, Dirichlet, Abel",
         "Absolute and conditional convergence, rearrangement, Cauchy product",
          "Power series: radius, interval, term-wise calculus, standard expansions, common traps"
