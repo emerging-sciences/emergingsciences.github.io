@@ -59,8 +59,8 @@ window.ES_NOTES = {
          "Power series: radius, interval, term-wise calculus, standard expansions, common traps"
       ]
     },
-        {
-      id: "jam-functions-handwritten",          
+            {
+      id: "jam-functions-handwritten",
       title: "Functions and Its Properties",
       sub: "IIT JAM Mathematics · Functions · 14 pages (A4)",
       pages: 14,
@@ -69,6 +69,7 @@ window.ES_NOTES = {
       topics: [
         "Functions - Definition, Types, Standard functions with graph, Transformation",
         "Properties, Even and odd, periodicity"
+      ]
     }
   ],
 
