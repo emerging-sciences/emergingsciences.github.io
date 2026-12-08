@@ -3,6 +3,8 @@ const CACHE = "emerging-sciences-v22";
 // Core pages and assets to keep available offline
 const CORE = [
   "./index.html",
+  "./graph.html",
+  "./calculator.html",
   "./lectures.html",
   "./community.html",
   "./material.html",

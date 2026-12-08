@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Graph Plotter — Plot Functions &amp; Sequences Free | Emerging Sciences</title>
+<meta name="description" content="Free online graphing calculator for students. Plot f(x), sequences aₙ as dots, series sums, derivatives and zeros, with sliders, zoom, pan and share link. For IIT JAM, CUET PG, B.Sc. and Class 11–12 maths.">
+<meta name="theme-color" content="#06070d">
+<link rel="canonical" href="https://emerging-sciences.github.io/emergingsciences.github.io/graph.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emerging Sciences">
+<meta property="og:title" content="Graph Plotter — Free Online Graphing Calculator">
+<meta property="og:description" content="Plot functions and sequences (as dots), drag sliders, zoom and pan. Free for every maths student.">
+<meta property="og:url" content="https://emerging-sciences.github.io/emergingsciences.github.io/graph.html">
+<meta property="og:image" content="https://emerging-sciences.github.io/emergingsciences.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Emerging Sciences Graph Plotter","url":"https://emerging-sciences.github.io/emergingsciences.github.io/graph.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free graphing calculator: plot functions, sequences, series, derivatives and zeros with sliders.","publisher":{"@type":"EducationalOrganization","name":"Emerging Sciences"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="favicon.png?v=2">
+<link rel="manifest" href="manifest.json">
+<style>
+/* ================= tokens (same palette as the Emerging Sciences site) ================= */
+:root{
+  color-scheme:dark;
+  --bg:#06070d; --surface:#0d0f1a; --surface2:#131625; --plot:#0a0c15;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --text:#ECEEF5; --text2:#A6ABBE; --text3:#737891;
+  --blue:#4F8CFF; --blue-soft:rgba(79,140,255,.14); --gold:#D9B96A; --err:#eb6263; --ok:#34D399;
+  --bar-h:52px; --panel-w:392px;
+  --font-d:'Space Grotesk',system-ui,sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ================= shell ================= */
+.app{height:100vh;height:var(--app-h,100dvh);display:flex;flex-direction:column;min-width:0}
+.bar{flex:0 0 var(--bar-h);display:flex;align-items:center;gap:10px;padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right));border-bottom:1px solid var(--line);background:var(--bg);position:relative}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,185,106,.55),transparent)}
+.brand{display:flex;align-items:center;gap:9px;font:700 15px var(--font-d);white-space:nowrap;min-width:0}
+.brand img{width:28px;height:28px;border-radius:7px;flex:0 0 auto}
+.switch{display:flex;gap:4px;margin-left:6px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:3px}
+.switch a{padding:6px 14px;border-radius:8px;font:600 13.5px var(--font-d);color:var(--text2)}
+.switch a.on{background:var(--blue-soft);color:var(--blue)}
+.bar-r{margin-left:auto;display:flex;gap:6px}
+.ibtn{width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:none;display:inline-flex;align-items:center;justify-content:center;color:var(--text2)}
+.ibtn:hover{background:var(--surface2);color:var(--text)}
+.ibtn svg,.tb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:520px){.brand span{display:none}.switch{margin-left:0}}
+
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,47fr) minmax(0,53fr)}
+.main.kbd{grid-template-rows:minmax(120px,30fr) minmax(0,70fr)}
+.main.full{grid-template-rows:minmax(0,1fr) 52px}
+.stage{grid-row:1;position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--plot)}
+.panel{grid-row:2;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--surface);border-top:1px solid var(--line2);border-radius:16px 16px 0 0;margin-top:-1px;position:relative;z-index:2}
+@media (min-width:900px),(min-width:640px) and (max-height:520px){
+  .main,.main.kbd,.main.full{grid-template-columns:var(--panel-w) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .panel{grid-column:1;grid-row:1;border-top:0;border-right:1px solid var(--line2);border-radius:0;margin:0}
+  .stage{grid-column:2;grid-row:1}
+  #btnCollapse{display:none}
+}
+@media (min-width:640px) and (max-height:520px){:root{--panel-w:330px}}
+
+/* ================= stage: toolbar + plot ================= */
+.toolbar{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-width:36px;height:36px;padding:0 8px;border-radius:9px;border:1px solid transparent;background:none;color:var(--text2);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--font-d)}
+.tb:hover{background:var(--surface2);color:var(--text)}
+.tb[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:rgba(79,140,255,.35)}
+.tb .lbl{display:none}
+.sep{flex:0 0 1px;height:20px;background:var(--line2);margin:0 4px}
+@media (min-width:1100px){.tb .lbl{display:inline}.tb{padding:0 11px}}
+#plotWrap{position:relative;flex:1;min-height:0}
+#plot{position:absolute;inset:0;touch-action:none}
+.readout{flex:0 0 auto;display:flex;gap:14px;align-items:center;padding:6px 12px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;min-height:30px}
+.readout::-webkit-scrollbar{display:none}
+.readout:empty{display:none}
+.readout span{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--text);white-space:nowrap}
+.readout i{width:14px;height:3px;border-radius:2px;flex:0 0 auto}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--plot);color:var(--text2);font-size:14px;z-index:3}
+.overlay b{display:block;color:var(--text);font:600 16px var(--font-d);margin-bottom:6px}
+.overlay button{margin-top:12px;padding:9px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);font-weight:600}
+.spin{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--blue);margin:0 auto 12px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ================= panel ================= */
+.panel-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px 0 12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;flex:1}
+.tabs button{padding:9px 14px 10px;border:0;background:none;color:var(--text2);font:600 14px var(--font-d);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--blue)}
+#btnCollapse svg{transition:transform .2s}
+.full #btnCollapse svg{transform:rotate(180deg)}
+.panel-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
+.full .panel-body{display:none}
+.pane[hidden]{display:none}
+
+.keys{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;flex:0 0 auto}
+.keys::-webkit-scrollbar{display:none}
+.keys button{flex:0 0 auto;min-width:40px;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:500 15px var(--mono)}
+.keys button:active{background:var(--blue-soft);border-color:var(--blue)}
+.keys .k-ctx{color:var(--blue);border-color:rgba(79,140,255,.4)}
+.full .keys,.keys[hidden]{display:none}
+
+.addbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:600 13px var(--font-d);white-space:nowrap}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue-soft);border-color:rgba(79,140,255,.5);color:var(--blue)}
+.chip.sm{height:26px;padding:0 10px;font-size:12px;font-weight:500}
+select.chip{padding-right:8px;max-width:100%;appearance:none;-webkit-appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A6ABBE' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+select.chip option,select.chip optgroup{background:#131625;color:var(--text)}
+
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{--c:#338ced;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 8px 8px 10px;position:relative}
+.row::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.row.off{opacity:.55}
+.row-main,.row-init{display:flex;align-items:center;gap:8px}
+.row-init{margin-top:6px}
+.sw{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);background:var(--c);padding:0;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.row.off .sw{background:transparent}
+.lab{flex:0 0 auto;font:500 13px var(--mono);color:var(--text2);min-width:2.1em}
+.lab sub{font-size:.75em}
+.expr,.init{flex:1;min-width:0;height:38px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);padding:0 10px;font:500 16px var(--mono);color:var(--text)}
+.expr:focus,.init:focus,.pv:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.del{flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text3);display:inline-flex;align-items:center;justify-content:center}
+.del:hover{background:var(--surface2);color:var(--err)}
+.del svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.row-opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 34px}
+.err{margin:7px 0 0 34px;color:var(--err);font-size:12.5px;display:flex;gap:6px;align-items:flex-start}
+.err::before{content:"!";flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:var(--err);color:#190808;font:700 11px/15px var(--font-d);text-align:center;margin-top:1px}
+
+.box{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.box h3{margin:0 0 8px;font:600 12.5px var(--font-d);color:var(--text2);letter-spacing:.2px}
+.param{display:flex;align-items:center;gap:10px;padding:4px 0}
+.param .nm{flex:0 0 1.6em;font:600 15px var(--mono);color:var(--text)}
+.param input[type=range]{flex:1;min-width:0}
+.pv{width:76px;height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);padding:0 8px;font:500 14px var(--mono);text-align:right}
+.play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--surface2);display:inline-flex;align-items:center;justify-content:center;color:var(--text2)}
+.play[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.play svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.nrow{display:flex;align-items:center;gap:10px}
+.nrow .nm{flex:0 0 auto;font:600 15px var(--mono)}
+.step{flex:0 0 auto;width:34px;height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);font:600 18px var(--font-d);line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;height:32px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--line2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--blue);border:3px solid var(--surface);margin-top:-9px;box-shadow:0 0 0 1px var(--blue)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--surface)}
+.hint{margin:12px 2px 0;color:var(--text3);font-size:12.5px}
+
+/* table + help */
+.tcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:12px;overflow:hidden}
+.tcard h4{margin:0;padding:9px 12px;font:600 13px var(--mono);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.tcard h4 i{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.tscroll{max-height:240px;overflow:auto}
+table{width:100%;border-collapse:collapse;font:500 13px var(--mono)}
+th,td{padding:5px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--surface);color:var(--text2);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.zeros{padding:9px 12px;font:500 13px var(--mono);color:var(--text2);border-top:1px solid var(--line)}
+.help h3{margin:16px 0 6px;font:600 14px var(--font-d)}
+.help h3:first-child{margin-top:0}
+.help p,.help li{color:var(--text2);font-size:13.5px;margin:4px 0}
+.help ul{padding-left:18px;margin:4px 0}
+.help code{font:500 12.5px var(--mono);background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--text)}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface2);border:1px solid var(--line2);border-radius:11px;padding:9px 16px;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.25s;z-index:20;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <a class="brand" href="index.html" aria-label="Emerging Sciences home"><img src="logo-icon.png" alt="" width="28" height="28"><span>Emerging Sciences</span></a>
+    <nav class="switch" aria-label="Tools"><a href="graph.html" class="on" aria-current="page">Graph</a><a href="calculator.html">Calculator</a></nav>
+    <div class="bar-r">
+      <button class="ibtn" id="btnShare" type="button" aria-label="Share this graph" title="Share this graph"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="stage" id="stage" aria-label="Graph area">
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Graph tools"></div>
+      <div id="plotWrap">
+        <div id="plot" role="img" aria-label="Interactive graph of your functions and sequences"></div>
+        <div class="overlay" id="loading"><div><div class="spin"></div><b>Loading graph engine…</b>Needs internet only the first time.</div></div>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Curves and settings">
+      <div class="panel-head">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="curves">Curves</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="table">Table</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="help">Help</button>
+        </div>
+        <button class="ibtn" id="btnCollapse" type="button" aria-label="Make the graph bigger" title="Bigger graph"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      </div>
+      <div class="keys" id="keys" aria-label="Math keys"></div>
+      <div class="panel-body" id="panelBody">
+        <section class="pane" id="pane-curves">
+          <div class="addbar">
+            <button class="chip" type="button" data-add="fn">+ y = f(x)</button>
+            <button class="chip" type="button" data-add="seq">+ aₙ dots</button>
+            <button class="chip" type="button" data-add="rec">+ recursive</button>
+            <select class="chip" id="examples" aria-label="Load an example"></select>
+          </div>
+          <ul class="rows" id="rows"></ul>
+          <div class="box" id="paramBox" hidden><h3>Sliders</h3><div id="params"></div></div>
+          <div class="box" id="nBox" hidden>
+            <h3>Number of terms</h3>
+            <div class="nrow">
+              <span class="nm">N</span>
+              <button class="step" type="button" id="nMinus" aria-label="One less term">−</button>
+              <input type="range" id="nRange" min="1" max="200" step="1" aria-label="N, number of terms" style="flex:1;min-width:0">
+              <button class="step" type="button" id="nPlus" aria-label="One more term">+</button>
+              <input class="pv" type="number" id="nNum" min="1" max="1000" step="1" inputmode="numeric" aria-label="N value">
+            </div>
+          </div>
+          <p class="hint" id="emptyHint" hidden>Nothing to plot yet. Tap <b>+ y = f(x)</b> or pick an example.</p>
+        </section>
+        <section class="pane" id="pane-table" hidden></section>
+        <section class="pane help" id="pane-help" hidden>
+          <h3>Type like this</h3>
+          <ul>
+            <li><code>sin(x)</code> <code>x^2</code> <code>exp(-x)</code> <code>sqrt(x)</code> <code>1/x</code> <code>abs(x)</code> or <code>|x|</code></li>
+            <li>Multiply with <code>*</code> or just write <code>2x</code>. Power is <code>^</code>. Constants: <code>pi</code>, <code>e</code>.</li>
+            <li><code>log(x)</code> is the natural log, same as <code>ln(x)</code>. Base 10: <code>log10(x)</code>.</li>
+            <li>Piecewise: <code>x &lt; 0 ? -x : x^2</code>. Factorial: <code>n!</code></li>
+          </ul>
+          <h3>Sliders</h3>
+          <p>Use any single letter except <code>x</code>, <code>n</code>, <code>e</code> as a constant. Try <code>a*sin(b*x + c)</code> and a slider appears for each letter. Press ▶ to animate it.</p>
+          <h3>Sequences</h3>
+          <p>Write the rule in <code>n</code>, for example <code>1/n</code> or <code>(1+1/n)^n</code>. It is drawn as dots for n = 1 to N. Use the N slider to add more terms.</p>
+          <p>Recursive: give first terms like <code>1, 1</code> and a rule like <code>a(n-1) + a(n-2)</code>.</p>
+          <p>Options: <b>sums</b> draws the partial sums Sₙ (series), <b>stems</b> draws a line from the axis to each dot, <b>limit</b> draws a dotted line at the last term.</p>
+          <h3>Moving around</h3>
+          <ul>
+            <li>Drag to move. Pinch or scroll to zoom.</li>
+            <li><b>Home</b> resets the view, <b>Fit</b> fits all curves. <b>1:1</b> makes both axes the same scale. <b>π</b> labels the x-axis in multiples of π.</li>
+            <li>Tap or hover on the graph to read exact values. <b>Share</b> copies a link that opens this same graph.</li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;position:fixed;inset:0;background:#06070d;z-index:99">Please turn on JavaScript to use the Graph Plotter.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 1. load the two libraries from CDN (with a second CDN as backup) ============ */
+var LIBS={
+  math:['https://cdn.jsdelivr.net/npm/mathjs@14.0.1/lib/browser/math.js','https://unpkg.com/mathjs@14.0.1/lib/browser/math.js'],
+  plotly:['https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js','https://unpkg.com/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js']
+};
+function loadScript(urls){
+  return new Promise(function(res,rej){
+    var i=0;(function next(){
+      if(i>=urls.length)return rej(new Error('failed'));
+      var s=document.createElement('script');s.src=urls[i++];s.crossOrigin='anonymous';
+      s.onload=function(){res()};s.onerror=function(){s.remove();next()};document.head.appendChild(s);
+    })();
+  });
+}
+Promise.all([loadScript(LIBS.math),loadScript(LIBS.plotly)]).then(init).catch(function(){
+  var o=document.getElementById('loading');
+  o.innerHTML='<div><b>Graph engine could not load</b>Check your internet and try again.<br><button type="button" onclick="location.reload()">Reload</button></div>';
+});
+
+function init(){
+/* ============ 2. helpers ============ */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var SUB={n:'ₙ'};
+function fmt(v,d){d=d||6;if(!isFinite(v))return '—';var a=Math.abs(v);if(a!==0&&(a>=1e7||a<1e-4))return v.toExponential(3).replace('e+','e');return String(+v.toPrecision(d))}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function svg(inner){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'}
+var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* colours: 8 categorical hues in fixed order (checked for dark backgrounds + colour-blind safety) */
+var COLORS=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
+var SURF='#0a0c15',TEXT='#ECEEF5',TEXT2='#A6ABBE';
+var MAXROWS=8;
+
+/* ============ 3. math.js setup ============ */
+var M=window.math;
+M.import({
+  ln:Math.log,arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,arcsinh:Math.asinh,arccosh:Math.acosh,arctanh:Math.atanh,
+  sgn:Math.sign,
+  H:function(x){return x<0?0:1}
+},{override:true});
+var compile=M.compile,parse=M.parse;                       /* keep these, then switch off risky ones */
+var off=function(n){return function(){throw new Error(n+' is disabled')}};
+M.import({'import':off('import'),createUnit:off('createUnit'),evaluate:off('evaluate'),parse:off('parse'),simplify:off('simplify'),derivative:off('derivative'),resolve:off('resolve')},{override:true});
+var FUNCS=['sin','cos','tan','sec','csc','cot','asin','acos','atan','sinh','cosh','tanh','exp','sqrt','cbrt','abs','sign','floor','ceil','round','gamma','erf'];
+
+function toNum(v){
+  if(typeof v==='number')return v;
+  if(typeof v==='boolean')return v?1:0;
+  if(v&&typeof v==='object'){
+    if(typeof v.re==='number'&&typeof v.im==='number')return Math.abs(v.im)<1e-9*Math.max(1,Math.abs(v.re))?v.re:NaN;
+    if(typeof v.toNumber==='function'){try{return v.toNumber()}catch(e){}}
+  }
+  return NaN;
+}
+/* turn what a student types into something math.js understands */
+function absBars(s){
+  if(s.indexOf('|')<0)return s;var out='',prev='';
+  for(var i=0;i<s.length;i++){var ch=s[i];
+    if(ch==='|'){if(prev===''||'+-*/^(,<>=?:'.indexOf(prev)>=0){out+='abs(';prev='('}else{out+=')';prev=')'}}
+    else{out+=ch;if(ch.trim())prev=ch}
+  }return out;
+}
+function prep(src,type){
+  var s=String(src||'').trim();
+  s=s.replace(/^\s*[A-Za-z_]\w*(\(\s*[xn]\s*\))?\s*=(?!=)\s*/,'');
+  s=s.replace(/π/g,'pi').replace(/∞/g,'Infinity').replace(/√\s*\(/g,'sqrt(').replace(/√\s*([A-Za-z0-9_.]+)/g,'sqrt($1)')
+     .replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\*\*/g,'^');
+  s=absBars(s);
+  s=s.replace(/([A-Za-z_]\w*)\s*\(/g,function(m,name){
+    if(typeof M[name]==='function'||(type==='rec'&&name==='a'))return m;
+    return name+'*(';
+  });
+  return s;
+}
+function niceError(e){
+  var m=String(e&&e.message||e);
+  var u=m.match(/Undefined function (\w+)/);if(u)return 'Unknown function "'+u[1]+'". Check the spelling.';
+  u=m.match(/Undefined symbol (\w+)/);if(u)return unknownName(u[1]);
+  if(/Unexpected end|Value expected|Parenthesis|Unexpected operator|Unexpected type|Syntax/i.test(m))return 'Check the brackets and signs in this expression.';
+  return m.replace(/\s*\(char \d+\)/,'');
+}
+function unknownName(nm){
+  for(var i=0;i<FUNCS.length;i++){var f=FUNCS[i];if(nm.indexOf(f)===0&&nm.length>f.length)return 'Unknown name "'+nm+'". Did you mean '+f+'('+nm.slice(f.length)+')?'}
+  return 'Unknown name "'+nm+'". Use single letters like a, b, c for sliders.';
+}
+
+/* ============ 4. state ============ */
+var COLOR_N=COLORS.length,UID=0;
+var rows=[],P={},animating={};
+var state={N:20,eq:false,pi:false,box:false};
+var view={x:[-1,21.5],y:[-1.6,1.6]};
+var ready=false;
+
+function nextColor(){var used={};rows.forEach(function(r){used[r.ci]=1});for(var i=0;i<COLOR_N;i++)if(!used[i])return i;return rows.length%COLOR_N}
+function mkRow(type,expr,o){o=o||{};return {id:++UID,type:type,expr:expr||'',init:o.init||'',ci:o.ci!=null?o.ci:nextColor(),vis:o.vis!==false,deriv:!!o.deriv,roots:!!o.roots,sums:!!o.sums,stems:!!o.stems,lim:!!o.lim,err:'',code:null,initCodes:null,params:[]}}
+
+/* compile one row: sets row.code / row.err / row.params */
+function compileRow(r){
+  r.err='';r.code=null;r.initCodes=null;r.params=[];
+  if(!r.expr.trim())return;
+  try{
+    var src=prep(r.expr,r.type);
+    var node=parse(src);
+    var idx=r.type==='fn'?'x':'n',names={},bad=null;
+    node.traverse(function(n,path){
+      if(!n.isSymbolNode||path==='fn')return;
+      var nm=n.name;
+      if(nm===idx)return;
+      if(r.type!=='fn'&&nm==='x'){bad='Use n in sequences, not x.';return}
+      if(nm in M)return;                                    /* pi, e, i, Infinity … */
+      if(!/^[A-Za-z]$/.test(nm)){bad=new RegExp('(^|[^A-Za-z0-9_])'+nm+'\\s*\\(').test(r.expr)?'Unknown function "'+nm+'". Check the spelling.':unknownName(nm);return}
+      names[nm]=1;
+    });
+    if(bad){r.err=bad;return}
+    r.params=Object.keys(names);
+    r.code=compile(src);
+    if(r.type==='rec'){
+      var parts=r.init.split(',').map(function(s){return s.trim()}).filter(Boolean);
+      if(!parts.length){r.err='Add the first term(s), for example 1 or 1, 1.';r.code=null;return}
+      r.initCodes=parts.map(function(p){return compile(prep(p,'fn'))});
+    }
+    /* try one value so run-time errors show up right away */
+    var sc=Object.assign({},P);r.params.forEach(function(k){if(!(k in sc))sc[k]=1});
+    if(r.type==='fn'){sc.x=0.5}else{sc.n=2;sc.a=function(){return 1}}
+    r.code.evaluate(sc);
+  }catch(e){r.err=niceError(e);r.code=null}
+}
+function allParams(){var s={};rows.forEach(function(r){r.params.forEach(function(k){s[k]=1})});return Object.keys(s).sort()}
+function ensureParams(){allParams().forEach(function(k){if(!(k in P))P[k]=1})}
+
+/* ============ 5. sampling ============ */
+function makeEval(r,extra){
+  var sc=Object.assign({},P,extra||{});
+  var idx=r.type==='fn'?'x':'n';
+  return {sc:sc,f:function(v){sc[idx]=v;try{return toNum(r.code.evaluate(sc))}catch(e){return NaN}}};
+}
+function sampleFn(f,x0,x1,n,thr){
+  var X=[],Y=[],raw=[],dx=(x1-x0)/(n-1),prev=NaN;
+  for(var i=0;i<n;i++){
+    var x=x0+i*dx,y=f(x);if(!isFinite(y)||Math.abs(y)>1e15)y=NaN;raw.push(y);
+    if(i>0&&isFinite(prev)&&isFinite(y)&&Math.abs(y-prev)>thr){X.push(x);Y.push(null)}
+    X.push(x);Y.push(isFinite(y)?y:null);prev=y;
+  }
+  return {x:X,y:Y,raw:raw,x0:x0,dx:dx};
+}
+function findRoots(f,s,thr,lim){
+  var out=[],r=s.raw,i,a,b,lo,hi,m,flo,fm;
+  for(i=1;i<r.length&&out.length<lim;i++){
+    a=r[i-1];b=r[i];if(!isFinite(a)||!isFinite(b))continue;
+    if(a===0){out.push(s.x0+(i-1)*s.dx);continue}
+    if(a*b<0&&Math.abs(b-a)<=thr){
+      lo=s.x0+(i-1)*s.dx;hi=lo+s.dx;flo=a;
+      for(var k=0;k<46;k++){m=(lo+hi)/2;fm=f(m);if(!isFinite(fm))break;if(flo*fm<=0){hi=m}else{lo=m;flo=fm}}
+      m=(lo+hi)/2;fm=f(m);
+      if(isFinite(fm)&&Math.abs(fm)<=Math.min(Math.abs(a),Math.abs(b)))out.push(m);
+    }
+  }
+  return out.filter(function(v,j){return j===0||Math.abs(v-out[j-1])>1e-9});
+}
+/* sequence terms: arrays indexed 1..N */
+function evalSeq(r,N){
+  var a=new Array(N+1),i;a[0]=NaN;
+  if(r.type==='seq'){
+    var e=makeEval(r);
+    for(i=1;i<=N;i++){a[i]=e.f(i)}
+  }else{
+    var base=Object.assign({},P),inits=r.initCodes.map(function(c){try{return toNum(c.evaluate(Object.assign({},base)))}catch(e){return NaN}});
+    var sc=Object.assign({},P),cur=1;
+    sc.a=function(k){k=Math.round(toNum(k));return (k>=1&&k<cur)?a[k]:NaN};
+    for(i=1;i<=N;i++){
+      cur=i;
+      if(i<=inits.length){a[i]=inits[i-1]}
+      else{sc.n=i;try{a[i]=toNum(r.code.evaluate(sc))}catch(e){a[i]=NaN}}
+    }
+  }
+  for(i=1;i<=N;i++)if(!isFinite(a[i])||Math.abs(a[i])>1e15)a[i]=NaN;
+  return a;
+}
+function partialSums(a,N){var S=[NaN],t=0,i;for(i=1;i<=N;i++){t=t+a[i];S.push(isFinite(t)?t:NaN)}return S}
+
+/* ============ 6. view helpers ============ */
+var gd=$('#plot'),plotted=false,suppress=0,sampled={x0:0,x1:0};
+function getView(){
+  try{var fl=gd._fullLayout;if(plotted&&fl&&fl.xaxis&&fl.yaxis&&fl.xaxis.range&&fl.yaxis.range)return {x:fl.xaxis.range.slice(),y:fl.yaxis.range.slice()}}catch(e){}
+  return {x:view.x.slice(),y:view.y.slice()};
+}
+function plotSize(){return {w:gd.clientWidth||600,h:gd.clientHeight||400}}
+function setView(x0,x1,y0,y1){
+  if(state.eq){var s=plotSize(),span=(x1-x0)*s.h/s.w,c=(y0+y1)/2;y0=c-span/2;y1=c+span/2}
+  view={x:[x0,x1],y:[y0,y1]};
+  if(!plotted)return;
+  suppress++;
+  Plotly.relayout(gd,{'xaxis.range':[x0,x1],'yaxis.range':[y0,y1]}).then(function(){suppress--;scheduleDraw()},function(){suppress--});
+}
+function quantile(sorted,q){return sorted[Math.min(sorted.length-1,Math.max(0,Math.floor(q*(sorted.length-1))))]}
+function fitY(x0,x1){
+  var ys=[],N=state.N;
+  rows.forEach(function(r){
+    if(!r.vis||!r.code)return;
+    if(r.type==='fn'){
+      var e=makeEval(r),n=500,dx=(x1-x0)/(n-1);
+      for(var i=0;i<n;i++){var y=e.f(x0+i*dx);if(isFinite(y)&&Math.abs(y)<1e15)ys.push(y)}
+    }else{
+      var a=evalSeq(r,N),S=r.sums?partialSums(a,N):null;
+      for(var k=1;k<=N;k++){if(k>=x0&&k<=x1){if(isFinite(a[k]))ys.push(a[k]);if(S&&isFinite(S[k]))ys.push(S[k])}}
+    }
+  });
+  if(!ys.length)return [-6,6];
+  ys.sort(function(a,b){return a-b});
+  var lo=ys[0],hi=ys[ys.length-1];
+  if(ys.length>60){lo=quantile(ys,.02);hi=quantile(ys,.98)}
+  if(hi-lo<1e-9){lo-=1;hi+=1}
+  var pad=(hi-lo)*.12;return [lo-pad,hi+pad];
+}
+function homeView(){
+  var seq=rows.some(function(r){return r.vis&&r.code&&r.type!=='fn'}),fn=rows.some(function(r){return r.vis&&r.code&&r.type==='fn'});
+  var x0=-10,x1=10;
+  if(seq){x0=-0.05*state.N-0.6;x1=state.N*1.04+1.2;if(fn&&!seq)x0=-10}
+  var y=fitY(x0,x1);
+  setView(x0,x1,y[0],y[1]);
+}
+function zoomBy(f){var v=getView(),cx=(v.x[0]+v.x[1])/2,cy=(v.y[0]+v.y[1])/2,hx=(v.x[1]-v.x[0])/2*f,hy=(v.y[1]-v.y[0])/2*f;setView(cx-hx,cx+hx,cy-hy,cy+hy)}
+
+/* π tick labels on the x-axis */
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function piTicks(x0,x1,vx0,vx1){
+  var span=vx1-vx0,steps=[[1,6],[1,4],[1,3],[1,2],[1,1],[2,1],[4,1],[8,1],[16,1],[32,1]],st=null,i;
+  for(i=0;i<steps.length;i++){if(span/(Math.PI*steps[i][0]/steps[i][1])<=10){st=steps[i];break}}
+  if(!st)return null;
+  var step=Math.PI*st[0]/st[1],k0=Math.floor(x0/step),k1=Math.ceil(x1/step);
+  if(k1-k0>140)return null;
+  var vals=[],txt=[];
+  for(var k=k0;k<=k1;k++){
+    var num=k*st[0],den=st[1],g=gcd(num,den)||1;num/=g;den/=g;var t;
+    if(num===0)t='0';else{var an=Math.abs(num);t=(an===1?'π':an+'π')+(den>1?'/'+den:'');if(num<0)t='−'+t}
+    vals.push(k*step);txt.push(t);
+  }
+  return {vals:vals,txt:txt};
+}
+
+/* ============ 7. drawing ============ */
+function layoutFor(v,wide){
+  var L={
+    paper_bgcolor:SURF,plot_bgcolor:SURF,autosize:true,showlegend:false,dragmode:state.box?'zoom':'pan',
+    hovermode:'x unified',uirevision:'keep',
+    margin:{l:wide?50:40,r:12,t:10,b:30,pad:0},
+    font:{family:'Inter,system-ui,sans-serif',color:TEXT2,size:11},
+    hoverlabel:{bgcolor:'#131625',bordercolor:'rgba(255,255,255,.22)',font:{color:TEXT,size:12,family:'ui-monospace,Menlo,Consolas,monospace'},namelength:-1},
+    xaxis:{range:v.x.slice(),gridcolor:'rgba(255,255,255,.055)',zeroline:true,zerolinecolor:'rgba(236,238,245,.5)',zerolinewidth:1.5,showline:false,ticks:'',tickfont:{size:11,color:TEXT2},exponentformat:'power',
+           showspikes:true,spikemode:'across',spikesnap:'cursor',spikethickness:1,spikecolor:'rgba(236,238,245,.32)',spikedash:'dot',hoverformat:'.6~g',automargin:true,fixedrange:false},
+    yaxis:{range:v.y.slice(),gridcolor:'rgba(255,255,255,.055)',zeroline:true,zerolinecolor:'rgba(236,238,245,.5)',zerolinewidth:1.5,showline:false,ticks:'',tickfont:{size:11,color:TEXT2},exponentformat:'power',automargin:true,fixedrange:false,
+           scaleanchor:state.eq?'x':null,scaleratio:1},
+    annotations:[{xref:'paper',yref:'paper',x:1,y:0,xanchor:'right',yanchor:'bottom',text:'Emerging Sciences',showarrow:false,font:{size:10,color:'rgba(166,171,190,.5)'}}]
+  };
+  return L;
+}
+var drawQueued=false;
+function scheduleDraw(){if(drawQueued)return;drawQueued=true;requestAnimationFrame(function(){drawQueued=false;draw()})}
+
+function draw(){
+  if(!ready)return;
+  var v=getView(),sz=plotSize(),yr=Math.max(1e-12,v.y[1]-v.y[0]),xw=v.x[1]-v.x[0];
+  var sx0=v.x[0]-xw,sx1=v.x[1]+xw;sampled={x0:sx0,x1:sx1};
+  var n=clamp(Math.round(sz.w*3),900,4200),thr=yr*0.8,N=state.N;
+  var traces=[],notes=[],chips=[],ann=[];
+  rows.forEach(function(r){
+    if(!r.vis||!r.code)return;
+    var col=COLORS[r.ci],name=r.expr.length>26?r.expr.slice(0,25)+'…':r.expr;
+    if(r.type==='fn'){
+      var e=makeEval(r),s=sampleFn(e.f,sx0,sx1,n,thr);
+      traces.push({x:s.x,y:s.y,mode:'lines',line:{color:col,width:9},opacity:.13,hoverinfo:'skip',connectgaps:false,showlegend:false});
+      traces.push({x:s.x,y:s.y,mode:'lines',name:name,line:{color:col,width:2.4,simplify:false},connectgaps:false,hovertemplate:'%{y:.6~g}<extra>'+name.replace(/</g,'')+'</extra>'});
+      if(r.deriv){
+        var d=sampleFn(function(x){var h=1e-5*Math.max(1,Math.abs(x)),a=e.f(x+h),b=e.f(x-h);return (a-b)/(2*h)},sx0,sx1,Math.round(n/2),thr);
+        traces.push({x:d.x,y:d.y,mode:'lines',name:"derivative",line:{color:col,width:1.8,dash:'dash'},opacity:.9,connectgaps:false,hovertemplate:'%{y:.5~g}<extra>f′ of '+name.replace(/</g,'')+'</extra>'});
+      }
+      if(r.roots){
+        var zr=findRoots(e.f,s,thr,60);
+        if(zr.length)traces.push({x:zr,y:zr.map(function(){return 0}),mode:'markers',marker:{symbol:'circle-open',size:11,color:col,line:{color:col,width:2.4}},hoverinfo:'skip',showlegend:false});
+      }
+    }else{
+      var a=evalSeq(r,N),xs=[],ys=[],i;
+      for(i=1;i<=N;i++){xs.push(i);ys.push(isFinite(a[i])?a[i]:null)}
+      var sz2=N<=60?9:N<=140?7:5;
+      if(r.stems){
+        var sx=[],sy=[];for(i=1;i<=N;i++){if(isFinite(a[i])){sx.push(i,i,null);sy.push(0,a[i],null)}}
+        traces.push({x:sx,y:sy,mode:'lines',line:{color:col,width:1.4},opacity:.6,hoverinfo:'skip',connectgaps:false});
+      }
+      var S=null;
+      if(r.sums){
+        S=partialSums(a,N);var sy2=S.slice(1).map(function(q){return isFinite(q)?q:null});
+        traces.push({x:xs,y:sy2,mode:'lines+markers',name:'Sₙ of '+name,line:{color:col,width:1,dash:'dot'},opacity:.75,marker:{symbol:'diamond',size:Math.max(5,sz2-1),color:col,line:{color:SURF,width:1.5}},hovertemplate:'%{y:.6~g}<extra>Sₙ  (sum of '+name.replace(/</g,'')+')</extra>'});
+      }
+      traces.push({x:xs,y:ys,mode:'markers',name:name,marker:{symbol:'circle',size:sz2,color:col,line:{color:SURF,width:2}},hovertemplate:'%{y:.6~g}<extra>aₙ = '+name.replace(/</g,'')+'</extra>'});
+      var last=r.sums&&S?S[N]:a[N];
+      if(r.lim&&isFinite(last)){
+        traces.push({x:[sx0,Math.max(sx1,N+1)],y:[last,last],mode:'lines',line:{color:col,width:1.5,dash:'dot'},opacity:.8,hoverinfo:'skip',showlegend:false});
+        ann.push({xref:'paper',yref:'y',x:.995,y:last,xanchor:'right',yanchor:'bottom',showarrow:false,text:(r.sums?'Sₙ':'aₙ')+' ≈ '+fmt(last,5),font:{size:11.5,color:TEXT}});
+      }
+      chips.push({c:col,t:'a'+SUB.n+' = '+fmt(a[N],6)+'   (N = '+N+')'});
+      if(r.sums&&S)chips.push({c:col,t:'S'+SUB.n+' = '+fmt(S[N],6)});
+    }
+  });
+  var L=layoutFor(v,sz.w>520);
+  L.annotations=L.annotations.concat(ann);
+  if(state.pi){var pt=piTicks(sx0,sx1,v.x[0],v.x[1]);if(pt){L.xaxis.tickmode='array';L.xaxis.tickvals=pt.vals;L.xaxis.ticktext=pt.txt}}
+  try{
+    Plotly.react(gd,traces,L,{responsive:true,displayModeBar:false,displaylogo:false,scrollZoom:true,doubleClick:false,showAxisDragHandles:true}).then(onPlotted);
+  }catch(err){toast('Could not draw: '+err.message)}
+  /* readout chips */
+  var ro=$('#readout');ro.textContent='';
+  chips.slice(0,4).forEach(function(c){var s=el('span');var i=el('i');i.style.background=c.c;s.appendChild(i);s.appendChild(document.createTextNode(c.t));ro.appendChild(s)});
+  $('#emptyHint').hidden=rows.length>0;
+  if(tab==='table')renderTable();
+  saveSoon();
+}
+function onPlotted(){
+  if(plotted)return;plotted=true;
+  $('#loading').hidden=true;
+  gd.on('plotly_relayout',onRelayout);
+  gd.on('plotly_relayouting',function(ev){
+    if(suppress)return;var v=getView(),xw=v.x[1]-v.x[0];
+    if(v.x[0]<sampled.x0||v.x[1]>sampled.x1||xw<(sampled.x1-sampled.x0)/9)scheduleDraw();
+  });
+}
+function onRelayout(ev){
+  if(suppress)return;
+  var k=Object.keys(ev||{});if(!k.some(function(s){return /range|autorange/.test(s)}))return;
+  var v=getView();view={x:v.x,y:v.y};scheduleDraw();
+}
+
+/* two-finger pinch zoom (Plotly only does one-finger pan on phones) */
+(function(){
+  var pin=null,raf=0,wrap=$('#plotWrap');
+  function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1}
+  function inPlot(e){return e.target&&e.target.closest&&e.target.closest('#plotWrap')}
+  document.addEventListener('touchstart',function(e){
+    if(!inPlot(e)||!plotted||e.touches.length!==2)return;
+    var sz=gd._fullLayout&&gd._fullLayout._size;if(!sz)return;
+    var r=gd.getBoundingClientRect(),v=getView(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    var fx=clamp((mx-r.left-sz.l)/sz.w,0,1),fy=clamp((my-r.top-sz.t)/sz.h,0,1);
+    pin={d:dist(e.touches),v:v,sz:sz,r:r,px:v.x[0]+fx*(v.x[1]-v.x[0]),py:v.y[1]-fy*(v.y[1]-v.y[0]),cur:null};
+    e.stopImmediatePropagation();
+  },{capture:true,passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!pin)return;e.stopImmediatePropagation();
+    if(e.touches.length<2)return;
+    var sc=pin.d/dist(e.touches),mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    sc=clamp(sc,.02,50);
+    var fx=clamp((mx-pin.r.left-pin.sz.l)/pin.sz.w,0,1),fy=clamp((my-pin.r.top-pin.sz.t)/pin.sz.h,0,1);
+    var w=(pin.v.x[1]-pin.v.x[0])*sc,h=(pin.v.y[1]-pin.v.y[0])*sc,x0=pin.px-fx*w,y1=pin.py+fy*h;
+    pin.cur={x:[x0,x0+w],y:[y1-h,y1]};
+    if(!raf)raf=requestAnimationFrame(function(){
+      raf=0;if(!pin||!pin.cur)return;var c=pin.cur;suppress++;view={x:c.x.slice(),y:c.y.slice()};
+      Plotly.relayout(gd,{'xaxis.range':c.x,'yaxis.range':c.y}).then(function(){suppress--;
+        if(c.x[0]<sampled.x0||c.x[1]>sampled.x1||(c.x[1]-c.x[0])<(sampled.x1-sampled.x0)/9)scheduleDraw()},function(){suppress--});
+    });
+  },{capture:true,passive:true});
+  function end(e){if(!pin)return;if(e.touches.length===0){pin=null;scheduleDraw()}else{e.stopImmediatePropagation()}}
+  document.addEventListener('touchend',end,{capture:true,passive:true});
+  document.addEventListener('touchcancel',end,{capture:true,passive:true});
+})();
+
+/* ============ 8. panel: rows ============ */
+var rowsEl=$('#rows'),lastInput=null;
+var OPTS={fn:[['deriv',"f′(x)",'Show the derivative as a dashed line'],['roots','zeros','Mark where the curve crosses the x-axis']],
+          seq:[['sums','sums','Draw partial sums Sₙ (series)'],['stems','stems','Draw a line from the axis to each dot'],['lim','limit','Draw a dotted line at the last term']]};
+OPTS.rec=OPTS.seq;
+var PH={fn:'sin(x)',seq:'1/n',rec:'a(n-1) + a(n-2)'};
+
+function renderRows(){
+  rowsEl.textContent='';
+  rows.forEach(function(r){rowsEl.appendChild(rowEl(r))});
+  renderParams();renderN();
+  $('#emptyHint').hidden=rows.length>0;
+}
+function rowEl(r){
+  var li=el('li','row'+(r.vis?'':' off'));li.dataset.id=r.id;li.style.setProperty('--c',COLORS[r.ci]);
+  var main=el('div','row-main');
+  var sw=el('button','sw');sw.type='button';sw.setAttribute('aria-pressed',r.vis);sw.setAttribute('aria-label',(r.vis?'Hide':'Show')+' this curve');sw.title=r.vis?'Hide':'Show';
+  sw.onclick=function(){r.vis=!r.vis;li.classList.toggle('off',!r.vis);sw.setAttribute('aria-pressed',r.vis);sw.setAttribute('aria-label',(r.vis?'Hide':'Show')+' this curve');scheduleDraw()};
+  var lab=el('span','lab');lab.innerHTML=r.type==='fn'?'y =':'a<sub>n</sub> =';
+  var inp=el('input','expr');inp.type='text';inp.value=r.expr;inp.placeholder=PH[r.type];
+  ['autocapitalize','autocomplete','autocorrect'].forEach(function(a){inp.setAttribute(a,'off')});inp.spellcheck=false;inp.enterKeyHint='done';
+  inp.setAttribute('aria-label',r.type==='fn'?'Function of x':'Sequence rule in n');
+  inp.addEventListener('focus',function(){lastInput=inp;ctxKey(r.type)});
+  inp.addEventListener('input',function(){r.expr=inp.value;touched(r)});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur()});
+  var del=el('button','del');del.type='button';del.setAttribute('aria-label','Delete this curve');del.innerHTML=svg('<path d="M6 6l12 12M18 6L6 18"/>');
+  del.onclick=function(){rows=rows.filter(function(x){return x!==r});renderRows();scheduleDraw()};
+  main.appendChild(sw);main.appendChild(lab);main.appendChild(inp);main.appendChild(del);li.appendChild(main);
+  if(r.type==='rec'){
+    var ri=el('div','row-init'),l2=el('span','lab');l2.textContent='first';l2.style.minWidth='2.1em';l2.title='First terms';
+    var i2=el('input','init');i2.type='text';i2.value=r.init;i2.placeholder='1, 1';i2.setAttribute('aria-label','First terms, separated by commas');
+    ['autocapitalize','autocomplete','autocorrect'].forEach(function(a){i2.setAttribute(a,'off')});i2.spellcheck=false;
+    i2.addEventListener('focus',function(){lastInput=i2;ctxKey('rec0')});
+    i2.addEventListener('input',function(){r.init=i2.value;touched(r)});
+    ri.appendChild(el('span','lab',''));ri.firstChild.style.minWidth='26px';ri.appendChild(l2);ri.appendChild(i2);li.appendChild(ri);
+  }
+  var oc=el('div','row-opts');
+  OPTS[r.type].forEach(function(o){
+    var b=el('button','chip sm',o[1]);b.type='button';b.title=o[2];b.setAttribute('aria-pressed',!!r[o[0]]);
+    b.onclick=function(){r[o[0]]=!r[o[0]];b.setAttribute('aria-pressed',r[o[0]]);scheduleDraw()};oc.appendChild(b);
+  });
+  li.appendChild(oc);
+  var er=el('div','err');er.setAttribute('role','alert');er.hidden=!r.err;er.textContent=r.err;li.appendChild(er);
+  return li;
+}
+function touched(r){
+  compileRow(r);
+  var li=$('.row[data-id="'+r.id+'"]'),er=li&&$('.err',li);
+  if(er){er.hidden=!r.err;er.textContent=r.err}
+  ensureParams();renderParams();renderN();
+  scheduleDraw();
+}
+function ctxKey(t){var k=$('.k-ctx');if(!k)return;var isN=(t!=='fn'),lbl=t==='rec0'?'1':(isN?'n':'x');k.textContent=lbl;k.dataset.ins=lbl}
+
+/* sliders for constants like a, b, c */
+var paramSig='';
+function renderParams(){
+  var names=allParams(),box=$('#paramBox'),host=$('#params');
+  var sig=names.join();
+  box.hidden=!names.length;
+  if(sig===paramSig&&host.children.length===names.length)return;
+  paramSig=sig;host.textContent='';
+  names.forEach(function(k){
+    var d=el('div','param'),nm=el('span','nm',k),lim=Math.max(5,Math.ceil(Math.abs(P[k]||1)*1.5/5)*5);
+    var rg=el('input');rg.type='range';rg.min=-lim;rg.max=lim;rg.step=.01;rg.value=P[k];rg.setAttribute('aria-label','Value of '+k);
+    var nu=el('input','pv');nu.type='number';nu.step='any';nu.inputMode='decimal';nu.value=+(+P[k]).toFixed(3);nu.setAttribute('aria-label',k+' value');
+    var pl=el('button','play');pl.type='button';pl.setAttribute('aria-pressed',!!animating[k]);pl.setAttribute('aria-label','Animate '+k);pl.title='Animate '+k;pl.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+    rg.oninput=function(){P[k]=+rg.value;nu.value=+(+rg.value).toFixed(3);scheduleDraw()};
+    nu.oninput=function(){var v=parseFloat(nu.value);if(isFinite(v)){P[k]=v;if(Math.abs(v)>+rg.max){rg.max=Math.ceil(Math.abs(v)*1.5);rg.min=-rg.max}rg.value=v;scheduleDraw()}};
+    pl.onclick=function(){animating[k]=!animating[k];pl.setAttribute('aria-pressed',!!animating[k]);if(animating[k])startAnim(k,rg,nu)};
+    d.appendChild(nm);d.appendChild(rg);d.appendChild(nu);d.appendChild(pl);host.appendChild(d);
+  });
+}
+function startAnim(k,rg,nu){
+  var t0=performance.now(),lo=+rg.min,hi=+rg.max,u0=clamp((P[k]-lo)/(hi-lo),0,1);
+  var tStart=Math.acos(clamp(1-2*u0,-1,1))/(2*Math.PI);              /* start where the slider is */
+  (function step(now){
+    if(!animating[k]||!document.body.contains(rg))return;
+    var t=(now-t0)/9000+tStart;                                       /* one full sweep ≈ 9 s */
+    var u=.5-.5*Math.cos(2*Math.PI*t);P[k]=lo+(hi-lo)*u;
+    rg.value=P[k];nu.value=+P[k].toFixed(3);scheduleDraw();requestAnimationFrame(step);
+  })(t0);
+}
+
+/* N slider */
+function hasSeq(){return rows.some(function(r){return r.type!=='fn'})}
+function renderN(){
+  var b=$('#nBox');b.hidden=!hasSeq();$('#nRange').value=Math.min(state.N,200);$('#nNum').value=state.N;
+}
+function setN(v){
+  v=clamp(Math.round(v)||1,1,1000);state.N=v;$('#nRange').value=Math.min(v,200);$('#nNum').value=v;
+  /* keep the new dots in view */
+  var cur=getView();if(plotted&&v+1>cur.x[1]){var ys=fitY(cur.x[0],v+1.2);setView(cur.x[0],v*1.04+1.2,Math.min(cur.y[0],ys[0]),Math.max(cur.y[1],ys[1]));return}
+  scheduleDraw();
+}
+$('#nRange').oninput=function(){setN(+this.value)};
+$('#nNum').oninput=function(){var v=parseFloat(this.value);if(isFinite(v))setN(v)};
+$('#nMinus').onclick=function(){setN(state.N-1)};
+$('#nPlus').onclick=function(){setN(state.N+1)};
+
+function addRow(type,expr,o){
+  if(rows.length>=MAXROWS){toast('Maximum '+MAXROWS+' curves. Delete one to add another.');return}
+  var r=mkRow(type,expr,o);if(type==='rec'&&!r.init)r.init='1';compileRow(r);rows.push(r);ensureParams();renderRows();scheduleDraw();
+  return r;
+}
+$$('[data-add]').forEach(function(b){b.onclick=function(){
+  var t=b.dataset.add;addRow(t,'');var inp=rowsEl.lastElementChild&&$('.expr',rowsEl.lastElementChild);if(inp){inp.focus();try{inp.scrollIntoView({block:'nearest'})}catch(e){}}
+}});
+
+/* ============ 9. math keys (for phone keyboards) ============ */
+var KEYS=[['x','x','ctx'],['^','^'],['( )','()',1],['π','pi'],['e','e'],['√','sqrt()',1],['|x|','abs()',1],['sin','sin()',1],['cos','cos()',1],['tan','tan()',1],['ln','ln()',1],['exp','exp()',1],['a(n−1)','a(n-1)'],['+','+'],['−','-'],['×','*'],['÷','/'],['!','!']];
+(function(){
+  var host=$('#keys');
+  KEYS.forEach(function(k){
+    var b=el('button',k[2]==='ctx'?'k-ctx':'',k[0]);b.type='button';b.dataset.ins=k[1];if(k[2]==='ctx')b.dataset.ctx='1';
+    b.setAttribute('aria-label','Insert '+k[0]);
+    b.addEventListener('pointerdown',function(e){e.preventDefault()});     /* keep the keyboard open */
+    b.addEventListener('click',function(){
+      var inp=lastInput&&document.body.contains(lastInput)?lastInput:$('.expr');if(!inp)return;
+      inp.focus();var s=inp.selectionStart,e=inp.selectionEnd,txt=b.dataset.ins,back=(k[2]===1)||txt.slice(-1)===')'?1:0;
+      inp.setRangeText(txt,s,e,'end');var pos=inp.selectionStart-(txt.slice(-2)==='()'?1:0);inp.setSelectionRange(pos,pos);
+      inp.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    host.appendChild(b);
+  });
+})();
+
+/* ============ 10. examples ============ */
+var EXAMPLES=[
+ ['Functions',[
+  ['sin, cos and x²',{rows:[['fn','sin(x)'],['fn','cos(x)'],['fn','x^2/10']],pi:1,view:[-7,7,-3,5]}],
+  ['Sine family: a·sin(bx + c)',{rows:[['fn','a*sin(b*x+c)']],P:{a:2,b:1.5,c:0},pi:1,view:[-7,7,-3,3]}],
+  ['Exponential decay: e⁻ˣ',{rows:[['fn','exp(-x)'],['fn','exp(-2*x)'],['fn','exp(-x/2)']],view:[-1,6,-0.4,3]}],
+  ['Tangent and its asymptotes',{rows:[['fn','tan(x)']],pi:1,view:[-7,7,-6,6]}],
+  ['1/x and 1/x²',{rows:[['fn','1/x'],['fn','1/x^2']],view:[-5,5,-5,5]}],
+  ['|x|, √x and x²',{rows:[['fn','abs(x)'],['fn','sqrt(x)'],['fn','x^2']],view:[-4,4,-1,6]}],
+  ['sin(x)/x near 0',{rows:[['fn','sin(x)/x']],pi:1,view:[-20,20,-0.4,1.2]}]]],
+ ['Calculus',[
+  ['Function and its derivative',{rows:[['fn','x^3 - 3x',{deriv:1,roots:1}]],view:[-3,3,-6,6]}],
+  ['eˣ and its Taylor polynomials',{rows:[['fn','exp(x)'],['fn','1 + x + x^2/2'],['fn','1 + x + x^2/2 + x^3/6 + x^4/24']],view:[-4,3,-2,12]}],
+  ['Taylor series of sin(x)',{rows:[['fn','sin(x)'],['fn','x - x^3/6'],['fn','x - x^3/6 + x^5/120'],['fn','x - x^3/6 + x^5/120 - x^7/5040']],pi:1,view:[-7,7,-3,3]}]]],
+ ['Sequences',[
+  ['1/n → 0 (dots on the curve 1/x)',{rows:[['seq','1/n'],['fn','1/x']],N:25,view:[-1,26,-0.2,1.3]}],
+  ['(1 + 1/n)ⁿ → e',{rows:[['seq','(1+1/n)^n',{lim:1}],['fn','e']],N:60,view:'fit'}],
+  ['(−1)ⁿ/n with stems',{rows:[['seq','(-1)^n/n',{stems:1}]],N:30,view:'fit'}],
+  ['sin(n) has no limit',{rows:[['seq','sin(n)'],['fn','sin(x)']],N:60,pi:0,view:'fit'}],
+  ['n^(1/n) → 1',{rows:[['seq','n^(1/n)',{lim:1}]],N:80,view:'fit'}],
+  ['Newton’s method for √2',{rows:[['rec','(a(n-1) + 2/a(n-1))/2',{init:'1',lim:1}],['fn','sqrt(2)']],N:8,view:'fit'}],
+  ['Golden ratio: aₙ = 1 + 1/aₙ₋₁',{rows:[['rec','1 + 1/a(n-1)',{init:'1',lim:1}],['fn','(1+sqrt(5))/2']],N:15,view:'fit'}],
+  ['Fibonacci numbers',{rows:[['rec','a(n-1) + a(n-2)',{init:'1, 1',stems:1}]],N:14,view:'fit'}]]],
+ ['Series (partial sums)',[
+  ['Geometric Σ (1/2)ⁿ → 1',{rows:[['seq','(1/2)^n',{sums:1,lim:1}],['fn','1']],N:15,view:'fit'}],
+  ['Harmonic Σ 1/n diverges',{rows:[['seq','1/n',{sums:1}],['fn','ln(x) + 0.5772']],N:100,view:'fit'}],
+  ['Basel Σ 1/n² → π²/6',{rows:[['seq','1/n^2',{sums:1,lim:1}],['fn','pi^2/6']],N:40,view:'fit'}],
+  ['Leibniz Σ (−1)ⁿ⁺¹/(2n−1) → π/4',{rows:[['seq','(-1)^(n+1)/(2n-1)',{sums:1}],['fn','pi/4']],N:50,view:'fit'}]]]
+];
+(function(){
+  var s=$('#examples');s.appendChild(new Option('Examples',''));
+  EXAMPLES.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(e,i){og.appendChild(new Option(e[0],g[0]+'|'+i))});s.appendChild(og)});
+  s.onchange=function(){
+    if(!s.value)return;var p=s.value.split('|');var g=EXAMPLES.filter(function(x){return x[0]===p[0]})[0];loadExample(g[1][+p[1]][1]);s.value='';
+  };
+})();
+function loadExample(ex){
+  Object.keys(animating).forEach(function(k){animating[k]=false});
+  rows=[];UID=0;P=Object.assign({},ex.P||{});
+  ex.rows.forEach(function(d){var r=mkRow(d[0],d[1],d[2]);if(d[0]==='rec'&&!r.init)r.init='1';compileRow(r);rows.push(r)});
+  ensureParams();state.N=ex.N||20;state.pi=!!ex.pi;state.eq=false;syncToolbar();paramSig='';renderRows();
+  if(Array.isArray(ex.view))setView.apply(null,ex.view);else homeView();
+  scheduleDraw();
+}
+
+/* ============ 11. toolbar ============ */
+var TOOLS=[
+ ['home','Home','Reset view',svg('<path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/>'),function(){homeView()}],
+ ['fit','Fit','Fit all curves',svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),function(){var v=getView(),y=fitY(v.x[0],v.x[1]);setView(v.x[0],v.x[1],y[0],y[1])}],
+ ['zin','Zoom in','Zoom in',svg('<path d="M12 5v14M5 12h14"/>'),function(){zoomBy(.6)}],
+ ['zout','Zoom out','Zoom out',svg('<path d="M5 12h14"/>'),function(){zoomBy(1.6)}],
+ ['|'],
+ ['eq','1:1','Same scale on both axes',null,function(b){state.eq=!state.eq;b.setAttribute('aria-pressed',state.eq);var v=getView();plotted&&Plotly.relayout(gd,{'yaxis.scaleanchor':state.eq?'x':null,'yaxis.scaleratio':1}).then(function(){var w=getView();view={x:w.x,y:w.y};scheduleDraw()});saveSoon()}],
+ ['pi','π','Label the x-axis in multiples of π',null,function(b){state.pi=!state.pi;b.setAttribute('aria-pressed',state.pi);if(!state.pi&&plotted)Plotly.relayout(gd,{'xaxis.tickmode':'auto'});scheduleDraw()}],
+ ['box','Box','Drag a box to zoom',svg('<rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="3.2 3.2"/><path d="M13 13l6 6"/>'),function(b){state.box=!state.box;b.setAttribute('aria-pressed',state.box);plotted&&Plotly.relayout(gd,{dragmode:state.box?'zoom':'pan'})}],
+ ['|'],
+ ['png','Save image','Save as image (PNG)',svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),function(){
+    if(!plotted)return;Plotly.downloadImage(gd,{format:'png',filename:'emerging-sciences-graph',width:gd.clientWidth,height:gd.clientHeight,scale:2}).then(function(){toast('Image saved')},function(){toast('Could not save image')})}]
+];
+(function(){
+  var host=$('#toolbar');
+  TOOLS.forEach(function(t){
+    if(t[0]==='|'){host.appendChild(el('span','sep'));return}
+    var b=el('button','tb');b.type='button';b.id='tb-'+t[0];b.title=t[2];b.setAttribute('aria-label',t[2]);
+    if(t[3])b.innerHTML=t[3]+'<span class="lbl">'+t[1]+'</span>';
+    else{var sp=el('span','',t[1]);sp.style.fontSize=t[0]==='pi'?'17px':'13px';b.appendChild(sp)}
+    if(t[0]==='eq'||t[0]==='pi'||t[0]==='box')b.setAttribute('aria-pressed','false');
+    b.onclick=function(){t[4](b)};host.appendChild(b);
+  });
+})();
+function syncToolbar(){
+  $('#tb-eq').setAttribute('aria-pressed',state.eq);$('#tb-pi').setAttribute('aria-pressed',state.pi);$('#tb-box').setAttribute('aria-pressed',state.box);
+}
+
+/* ============ 12. tabs, table, collapse ============ */
+var tab='curves';
+$$('.tabs button').forEach(function(b){b.onclick=function(){
+  tab=b.dataset.tab;$$('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  ['curves','table','help'].forEach(function(t){$('#pane-'+t).hidden=(t!==tab)});
+  $('#keys').hidden=(tab!=='curves');
+  if(tab==='table')renderTable();
+  $('#panelBody').scrollTop=0;
+}});
+function renderTable(){
+  var host=$('#pane-table');host.textContent='';var any=false,v=getView(),N=state.N;
+  rows.forEach(function(r){
+    if(!r.vis||!r.code)return;any=true;
+    var card=el('div','tcard'),h=el('h4');var dot=el('i');dot.style.background=COLORS[r.ci];h.appendChild(dot);h.appendChild(document.createTextNode(r.type==='fn'?'y = '+r.expr:'aₙ = '+r.expr));card.appendChild(h);
+    var sc=el('div','tscroll'),t=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr');
+    var heads=r.type==='fn'?['x','y']:(r.sums?['n','aₙ','Sₙ']:['n','aₙ']);
+    heads.forEach(function(x){tr.appendChild(el('th','',x))});thead.appendChild(tr);t.appendChild(thead);
+    var tb=document.createElement('tbody');
+    if(r.type==='fn'){
+      var e=makeEval(r),cnt=25,dx=(v.x[1]-v.x[0])/(cnt-1);
+      for(var i=0;i<cnt;i++){var x=v.x[0]+i*dx,tr2=document.createElement('tr');tr2.appendChild(el('td','',fmt(x,4)));tr2.appendChild(el('td','',fmt(e.f(x),6)));tb.appendChild(tr2)}
+    }else{
+      var a=evalSeq(r,N),S=r.sums?partialSums(a,N):null;
+      for(var k=1;k<=Math.min(N,300);k++){var tr3=document.createElement('tr');tr3.appendChild(el('td','',String(k)));tr3.appendChild(el('td','',fmt(a[k],8)));if(S)tr3.appendChild(el('td','',fmt(S[k],8)));tb.appendChild(tr3)}
+    }
+    t.appendChild(tb);sc.appendChild(t);card.appendChild(sc);
+    if(r.type==='fn'&&r.roots){var z=findRoots(makeEval(r).f,sampleFn(makeEval(r).f,v.x[0],v.x[1],1500,Infinity),Infinity,30);card.appendChild(el('div','zeros','Zeros in view: '+(z.length?z.map(function(q){return fmt(q,6)}).join(',  '):'none')))}
+    host.appendChild(card);
+  });
+  if(!any)host.appendChild(el('p','hint','Add a curve to see its values here. Functions show 25 points across the current view; sequences show every term up to N.'));
+}
+$('#btnCollapse').onclick=function(){
+  var m=$('#main'),f=m.classList.toggle('full');this.setAttribute('aria-label',f?'Show the curves panel':'Make the graph bigger');
+  setTimeout(function(){plotted&&Plotly.Plots.resize(gd);scheduleDraw()},60);
+};
+
+/* ============ 13. share + save ============ */
+function bytesToB64(s){var b=new TextEncoder().encode(s),str='';for(var i=0;i<b.length;i++)str+=String.fromCharCode(b[i]);return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64ToText(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';var s=atob(h),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
+function snapshot(){
+  var v=getView();
+  return {v:1,r:rows.map(function(r){return [r.type,r.expr,r.init,r.ci,r.vis?1:0,(r.deriv?1:0)|(r.roots?2:0)|(r.sums?4:0)|(r.stems?8:0)|(r.lim?16:0)]}),N:state.N,p:P,eq:state.eq?1:0,pi:state.pi?1:0,w:[v.x[0],v.x[1],v.y[0],v.y[1]].map(function(q){return +q.toPrecision(6)})};
+}
+function restore(o){
+  rows=[];UID=0;P=o.p||{};state.N=clamp(+o.N||20,1,1000);state.eq=!!o.eq;state.pi=!!o.pi;
+  (o.r||[]).slice(0,MAXROWS).forEach(function(d){var f=d[5]|0,r=mkRow(d[0],d[1],{init:d[2],ci:clamp(d[3]|0,0,COLOR_N-1),vis:!!d[4],deriv:f&1,roots:f&2,sums:f&4,stems:f&8,lim:f&16});compileRow(r);rows.push(r)});
+  ensureParams();
+  if(Array.isArray(o.w)&&o.w.length===4&&o.w.every(isFinite))view={x:[o.w[0],o.w[1]],y:[o.w[2],o.w[3]]};
+}
+var saveT;
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(function(){
+  try{var j=JSON.stringify(snapshot());localStorage.setItem('es_graph_v1',j);history.replaceState(null,'','#g='+bytesToB64(j))}catch(e){}
+},500)}
+$('#btnShare').onclick=function(){
+  var url;try{url=location.href.split('#')[0]+'#g='+bytesToB64(JSON.stringify(snapshot()))}catch(e){url=location.href}
+  if(navigator.share){navigator.share({title:'Graph on Emerging Sciences',text:'Open this graph:',url:url}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied. Anyone can open this graph.')},function(){toast('Could not copy. Copy the address bar link instead.')})}
+  else toast('Copy the address bar link to share this graph.');
+};
+
+/* start-up state: link > ?f= ?s= > last session > default */
+function startState(){
+  var h=location.hash,m=h.match(/^#g=([\w-]+)/);
+  if(m){try{restore(JSON.parse(b64ToText(m[1])));return 'restored'}catch(e){}}
+  var q=new URLSearchParams(location.search),fs=q.getAll('f'),ss=q.getAll('s');
+  if(fs.length||ss.length){
+    fs.forEach(function(e){var r=mkRow('fn',e);compileRow(r);rows.push(r)});
+    ss.forEach(function(e){var r=mkRow('seq',e);compileRow(r);rows.push(r)});
+    rows=rows.slice(0,MAXROWS);
+    if(q.get('N'))state.N=clamp(+q.get('N')||20,1,1000);
+    if(/sin|cos|tan/.test(fs.join()))state.pi=true;ensureParams();return 'query';
+  }
+  try{var s=localStorage.getItem('es_graph_v1');if(s){restore(JSON.parse(s));if(rows.length)return 'restored'}}catch(e){}
+  var r1=mkRow('fn','sin(x)');compileRow(r1);rows.push(r1);var r2=mkRow('seq','sin(n)');compileRow(r2);rows.push(r2);state.N=20;state.pi=false;
+  return 'default';
+}
+var how=startState();
+syncToolbar();renderRows();ctxKey('fn');
+
+/* ============ 14. first draw, resize, phone keyboard ============ */
+ready=true;
+requestAnimationFrame(function(){
+  if(how==='query'||(how==='restored'&&!(view&&view.x))){homeView()}
+  if(how==='default')view={x:[-1.2,21.5],y:[-1.6,1.6]};
+  draw();
+});
+if(window.ResizeObserver){var rt;new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(function(){if(plotted){Plotly.Plots.resize(gd);scheduleDraw()}},80)}).observe($('#plotWrap'))}
+/* phone keyboard: keep the layout above the keyboard and give the panel more room */
+if(window.visualViewport){
+  var maxH=window.visualViewport.height;
+  var vvUpdate=function(){
+    var vv=window.visualViewport;maxH=Math.max(maxH,vv.height);
+    document.documentElement.style.setProperty('--app-h',vv.height+'px');
+    var open=vv.height<maxH-140&&/INPUT/.test((document.activeElement||{}).tagName||'')&&document.activeElement.type!=='range';
+    $('#main').classList.toggle('kbd',open);
+    if(vv.offsetTop)window.scrollTo(0,0);
+  };
+  window.visualViewport.addEventListener('resize',vvUpdate);window.visualViewport.addEventListener('scroll',vvUpdate);
+}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+}
+})();
+</script>
+</body>
+</html>
