@@ -70,6 +70,48 @@ window.ES_NOTES = {
         "Functions - Definition, Types, Standard functions with graph, Transformation",
         "Properties, Even and odd, periodicity"
       ]
+    },
+     {
+      id: "jam-limit-notes",
+      title: "Limit of a Function: Short Notes",
+      sub: "IIT JAM Mathematics · Functions of One Real Variable · 9 pages (A4)",
+      pages: 9,
+      preview: "notes-preview/limit-oneshot.jpg",
+      price: { supporter: 15, student: 10 },
+      topics: [
+        "Even and odd functions, limit point, ε–δ definition, sequential criterion, GPEL",
+        "One-sided limits, greatest integer and fractional part, theorems on limits",
+        "Algebra of limits, standard limits, infinite limits and limits at infinity",
+        "Proof ideas, how to attack a limit problem, practice, common mistakes, revision sheet"
+      ]
+    },
+    {
+      id: "jam-continuity-notes",
+      title: "Continuity: Short Notes",
+      sub: "IIT JAM Mathematics · Functions of One Real Variable · 14 pages (A4)",
+      pages: 14,
+      preview: "notes-preview/continuity-oneshot.jpg",
+      price: { supporter: 25, student: 15 },
+      topics: [
+        "Three equivalent definitions, algebra of continuity, continuity of standard functions",
+        "Removable, jump and second-kind discontinuity, continuity on a dense set, Thomae's function",
+        "Boundedness, max-min, location of roots, intermediate value theorem, sign retention, identity theorem",
+        "Fixed points, uniform continuity, Lipschitz functions, continuous extension, common mistakes, revision sheet"
+      ]
+    },
+    {
+      id: "jam-differentiability-notes",
+      title: "Differentiability: Short Notes",
+      sub: "IIT JAM Mathematics · Functions of One Real Variable · 13 pages (A4)",
+      pages: 13,
+      preview: "notes-preview/differentiability-oneshot.jpg",
+      price: { supporter: 25, student: 15 },
+      topics: [
+        "LHD, RHD, geometrical meaning, differentiability vs continuity, algebra of differentiability",
+        "Sign of the derivative, Darboux's theorem, local maxima and minima, first and second derivative tests",
+        "Rolle's theorem, Lagrange's and Cauchy's mean value theorems, Taylor and Maclaurin",
+        "L'Hospital's rule and indeterminate forms, convex and concave functions, revision sheet"
+      ]
     }
   ],
 
