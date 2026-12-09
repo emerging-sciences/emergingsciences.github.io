@@ -1,4 +1,4 @@
-const CACHE = "emerging-sciences-v22";
+const CACHE = "emerging-sciences-v26";
 
 // Core pages and assets to keep available offline
 const CORE = [

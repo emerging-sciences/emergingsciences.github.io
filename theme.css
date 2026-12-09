@@ -145,9 +145,9 @@ html[data-theme="light"] .btn-primary,html[data-theme="light"] .send,html[data-t
 html[data-theme="light"] .btn-primary:hover,html[data-theme="light"] .x-btns a.x-go:hover{background:#163266;color:#fff;box-shadow:0 8px 22px rgba(11,31,68,.25)}
 .btn-primary,.btn-secondary{border-radius:12px;padding:13px 22px;font-size:15px}
 .btn-secondary{background:var(--surface);border:1px solid var(--border-strong)}
-#app .btns button,#app .btns a,.mbar button{border-radius:10px;padding:9px 14px;font-weight:600;background:var(--surface2);transition:background .15s,border-color .15s}
-#app .btns button:hover,#app .btns a:hover{border-color:var(--blue);background:var(--blue-light)}
-#app .btns{gap:10px}
+.section-inner .btns button,.section-inner .btns a,.a-card .btns button,.a-card .btns a,.mbar button{border-radius:10px;padding:9px 14px;font-weight:600;background:var(--surface2);transition:background .15s,border-color .15s}
+.section-inner .btns button:hover,.section-inner .btns a:hover,.a-card .btns button:hover,.a-card .btns a:hover{border-color:var(--blue);background:var(--blue-light)}
+.section-inner .btns,.a-card .btns{gap:10px}
 
 /* ---- home hero ---- */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% -10%,rgba(217,185,106,.16),transparent 70%),radial-gradient(700px 380px at 88% 20%,rgba(90,209,230,.12),transparent 70%),var(--bg)}
@@ -289,8 +289,8 @@ footer a{color:var(--text2);font-weight:600}footer a:hover{color:var(--gold)}
 .to-top{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{border-color:var(--gold);color:var(--gold)}
 .tm,.es-guide .note{border-radius:16px}
-#app .btns a,#app .btns button{display:inline-flex;align-items:center;gap:6px}
-#app .btns label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text2)}
+.section-inner .btns a,.section-inner .btns button,.a-card .btns a,.a-card .btns button{display:inline-flex;align-items:center;gap:6px}
+.section-inner .btns label,.a-card .btns label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text2)}
 
 /* ==========================================================================
    PRO LAYER v3.2 — Short Notes page (notes.html)
