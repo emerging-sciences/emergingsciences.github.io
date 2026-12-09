@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scientific Calculator — Free Online (DEG/RAD) | Emerging Sciences</title>
 <meta name="description" content="Free online scientific calculator for students: sin cos tan, inverse and hyperbolic functions, log, ln, powers, roots, factorial, nPr, nCr, memory, history and fractions. Works on phone and desktop. For IIT JAM, CUET PG, B.Sc. and Class 11–12.">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#071022">
 <link rel="canonical" href="https://emerging-sciences.github.io/emergingsciences.github.io/calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emerging Sciences">
@@ -17,7 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Emerging Sciences Scientific Calculator","url":"https://emerging-sciences.github.io/emergingsciences.github.io/calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free scientific calculator with DEG/RAD, inverse and hyperbolic functions, memory and history.","publisher":{"@type":"EducationalOrganization","name":"Emerging Sciences"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="favicon.png?v=2">
@@ -25,13 +25,13 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#06070d; --surface:#0d0f1a; --surface2:#131625; --surface3:#1a1e32;
+  --bg:#071022; --surface:#0D1930; --surface2:#13244A; --surface3:#1B3160;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
   --text:#ECEEF5; --text2:#A6ABBE; --text3:#737891;
-  --blue:#4F8CFF; --blue-soft:rgba(79,140,255,.14); --gold:#D9B96A; --err:#eb6263;
+  --blue:#5AD1E6; --blue-soft:rgba(90,209,230,.13); --gold:#D9B96A; --err:#eb6263;
   --bar-h:52px;
-  --font-d:'Space Grotesk',system-ui,sans-serif;
-  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-d:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-b:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 @media (min-width:900px){.wrap{grid-template-columns:460px minmax(0,1fr);justify-items:stretch;align-items:start;padding-top:28px}.hist{max-width:none}}
 
 /* display */
-.screen{background:linear-gradient(180deg,#0b0d18,#090b14);border:1px solid var(--line2);border-radius:18px;padding:12px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 40px rgba(0,0,0,.35)}
+.screen{background:linear-gradient(180deg,#0B1832,#091328);border:1px solid var(--line2);border-radius:18px;padding:12px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 40px rgba(0,0,0,.35)}
 .badges{display:flex;gap:6px;align-items:center;min-height:22px;font:600 11.5px var(--font-d);color:var(--text3)}
 .badge{padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--text2)}
 .badge.on{color:var(--gold);border-color:rgba(217,185,106,.5);background:rgba(217,185,106,.08)}
@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .k sup{font-size:.62em;position:relative;top:-.15em;margin-left:1px;line-height:0}
 .sci .k{height:clamp(38px,5.8vh,46px);font-size:clamp(13.5px,3.9vw,16px);background:var(--surface);border-radius:11px}
 .mem .k{height:34px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text2);background:transparent;border-color:var(--line2)}
-.k.op{background:var(--blue-soft);color:var(--blue);border-color:rgba(79,140,255,.28);font-size:clamp(22px,6vw,26px);font-weight:600}
+.k.op{background:var(--blue-soft);color:var(--blue);border-color:rgba(90,209,230,.3);font-size:clamp(22px,6vw,26px);font-weight:600}
 .k.mod[aria-pressed="true"]{background:rgba(217,185,106,.14);color:var(--gold);border-color:rgba(217,185,106,.55)}
 .k.clr{color:var(--err)}
 .k.eq{background:var(--gold);color:#14110a;border-color:var(--gold);font-weight:700;font-size:clamp(20px,5.4vw,24px)}
@@ -105,6 +105,12 @@ a{color:inherit;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface2);border:1px solid var(--line2);border-radius:11px;padding:9px 16px;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.25s;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.k{border-radius:14px}.sci .k{border-radius:12px}
+.screen{border-radius:22px}
+.k.eq{box-shadow:0 8px 20px rgba(217,185,106,.25)}
+.hitem{border-radius:14px}
+::selection{background:var(--gold);color:#07142B}
 </style>
 </head>
 <body>

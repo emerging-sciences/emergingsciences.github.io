@@ -112,3 +112,6 @@ function openChat(e) {
   }
   bpStart();
 }
+
+// Back-to-top button
+(function(){var b=document.createElement('button');b.className='to-top';b.type='button';b.setAttribute('aria-label','Back to top');b.textContent='↑';b.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(b);addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700)},{passive:true})})();

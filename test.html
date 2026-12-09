@@ -2,7 +2,7 @@
 <title>Mock Test — Emerging Sciences</title>
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=5">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -145,6 +145,28 @@ body.testing header{position:sticky;top:0;z-index:40}
  header{gap:6px;padding:8px 8px}#tools{gap:4px}.tb{width:34px;height:34px}.tbt{width:34px!important;padding:0}.tbt span{display:none}
  #timer{font-size:14px;padding:4px 8px}.tl{display:none}.card{padding:16px 14px;margin:10px}#exit{padding:5px 8px}}
 @media(max-width:600px){.calc{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%;max-height:82vh;overflow-y:auto;border-radius:12px 12px 0 0}.calc-h{cursor:default;border-radius:12px 12px 0 0}}
+
+/* PRO polish — colours of question states (red/green/purple) and their shapes are untouched */
+body{font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#0A1630,#071022) fixed!important;color:#1b2538;line-height:1.5}
+header{background:linear-gradient(90deg,#071022,#10234B);border-bottom:2px solid var(--gold)}
+header b{font-weight:800;letter-spacing:-.01em}
+.card{border-radius:20px;border:1px solid #d5dcea;box-shadow:0 18px 50px rgba(0,0,0,.3);padding:26px 30px;color:#1b2538}
+.card h2{font-weight:800;letter-spacing:-.02em}
+.go,.btn{border-radius:11px;padding:11px 20px;font-family:inherit;transition:transform .12s,filter .12s}
+.go:hover:not(:disabled),.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.go{box-shadow:0 6px 16px rgba(46,155,62,.35)}
+input[type=text]{border-radius:10px;border:1.5px solid #aab6cf;padding:10px 12px;font-family:inherit}
+input[type=text]:focus{outline:2px solid #d4af37;border-color:#d4af37}
+.wrap{gap:12px;padding:12px}
+.main,.side{border-radius:18px;border:1px solid #d5dcea;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.tabs button{border-radius:9px;font-family:inherit;font-weight:600}
+.qh{background:#f1f5fb}
+.opt{border-radius:12px;border:1.5px solid #d3dbea;padding:11px 14px;transition:border-color .12s,background .12s}
+.opt:has(input:checked){border-color:#1f6fd1;background:#eaf2ff}
+.nat{border-radius:10px}
+.btns{border-top:1px solid #d5dcea;background:#f8fafd}
+.sh{border-radius:8px}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 </style></head><body>
 <header><img src="logo-icon.png" alt=""><b>Emerging Sciences</b><span class="sub" style="opacity:.8">| Mock Test</span><span class="sp"></span>
 <div id="tools">

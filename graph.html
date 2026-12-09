@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Graph Plotter — Plot Functions &amp; Sequences Free | Emerging Sciences</title>
 <meta name="description" content="Free online graphing calculator for students. Plot f(x), sequences aₙ as dots, series sums, derivatives and zeros, with sliders, zoom, pan and share link. For IIT JAM, CUET PG, B.Sc. and Class 11–12 maths.">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#071022">
 <link rel="canonical" href="https://emerging-sciences.github.io/emergingsciences.github.io/graph.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emerging Sciences">
@@ -17,7 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Emerging Sciences Graph Plotter","url":"https://emerging-sciences.github.io/emergingsciences.github.io/graph.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free graphing calculator: plot functions, sequences, series, derivatives and zeros with sliders.","publisher":{"@type":"EducationalOrganization","name":"Emerging Sciences"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="favicon.png?v=2">
@@ -26,13 +26,13 @@
 /* ================= tokens (same palette as the Emerging Sciences site) ================= */
 :root{
   color-scheme:dark;
-  --bg:#06070d; --surface:#0d0f1a; --surface2:#131625; --plot:#0a0c15;
+  --bg:#071022; --surface:#0D1930; --surface2:#13244A; --plot:#08122A;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
   --text:#ECEEF5; --text2:#A6ABBE; --text3:#737891;
-  --blue:#4F8CFF; --blue-soft:rgba(79,140,255,.14); --gold:#D9B96A; --err:#eb6263; --ok:#34D399;
+  --blue:#5AD1E6; --blue-soft:rgba(90,209,230,.13); --gold:#D9B96A; --err:#eb6263; --ok:#34D399;
   --bar-h:52px; --panel-w:392px;
-  --font-d:'Space Grotesk',system-ui,sans-serif;
-  --font-b:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-d:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-b:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -178,6 +178,8 @@ td:first-child,th:first-child{text-align:left}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface2);border:1px solid var(--line2);border-radius:11px;padding:9px 16px;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.25s;z-index:20;max-width:92vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+
+::selection{background:var(--gold);color:#07142B}
 </style>
 </head>
 <body>
