@@ -2400,7 +2400,8 @@ window.ES_DATA = {
  { "id": "jam-full-3", "e": "jam", "p": "ma", "s": "full", "t": "IIT JAM Mathematics (MA) — Full Length Mock 3", "q": 60, "min": 180 },
  { "id": "jam-full-4", "e": "jam", "p": "ma", "s": "full", "t": "IIT JAM Mathematics (MA) — Full Length Mock 4", "q": 60, "min": 180 },
  { "id": "jam-full-5", "e": "jam", "p": "ma", "s": "full", "t": "IIT JAM Mathematics (MA) — Full Length Mock 5", "q": 60, "min": 180 },
- { "id": "jam-ra-1", "e": "jam", "s": "ra", "t": "Real Analysis — Topic Test 1", "q": 30, "min": 90 }
+ { "id": "jam-ra-1", "e": "jam", "s": "ra", "t": "Real Analysis — Topic Test 1", "q": 30, "min": 90 },
+ { "id": "jam-de-1", "e": "jam", "s": "de", "t": "Differential Equations — Topic Test 1", "q": 30, "min": 90 }
 ],
 "patternsChecked": "14 Nov 2026",
 "patterns": [
