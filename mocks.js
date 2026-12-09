@@ -801,7 +801,7 @@ q:[
 {s:'C',t:'NAT',m:2,q:'The length of the curve $y=\\dfrac{x^{2}}{2}-\\dfrac{1}{4}\\ln x$ from $x=1$ to $x=2$ is ______ (correct up to two decimal places)',a:[1.66,1.68],e:'$y^{\\prime}=x-\\frac1{4x}$, isliye $1+y^{\\prime2}=\\left(x+\\frac1{4x}\\right)^2$. Length $=\\int_1^2\\left(x+\\frac1{4x}\\right)dx=\\frac32+\\frac{\\ln2}{4}\\approx1.67$.'},
 ]}
  ,
-'jam-de-1':{cfg:{title:'IIT JAM Mathematics — Differential Equations Topic Test 1',minutes:90,secs:{A:'Section A (MCQ)',B:'Section B (MSQ)',C:'Section C (NAT)'}},
+'jam-ode-1':{cfg:{title:'IIT JAM Mathematics — Differential Equations Topic Test 1',minutes:90,secs:{A:'Section A (MCQ)',B:'Section B (MSQ)',C:'Section C (NAT)'}},
 q:[
 {s:'A',t:'MCQ',m:1,q:'Let $y$ be the solution of $\\dfrac{dy}{dx}=\\dfrac{x^{2}+y^{2}}{xy}$ with $y(1)=1$ and $y>0$. Then $y(e)=$',o:['$\\sqrt3\\,e$','$\\sqrt2\\,e$','$3e$','$e^{3/2}$'],a:[0],e:'$v=\\frac yx$ lene par $v+xv^{\\prime}=\\frac{1+v^2}{v}$, yaani $v\\,dv=\\frac{dx}{x}$. Isliye $\\frac{v^2}{2}=\\ln x+c$. $y(1)=1$ se $c=\\frac12$, to $y^2=x^2(2\\ln x+1)$. $y(e)=\\sqrt3\\,e$.'},
 {s:'A',t:'MCQ',m:1,q:'For what value of $a$ is the equation $\\left(3x^{2}y+ay^{2}\\right)dx+\\left(x^{3}+4xy\\right)dy=0$ exact?',o:['$1$','$2$','$3$','$4$'],a:[1],e:'$M_y=3x^2+2ay$ aur $N_x=3x^2+4y$. Barabar hone ke liye $2a=4$, yaani $a=2$.'},
