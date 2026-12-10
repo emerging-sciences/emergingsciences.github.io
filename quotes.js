@@ -7,7 +7,8 @@
     { t: "Perfect plan ka intezaar mat karo. Pehla question abhi shuru karo.", a: "" },
     { t: "Consistency beats intensity. 25 focused minutes today beat a big plan for tomorrow.", a: "" },
     { t: "Ghabrana normal hai. Ruk jana optional hai.", a: "" },
-    { t: "Har solved question tumhe kal ke tum se thoda aage le jata hai.", a: "" }
+    { t: "Har solved question tumhe kal ke tum se thoda aage le jata hai.", a: "" },
+     {t: "It’s not that I’m so smart, it’s just that I stay with problems longer.", a:"" }
   ];
   function mount() {
     if (document.getElementById('es-quote')) return;
