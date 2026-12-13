@@ -37,7 +37,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Real Analysis · 18 pages (A4)",
       pages: 18,
       preview: "notes-preview/sequence-oneshot.jpg",
-      price: { supporter: 25, student: 15 },
+      price: { supporter: 10, student: 05 },
       topics: [
         "Convergence, bounded and monotone sequences, Cauchy sequences, Bolzano–Weierstrass, limsup and liminf",
         "Range of a sequence",
@@ -65,7 +65,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions · 14 pages (A4)",
       pages: 14,
       preview: "notes-preview/functions-oneshot.jpg",
-      price: { supporter: 25, student: 15 },
+      price: { supporter: 20, student: 10 },
       topics: [
         "Functions - Definition, Types, Standard functions with graph, Transformation",
         "Properties, Even and odd, periodicity"
@@ -91,7 +91,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions of One Real Variable · 14 pages (A4)",
       pages: 14,
       preview: "notes-preview/continuity-oneshot.jpg",
-      price: { supporter: 25, student: 15 },
+      price: { supporter: 20, student: 10 },
       topics: [
         "Three equivalent definitions, algebra of continuity, continuity of standard functions",
         "Removable, jump and second-kind discontinuity, continuity on a dense set, Thomae's function",
@@ -105,7 +105,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions of One Real Variable · 13 pages (A4)",
       pages: 13,
       preview: "notes-preview/differentiability-oneshot.jpg",
-      price: { supporter: 25, student: 15 },
+      price: { supporter: 15, student: 10 },
       topics: [
         "LHD, RHD, geometrical meaning, differentiability vs continuity, algebra of differentiability",
         "Sign of the derivative, Darboux's theorem, local maxima and minima, first and second derivative tests",
@@ -119,7 +119,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions of One Real Variable · 23 pages (A4)",   
       pages: 23,                                                                      
       preview: "notes-preview/riemann-oneshot.jpg",
-      price: { supporter: 30, student: 25 },
+      price: { supporter: 25, student: 20 },
       topics: [
         "Partitions, upper and lower sums, upper and lower integrals, Riemann’s criterion for integrability",
         "Integrability of continuous, monotone and piecewise continuous functions, properties of the integral",
@@ -146,12 +146,26 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions of Several Variables · 11 pages (A4)",  
       pages: 11,                                                                      
       preview: "notes-preview/several-variables-oneshot.jpg",
-      price: { supporter: 25, student: 15 },
+      price: { supporter: 20, student: 15 },
       topics: [
         "Limit and continuity of functions of two and three variables, repeated limits vs double limit",
         "Partial derivatives, mixed partials, differentiability, directional derivative and gradient",
         "Chain rule, Taylor’s theorem in two variables, homogeneous functions and Euler’s theorem",
         "Maxima, minima and saddle points, Lagrange multipliers, common mistakes, revision sheet"
+      ]
+    },
+    {
+      id: "jam-Real-Analysis-notes",
+      title: "Real Analysis: Short Notes",
+      sub: "IIT JAM Mathematics · Complete Real Analysis · 11 pages (A4)",  
+      pages: ,                                                                      
+      preview: "notes-preview/several-variables-oneshot.jpg",
+      price: { supporter: 65, student: 45 },
+      topics: [
+        "Sequence,  infinite series",
+        "Functions, Limit, Continuity and Differentiability",
+        "Riemann's integtal, Uniform convergence",
+        "Function of Several Variables"
       ]
     }
   ],
