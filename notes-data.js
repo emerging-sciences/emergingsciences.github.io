@@ -112,6 +112,47 @@ window.ES_NOTES = {
         "Rolle's theorem, Lagrange's and Cauchy's mean value theorems, Taylor and Maclaurin",
         "L'Hospital's rule and indeterminate forms, convex and concave functions, revision sheet"
       ]
+    },
+  {
+      id: "jam-riemann-notes",
+      title: "Riemann Integral: Short Notes",
+      sub: "IIT JAM Mathematics · Functions of One Real Variable · 23 pages (A4)",   
+      pages: 23,                                                                      
+      preview: "notes-preview/riemann-oneshot.jpg",
+      price: { supporter: 30, student: 25 },
+      topics: [
+        "Partitions, upper and lower sums, upper and lower integrals, Riemann’s criterion for integrability",
+        "Integrability of continuous, monotone and piecewise continuous functions, properties of the integral",
+        "Mean value theorems for integrals, fundamental theorem of calculus (both parts)",
+        "Riemann sums as limits, improper integrals and their convergence tests, common mistakes, revision sheet"
+      ]
+    },
+    {
+      id: "jam-uniform-convergence-notes",
+      title: "Uniform Convergence: Short Notes",
+      sub: "IIT JAM Mathematics · Sequences and Series of Functions · 7 pages (A4)",  
+      pages: 7,                                                                        
+      preview: "notes-preview/uniform-convergence-oneshot.jpg",
+      price: { supporter: 10, student: 05 },
+      topics: [
+        "Pointwise convergence, uniform convergence, how to test both with graphs and small examples",
+        "Cauchy criterion, Weierstrass M-test, Dini’s theorem",
+        "Effect on continuity, integration and differentiation, interchange of limits, common mistakes, revision sheet"
+      ]
+    },
+    {
+      id: "jam-several-variables-notes",
+      title: "Functions of Several Variables: Short Notes",
+      sub: "IIT JAM Mathematics · Functions of Several Variables · 11 pages (A4)",  
+      pages: 11,                                                                      
+      preview: "notes-preview/several-variables-oneshot.jpg",
+      price: { supporter: 25, student: 15 },
+      topics: [
+        "Limit and continuity of functions of two and three variables, repeated limits vs double limit",
+        "Partial derivatives, mixed partials, differentiability, directional derivative and gradient",
+        "Chain rule, Taylor’s theorem in two variables, homogeneous functions and Euler’s theorem",
+        "Maxima, minima and saddle points, Lagrange multipliers, common mistakes, revision sheet"
+      ]
     }
   ],
 
