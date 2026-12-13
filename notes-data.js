@@ -51,7 +51,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Real Analysis · 9 pages (A4)",
       pages: 9,
       preview: "notes-preview/series-oneshot.jpg",
-      price: { supporter: 15, student: 10 },
+      price: { supporter: 10, student: 05 },
       topics: [
         "Infinite and Telescopic Series and Sequence of Partial sums",
         "All series tests: comparison, ratio, root, Raabe, Gauss, integral, Leibniz, Dirichlet, Abel",
@@ -65,7 +65,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions · 14 pages (A4)",
       pages: 14,
       preview: "notes-preview/functions-oneshot.jpg",
-      price: { supporter: 20, student: 10 },
+      price: { supporter: 10, student: 5 },
       topics: [
         "Functions - Definition, Types, Standard functions with graph, Transformation",
         "Properties, Even and odd, periodicity"
@@ -91,7 +91,7 @@ window.ES_NOTES = {
       sub: "IIT JAM Mathematics · Functions of One Real Variable · 14 pages (A4)",
       pages: 14,
       preview: "notes-preview/continuity-oneshot.jpg",
-      price: { supporter: 20, student: 10 },
+      price: { supporter: 15, student: 10 },
       topics: [
         "Three equivalent definitions, algebra of continuity, continuity of standard functions",
         "Removable, jump and second-kind discontinuity, continuity on a dense set, Thomae's function",
@@ -159,7 +159,7 @@ window.ES_NOTES = {
       title: "Real Analysis: Short Notes",
       sub: "IIT JAM Mathematics · Complete Real Analysis · 113 pages (A4)",  
       pages: 113,                                                                      
-      preview: "notes-preview/several-variables-oneshot.jpg",
+      preview: "notes-preview/realanalysisoneshot.jpg",
       price: { supporter: 65, student: 45 },
       topics: [
         "Sequence,  infinite series",
