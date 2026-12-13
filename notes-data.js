@@ -157,8 +157,8 @@ window.ES_NOTES = {
     {
       id: "jam-Real-Analysis-notes",
       title: "Real Analysis: Short Notes",
-      sub: "IIT JAM Mathematics · Complete Real Analysis · 11 pages (A4)",  
-      pages: ,                                                                      
+      sub: "IIT JAM Mathematics · Complete Real Analysis · 113 pages (A4)",  
+      pages: 113,                                                                      
       preview: "notes-preview/several-variables-oneshot.jpg",
       price: { supporter: 65, student: 45 },
       topics: [
