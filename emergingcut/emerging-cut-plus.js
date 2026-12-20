@@ -89,7 +89,7 @@ drawO=function(gt){const W=cv.width,H=cv.height;
       cx.fillStyle=o.c;ln.forEach((l,k)=>cx.fillText(l,X,y0+k*lh,mw))}
     else{w=o.sz*W;h=w*o.im.naturalHeight/o.im.naturalWidth;cx.drawImage(o.im,o.x*W-w/2,o.y*H-h/2,w,h)}
     cx.restore();o.box=[o.x*W-w/2,o.y*H-h/2,w,h]});
-  const o=O.find(o=>o.id==osel);if(o&&o.box&&!rec){const[x,y,w,h]=o.box;cx.save();cx.strokeStyle='#D9B96A';cx.lineWidth=3;cx.setLineDash([10,6]);cx.strokeRect(x,y,w,h);cx.setLineDash([]);cx.fillStyle='#D9B96A';cx.fillRect(x+w-9,y+h-9,18,18);cx.restore()}};
+  const o=O.find(o=>o.id==osel);if(o&&o.box&&!rec){const[x,y,w,h]=o.box;cx.save();cx.strokeStyle='#7D2AE8';cx.lineWidth=3;cx.setLineDash([10,6]);cx.strokeRect(x,y,w,h);cx.setLineDash([]);cx.fillStyle='#7D2AE8';cx.fillRect(x+w-9,y+h-9,18,18);cx.restore()}};
 const _a=addO;addO=o=>_a(o.t=='text'?{...TD,...o}:o);
 const sw=id=>`<div class="sw">${SWC.map(c=>`<i data-sw="${c}" data-for="${id}" style="background:${c}"></i>`).join('')}</div>`;
 const _op=op;
