@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="theme.css?v=6">
 <link rel="stylesheet" href="about-build.css?v=1">
+<link rel="stylesheet" href="founder.css?v=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#06070d">
 <script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
@@ -36,7 +37,7 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
 <meta name="twitter:title" content="Emerging Sciences — Free Lectures, Notes &amp; Mock Tests">
 <meta name="twitter:description" content="Free lectures, study material and mock tests for Mathematics, Physics, Chemistry, Biotechnology and more — for IIT JAM, CUET PG, TIFR GS, GATE, CSIR NET and other MSc entrance exams. 100% free, no login.">
 <meta name="twitter:image" content="https://emerging-sciences.github.io/emergingsciences.github.io/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#website", "url": "https://emerging-sciences.github.io/emergingsciences.github.io/index.html", "name": "Emerging Sciences", "description": "Free lectures, study material and mock tests for IIT JAM, CUET PG, TIFR, GATE, CSIR NET and other MSc entrance exams.", "inLanguage": ["en", "hi"], "publisher": {"@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#org"}}, {"@type": "EducationalOrganization", "@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#org", "name": "Emerging Sciences", "url": "https://emerging-sciences.github.io/emergingsciences.github.io/index.html", "logo": "https://emerging-sciences.github.io/emergingsciences.github.io/logo-icon.png", "sameAs": ["https://youtube.com/@EmergingSciences-msc", "https://t.me/emer816", "https://x.com/emergingsc28041"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#website", "url": "https://emerging-sciences.github.io/emergingsciences.github.io/index.html", "name": "Emerging Sciences", "description": "Free lectures, study material and mock tests for IIT JAM, CUET PG, TIFR, GATE, CSIR NET and other MSc entrance exams.", "inLanguage": ["en", "hi"], "publisher": {"@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#org"}}, {"@type": "EducationalOrganization", "@id": "https://emerging-sciences.github.io/emergingsciences.github.io/#org", "name": "Emerging Sciences", "url": "https://emerging-sciences.github.io/emergingsciences.github.io/index.html", "logo": "https://emerging-sciences.github.io/emergingsciences.github.io/logo-icon.png", "founder": {"@type": "Person", "name": "Piyush Agarwal", "jobTitle": "Founder and Faculty"}, "sameAs": ["https://youtube.com/@EmergingSciences-msc", "https://t.me/emer816", "https://x.com/emergingsc28041"]}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -290,6 +291,33 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
   </div>
 </section>
 
+<!-- FOUNDER -->
+<section class="section section-alt" id="founder">
+  <div class="section-inner">
+    <div class="sec-label">Meet the founder</div>
+    <div class="founder-card">
+      <div class="fd-photo"><img src="founder.jpg" alt="Piyush Agarwal, founder of Emerging Sciences" width="180" height="217" loading="lazy" decoding="async"></div>
+      <div class="fd-body">
+        <h3>Piyush Agarwal</h3>
+        <div class="fd-role">Founder &amp; Faculty, Emerging Sciences</div>
+        <p>I teach Real Analysis, Calculus and Differential Equations to MSc entrance aspirants in simple Hindi / Hinglish, and I keep all of it free. The lectures, notes and PYQ booklets on this site are written and recorded by me. I am also preparing for IIT JAM 2027 myself, so I know exactly what this journey feels like.</p>
+        <p class="fd-meta">B.Sc. (Mathematics, Physics, Chemistry) &middot; 93%+ in Class 10 and 12</p>
+        <ul class="fd-stats">
+          <li><b>585+</b><span>YouTube subscribers</span></li>
+          <li><b>30+</b><span>Videos</span></li>
+          <li><b>4.5 lakh+</b><span>Channel views</span></li>
+        </ul>
+        <div class="fd-btns">
+          <a class="btn-primary" href="piyush-agarwal-resume.pdf" target="_blank" rel="noopener">📄 View resume (PDF)</a>
+          <a class="btn-secondary" id="fd-email" href="#" hidden>✉️ Email me</a>
+          <a class="btn-secondary" href="https://t.me/emer816" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <p class="fd-open"><b>Open to work:</b> full-time teaching or academic content roles anywhere in India. Genuine offers only. I never pay any registration, training or security fee for a job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Emerging Sciences</div>
@@ -308,6 +336,10 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
 <script src="about-build.js?v=1" defer></script>
 <script>
 (function(){try{var S=window.ES_SUPPORT||{},n=document.getElementById('es-creator');if(n&&S.name)n.textContent=S.name}catch(e){}})();
+</script>
+<script>
+/* Founder "Email me": address HTML me plain text me nahi hai (spam bots se bachne ke liye), JS se judta hai */
+(function(){try{var a=document.getElementById('fd-email');if(a){var u='pk481821',d='gmail.com';a.href='mailto:'+u+'@'+d+'?subject='+encodeURIComponent('Hello from Emerging Sciences');a.hidden=false}}catch(e){}})();
 </script>
 <script>
   if ("serviceWorker" in navigator) {

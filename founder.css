@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Meet the founder  (index.html -> #founder)
+   Colors theme.css ke variables se aate hain, isliye dark aur light dono theme me chalta hai.
+   Alag section hai: About card ki animation (about-build.js) ko touch nahi karta.
+   ========================================================================== */
+#founder{scroll-margin-top:84px}  /* sticky header label ko na dhake */
+#founder .founder-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);
+  padding:2rem;display:grid;grid-template-columns:180px 1fr;gap:2rem;align-items:center;
+  max-width:800px;margin:0 auto;
+}
+.fd-photo{
+  width:180px;aspect-ratio:180/217;border-radius:18px;overflow:hidden;
+  border:2px solid var(--gold);background:var(--surface2);box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.fd-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+
+.fd-body h3{font-family:var(--font-d);font-size:clamp(1.35rem,3.2vw,1.7rem);font-weight:800;color:var(--text);margin:0;letter-spacing:-.02em}
+.fd-role{margin:.15rem 0 .9rem;font-size:13.5px;font-weight:700;color:var(--gold)}
+.fd-body p{font-size:14.5px;color:var(--text2);line-height:1.65;margin:0 0 .7rem}
+.fd-body p.fd-meta{font-size:13px;color:var(--text3);margin-bottom:0}
+
+.fd-stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:.95rem 0 1.1rem;padding:0}
+.fd-stats li{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center}
+.fd-stats b{display:block;font-family:var(--font-d);font-size:1.25rem;font-weight:800;color:var(--gold);line-height:1.15;white-space:nowrap}
+.fd-stats span{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--text2)}
+
+.fd-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1rem}
+.fd-btns a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.fd-btns [hidden]{display:none!important}
+
+.fd-body p.fd-open{
+  font-size:13px;line-height:1.6;color:var(--text2);margin:0;
+  background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:12px;padding:10px 14px;
+}
+.fd-open b{color:var(--text)}
+
+/* light theme: gold text thoda gehra, taaki white card pe saaf padhe */
+html[data-theme="light"] .fd-role,
+html[data-theme="light"] .fd-stats b{color:var(--gold-d)}
+html[data-theme="light"] .fd-photo{box-shadow:0 8px 22px rgba(11,31,68,.16)}
+
+/* phone: photo upar, text neeche */
+@media (max-width:640px){
+  #founder .founder-card{grid-template-columns:1fr;justify-items:center;gap:1.25rem;padding:1.5rem 1.25rem;text-align:left}
+  .fd-photo{width:150px}
+  .fd-body{width:100%}
+  .fd-stats{gap:8px}
+  .fd-stats b{font-size:1.08rem}
+  .fd-stats span{font-size:11px}
+  .fd-body h3,.fd-role{text-align:center}
+  .fd-btns a{flex:1 1 100%}
+}
+@media (min-width:641px) and (max-width:760px){
+  #founder .founder-card{grid-template-columns:150px 1fr;gap:1.5rem}
+  .fd-photo{width:150px}
+}
