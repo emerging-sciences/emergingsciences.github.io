@@ -220,7 +220,7 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
    SETTINGS  —  sirf WORKER_URL badalna hai (SETUP.txt dekho)
    ================================================================ */
 const CONFIG = {
-  WORKER_URL: 'https://quiet-rice-4026.pk481821.workers.dev/',
+  WORKER_URL: 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev',
   MAX_HISTORY: 12,   // pichhle kitne messages AI ko bhejne hain
   MAX_INPUT: 400,    // ek sawal me max characters
 };
@@ -236,7 +236,7 @@ const TXT = {
     chips: ['Eigenvalue क्या होता है?', 'IIT JAM की तैयारी कैसे शुरू करूँ?', 'एक मज़ेदार साइंस फैक्ट बताओ', 'मुझे एक पहेली सुनाओ'],
     noMic: 'इस ब्राउज़र में माइक नहीं चलता। Chrome इस्तेमाल करो, या लिखकर पूछो।',
     micDenied: 'माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में माइक allow करो।',
-    noSpeech: 'कुछ सुनाई नहीं दिया। माइक दबाकर फिर से बोलो।',
+    noSpeech: 'कुछ सुनाई नहीं दिया। माइक दबाते ही बोलो। बोलते समय तुम्हारे शब्द ऊपर वाले बॉक्स में दिखने चाहिए। न दिखें तो ब्राउज़र में सही माइक चुना है या नहीं देख लो।',
     net: 'नेटवर्क में दिक्कत है। थोड़ी देर बाद फिर कोशिश करो।',
     busy: 'अभी बहुत लोग पूछ रहे हैं। कुछ देर बाद कोशिश करो।',
     notSetup: 'Assistant का server अभी जुड़ा नहीं है। (assistant.html में WORKER_URL डालना बाकी है)',
@@ -251,7 +251,7 @@ const TXT = {
     chips: ['What is an eigenvalue?', 'How do I start IIT JAM prep?', 'Tell me a fun science fact', 'Give me a riddle'],
     noMic: 'Voice input does not work in this browser. Use Chrome, or type your question.',
     micDenied: 'Microphone permission was denied. Please allow the mic in your browser settings.',
-    noSpeech: 'I did not hear anything. Tap the mic and try again.',
+    noSpeech: 'I did not hear anything. Start speaking right after tapping the mic. Your words should appear in the box above while you talk. If they do not, check that the right microphone is selected in your browser.',
     net: 'Network problem. Please try again in a little while.',
     busy: 'Too many people are asking right now. Please try again shortly.',
     notSetup: 'The assistant server is not connected yet. (WORKER_URL is not set in assistant.html)',
@@ -334,8 +334,14 @@ function resetChat() {
 /* ================================================================
    TALK TO THE SERVER (Cloudflare Worker)
    ================================================================ */
+// Error with a short "code" so we can see what exactly went wrong (shown in [brackets] on screen)
+class WorkerError extends Error {
+  constructor(kind, code, detail) { super(kind); this.kind = kind; this.code = code; this.detail = detail; }
+}
+const DEBUG = /[?&]debug=1/.test(location.search);   // assistant.html?debug=1 => technical detail bhi dikhao
+
 async function callWorker() {
-  if (/YOUR-WORKER/.test(CONFIG.WORKER_URL)) throw new Error('notSetup');
+  if (/YOUR-WORKER/.test(CONFIG.WORKER_URL)) throw new WorkerError('notSetup', 'notSetup');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 45000);
   try {
@@ -343,14 +349,15 @@ async function callWorker() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
       body: JSON.stringify({ messages: history.slice(-CONFIG.MAX_HISTORY), lang }),
     });
-    if (r.status === 429) throw new Error('busy');
-    if (!r.ok) throw new Error('net');
-    const data = await r.json();
-    if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('net');
+    let data = null; try { data = await r.json(); } catch (e) {}
+    if (r.status === 429) throw new WorkerError('busy', '429 ' + ((data && data.error) || 'busy'), data && data.detail);
+    if (!r.ok) throw new WorkerError('net', r.status + ' ' + ((data && data.error) || 'error'), data && data.detail);
+    if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new WorkerError('net', 'empty-reply');
     return data.reply.trim();
   } catch (e) {
-    if (e.message === 'busy' || e.message === 'notSetup') throw e;
-    throw new Error('net');
+    if (e instanceof WorkerError) throw e;
+    // fetch hi fail ho gaya: link galat / worker deploy nahi / CORS (origin) block / internet band
+    throw new WorkerError('net', e && e.name === 'AbortError' ? 'timeout' : 'no-connection');
   } finally { clearTimeout(timer); }
 }
 
@@ -371,7 +378,12 @@ async function ask(text) {
     speak(shown);
   } catch (e) {
     history.pop();
-    addMsg('sys', t(['busy', 'notSetup'].includes(e.message) ? e.message : 'net'));
+    const kind = ['busy', 'notSetup'].includes(e.kind) ? e.kind : 'net';
+    let msg = t(kind);
+    if (e.code && kind !== 'notSetup') msg += ' [' + e.code + ']';
+    if (DEBUG && e.detail) msg += '\n' + e.detail;
+    console.warn('Assistant error:', e.code || e.message, e.detail || '');
+    addMsg('sys', msg);
     setState('idle');
   } finally { busy = false; sendBtn.disabled = false; }
 }
