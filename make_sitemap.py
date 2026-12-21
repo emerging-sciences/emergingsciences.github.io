@@ -18,7 +18,7 @@ def add(path, pr="0.6"):
 
 for p, pr in [("index.html", "1.0"), ("lectures.html", "0.9"), ("material.html", "0.9"),
               ("mock.html", "0.9"), ("notes.html", "0.6"), ("support.html", "0.3"),
-              ("graph.html", "0.8"), ("calculator.html", "0.8")]:
+              ("graph.html", "0.8"), ("calculator.html", "0.8"), ("assistant.html", "0.7")]:
     add(p, pr)
 
 for ex in D["exams"]:

@@ -51,6 +51,8 @@
      To add another tool later: add one line to TOOLS below.                                       */
   if(part==='hdr'){
     var TOOLS=[
+      {href:'assistant.html',t:'AI Assistant',d:'Ask by voice or text, in Hindi or English',isNew:1,
+       i:ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/>')},
       {href:'graph.html',t:'Graph Plotter',d:'Plot f(x) and sequences, zoom, sliders',isNew:1,
        i:ic('<path d="M4 4v16h16"/><path d="M7 15.5c2.2-8 4.3-8 5.6-3.5 1 3.2 3 2.6 5.4-6"/><circle cx="8.6" cy="12.6" r=".6" fill="currentColor"/><circle cx="15.2" cy="14.6" r=".6" fill="currentColor"/>')},
       {href:'calculator.html',t:'Scientific Calculator',d:'DEG/RAD, log, nCr, memory, history',isNew:1,
