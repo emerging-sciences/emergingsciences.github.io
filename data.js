@@ -968,7 +968,9 @@ window.ES_DATA = {
  "links": {
   "youtube": "https://youtube.com/@EmergingSciences-msc",
   "telegram": "https://t.me/emer816",
-  "x": "https://x.com/emergingsc28041"
+  "x": "https://x.com/emergingsc28041",
+  "instagram": "https://www.instagram.com/emergingsciences/",
+  "facebook": "https://www.facebook.com/emergingsciences.in"
  },
  "exams": [
   {

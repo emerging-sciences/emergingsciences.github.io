@@ -28,6 +28,8 @@
      +'<a class="hdr-soc" href="https://youtube.com/@EmergingSciences-msc" target="_blank" rel="noopener noreferrer" aria-label="YouTube">'+fill('<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>')+'</a>'
      +'<a class="hdr-soc" href="https://t.me/emer816" target="_blank" rel="noopener noreferrer" aria-label="Telegram">'+fill('<path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.14-.26.26-.534.26l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.831.941z"/>')+'</a>'
      +'<a class="hdr-soc" href="https://x.com/emergingsc28041" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">'+fill('<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>')+'</a>'
+     +'<a class="hdr-soc" href="https://www.instagram.com/emergingsciences/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">'+ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/>')+'</a>'
+     +'<a class="hdr-soc" href="https://www.facebook.com/emergingsciences.in" target="_blank" rel="noopener noreferrer" aria-label="Facebook">'+fill('<path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>')+'</a>'
      +'<button type="button" class="tools-btn'+(['focus.html','graph.html','calculator.html'].indexOf(file)>=0?' on':'')+'" id="esToolsBtn" aria-label="Tools and links" aria-haspopup="dialog" aria-expanded="false">'+ic('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')+'</button>'
      +'<a href="search.html" aria-label="Search">'+ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')+'</a><button type="button" class="th-toggle" aria-label="Switch to light theme">'
      +ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>').replace('<svg ','<svg class="th-sun" ')
@@ -64,7 +66,7 @@
       {href:'emergingcut/',t:'Emerging Cut',d:'Free video editor',
        i:ic('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>')}
     ];
-    var FOLLOW=[['YouTube','https://youtube.com/@EmergingSciences-msc'],['Telegram','https://t.me/emer816'],['X','https://x.com/emergingsc28041']];
+    var FOLLOW=[['YouTube','https://youtube.com/@EmergingSciences-msc'],['Telegram','https://t.me/emer816'],['X','https://x.com/emergingsc28041'],['Instagram','https://www.instagram.com/emergingsciences/'],['Facebook','https://www.facebook.com/emergingsciences.in']];
     if(!document.getElementById('es-tools-css')){
       var st=document.createElement('style');st.id='es-tools-css';
       st.textContent='.tools-btn{position:relative;background:none;border:0;cursor:pointer;color:var(--text);padding:8px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;font:inherit}'
@@ -82,10 +84,10 @@
       +'.tm-new{font-size:10px;font-weight:700;letter-spacing:.3px;padding:1px 7px;border-radius:99px;background:rgba(217,185,106,.16);color:#D9B96A}'
       +'html[data-theme="light"] .tm-new{color:#8a6d1c;background:rgba(138,109,28,.12)}'
       +'.tm-fsep{display:none;height:1px;background:var(--border);margin:6px 8px}'
-      +'.tm-follow{display:none;gap:8px;padding:6px 8px 4px}'
-      +'.tm-follow a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:11px;border:1px solid var(--border-strong);color:var(--text);font-size:13.5px;font-weight:600;text-decoration:none}'
+      +'.tm-follow{display:none;flex-wrap:wrap;gap:8px;padding:6px 8px 4px}'
+      +'.tm-follow a{flex:1 1 28%;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:11px;border:1px solid var(--border-strong);color:var(--text);font-size:13.5px;font-weight:600;text-decoration:none}'
       +'.tm-follow a:hover{background:var(--blue-light)}'
-      +'@media (max-width:560px){.hdr-r .hdr-soc{display:none}.tm-fsep{display:block}.tm-follow{display:flex}.tm{left:10px!important;right:10px!important;width:auto;max-width:none;transform-origin:top center}}'
+      +'@media (max-width:700px){.hdr-r .hdr-soc{display:none}.tm-fsep{display:block}.tm-follow{display:flex}.tm{left:10px!important;right:10px!important;width:auto;max-width:none;transform-origin:top center}}'
       +'@media (max-width:400px){.hdr{padding-left:12px!important;padding-right:12px!important}.hdr-r{gap:2px!important}}'
       +'@media (max-width:350px){.hdr-r>*{min-width:32px!important;min-height:34px!important;padding:6px!important}.hdr-logo{font-size:14.5px!important;gap:6px!important}.hdr-logo img{width:26px!important;height:26px!important}}'
       +'@media (max-width:330px){.hdr-logo{font-size:13px!important;gap:5px!important}.hdr-r>*{min-width:30px!important;padding:5px!important}}'
