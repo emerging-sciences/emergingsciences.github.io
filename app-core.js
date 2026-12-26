@@ -35,7 +35,7 @@ function examRow(e){const d=days(e),on=d<0&&e.end&&days({date:e.end})>=0;return 
  <div class="ds-acts"><a class="ds-go" href="lectures.html?e=${e.id}">Lectures</a><a href="material.html?e=${e.id}">Material</a><a href="mock.html?e=${e.id}">Mock</a><a href="${e.site}" target="_blank" rel="noopener noreferrer">Official site</a></div></li>`}
 function examPick(e,page){let n=hasP(e)&&page!='mock'?papersOf(e).length+' subjects':page=='mock'?(D.mocks||[]).filter(m=>m.e==e.id).length+' test'+((D.mocks||[]).filter(m=>m.e==e.id).length==1?'':'s'):page=='material'?e.subjects.filter(i=>D.material.some(m=>m.s==i&&inEx(m,e.id))).length+' of '+e.subjects.length+' subjects with PDFs':e.subjects.filter(i=>(S(i)||{}).live&&D.lectures.some(l=>l.s==i&&inEx(l,e.id))).length+' of '+e.subjects.length+' subjects live';if(/^0 tests/.test(n))n='Tests coming soon';
  return `<a class="a-card pick" href="${page}.html?e=${e.id}" style="--c:${e.color}"><h3 class="pk-t"><i class="pk-dot"></i>${esc(e.short)}</h3>${e.name!==e.short?`<small class="pk-n">${esc(e.name)}</small>`:''}<small>${esc(e.body)}</small><small>${n}</small><span class="x-cd">${cd(e)}</span></a>`}
-function chooser(page){return `<section class="section"><div class="section-inner"><h1 class="a-h">${pageTitle[page]}</h1><p>Step 1 — choose your exam</p>${page==='lectures'?'<a class="a-card" href="community.html" style="margin:0 0 14px"><h3>🎓 Community Lectures</h3><small>Teachers aur students ke free lectures. Teacher ho? Apna lecture bhejo.</small></a>':''}<div class="a-grid">${D.exams.map(e=>examPick(e,page)).join('')}</div></div></section>`}
+function chooser(page){return `<section class="section"><div class="section-inner"><h1 class="a-h">${pageTitle[page]}</h1><h2 class="step">Step 1 — choose your exam</h2>${page==='lectures'?'<a class="a-card" href="community.html" style="margin:0 0 14px"><h3>🎓 Community Lectures</h3><small>Teachers aur students ke free lectures. Teacher ho? Apna lecture bhejo.</small></a>':''}<div class="a-grid">${D.exams.map(e=>examPick(e,page)).join('')}</div></div></section>`}
 function crumbs(page,e,sub,pp){const cur=sub?'s':pp?'p':e?'e':'';return `<div class="crumbs"><a href="${page}.html">${pageTitle[page]}</a>${e&&cur!=='e'?` › <a href="${page}.html?e=${e.id}">${esc(e.short)}</a>`:''}${pp&&cur!=='p'?` › <a href="${page}.html?e=${e.id}&p=${pp.id}">${esc(pp.name)}</a>`:''}</div>`}
 function subjCards(page,ex,p){page=page||'lectures';const d=done(),q=`?e=${ex.id}${p?'&p='+p:''}&s=`,list=topicsOf(ex,p);
  const soon=[],later=s=>(soon.push(s.name),''),full=page=='mock'?[{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}]:[];
@@ -49,9 +49,9 @@ function subjCards(page,ex,p){page=page||'lectures';const d=done(),q=`?e=${ex.id
 function resolve(){const sid=P.get('s'),sub=sid=='full'?{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}:S(sid);let ex=EX(P.get('e'));if(sub&&(!ex||(sid!='full'&&!ex.subjects.includes(sub.id))))ex=sid=='full'?ex:examOf(sub.id);let p=null;if(ex&&hasP(ex)){const ok=x=>ex.papers.includes(x)?x:ex.papers[0];if(sub&&sid!='full')p=ok(subP(sub));else{const q=P.get('p');p=ex.papers.includes(q)?q:(sub?ex.papers[0]:null)}}
  return {ex,sub:ex?sub:null,p}}
 function stepView(page,ex,p){const hp=hasP(ex),c=`${cd(ex)} (${esc(ex.dateText)}, ${esc(ex.note)})`;
- if(hp&&!p)return `<section class="section"><div class="section-inner">${crumbs(page,ex)}<h1 class="a-h">${esc(ex.name)}</h1><p>Step 2 — choose your subject · ${c}</p>${paperCards(page,ex)}</div></section>`;
+ if(hp&&!p)return `<section class="section"><div class="section-inner">${crumbs(page,ex)}<h1 class="a-h">${esc(ex.name)}</h1><h2 class="step">Step 2 — choose your subject · ${c}</h2>${paperCards(page,ex)}</div></section>`;
  const pp=hp?PAP(p):null;
- return `<section class="section"><div class="section-inner">${crumbs(page,ex,null,pp)}<h1 class="a-h">${pp?pp.icon+' '+esc(pp.name):esc(ex.name)}</h1><p>${pp?step3Text[page]:stepText[page]} · ${c}</p>${subjCards(page,ex,p)}</div></section>`}
+ return `<section class="section"><div class="section-inner">${crumbs(page,ex,null,pp)}<h1 class="a-h">${pp?pp.icon+' '+esc(pp.name):esc(ex.name)}</h1><h2 class="step">${pp?step3Text[page]:stepText[page]} · ${c}</h2>${subjCards(page,ex,p)}</div></section>`}
 function paperCards(page,ex){return `<div class="a-grid">`+papersOf(ex).map(pp=>{const T=topicsOf(ex,pp.id);let n;
   if(page=='lectures'){const k=T.reduce((a,s)=>a+LECS(s.id).length,0);n=k?k+' lectures':'Lectures coming soon'}
   else if(page=='material'){const k=T.reduce((a,s)=>a+D.material.filter(m=>m.s==s.id).length,0);n=k?k+' PDFs · Syllabus · PYQs · Pattern':'Syllabus, PYQs & Exam Pattern'}
@@ -179,5 +179,10 @@ if(fq&&D.faq&&D.faq.length)fq.innerHTML='<h3 class="a-h" style="margin-top:2.5re
 const dx=document.getElementById('doubt-extra');
 if(dx&&D.doubtLinks&&D.doubtLinks.length)dx.innerHTML='<div style="margin-top:3rem;border-top:1px solid #ffffff22;padding-top:2rem"><div class="btns">'+D.doubtLinks.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')+'</div></div>';
 const el=$('#app');if(el&&R[el.dataset.page])R[el.dataset.page](el);
+ /* SEO: har exam / subject page ka apna title aur canonical (static HTML me sirf main page wala hota hai) */
+ (function(){const link=document.querySelector('link[rel="canonical"]');if(!link||!el||!['lectures','material','mock'].includes(el.dataset.page))return;
+  const q=new URLSearchParams();['e','p','s'].forEach(k=>{if(P.get(k))q.set(k,P.get(k))});if(!q.toString())return;
+  link.href=link.href.split('?')[0]+'?'+q;const h=el.querySelector('h1'),ex=EX(P.get('e'));
+  if(h){const name=h.textContent.replace(/^[^A-Za-z0-9]+/,'').trim(),parts=[name];if(ex&&!name.includes(ex.short))parts.push(ex.short);document.title=parts.join(' · ')+' — '+pageTitle[el.dataset.page]+' | Emerging Sciences'}})();
  import('./notify.js').catch(()=>{});
 })();

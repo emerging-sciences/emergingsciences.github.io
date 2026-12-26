@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="theme.css?v=8">
-<link rel="stylesheet" href="about-build.css?v=1">
-<link rel="stylesheet" href="founder.css?v=1">
-<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="theme.css?v=9">
+<link rel="stylesheet" href="about-build.css?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="founder.css?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="home.css?v=4">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#071022">
 <script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
@@ -96,8 +96,6 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
     <div class="stats-row" id="es-stats"></div>
   </div>
 </section>
-<div id="es-quote-here"></div>
-
 <!-- EXAMS: app-core.js -> examRow() -->
 <section class="section" id="exams">
   <div class="section-inner">
@@ -106,6 +104,8 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
     <ul class="ds" id="exam-list"></ul>
   </div>
 </section>
+
+<div id="es-quote-here"></div>
 
 <!-- LECTURES -->
 <section class="section" id="watch">
