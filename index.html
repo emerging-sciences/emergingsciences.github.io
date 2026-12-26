@@ -7,7 +7,7 @@
 <meta name="description" content="Free lectures, study material and mock tests for Mathematics, Physics, Chemistry, Biotechnology and more — for IIT JAM, CUET PG, TIFR GS, GATE, CSIR NET, NBHM, ISI, CMI and other MSc entrance exams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
 <link rel="shortcut icon" href="favicon.ico?v=2">
@@ -15,11 +15,12 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="theme.css?v=6">
+<link rel="stylesheet" href="theme.css?v=7">
 <link rel="stylesheet" href="about-build.css?v=1">
 <link rel="stylesheet" href="founder.css?v=1">
+<link rel="stylesheet" href="home.css?v=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#000000">
 <script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
 (function(){try{var t=localStorage.getItem('es_theme');if(t!=='light'&&t!=='dark')t='dark';
 document.documentElement.setAttribute('data-theme',t);
@@ -77,37 +78,66 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
 
 <script src="nav.js" data-part="hdr"></script>
 
+<main id="content">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    
     <h1>Science &amp; Mathematics for<br><span class="accent">IIT JAM · CUET PG · TIFR<br>GATE · CSIR NET · NBHM</span><br>&amp; Other MSc Entrances</h1>
-    <p class="hero-sub">Free lectures, notes, previous year papers and mock tests. No login, no fees.</p>
+    <p class="hero-sub">Forging the Future with free lectures, notes, previous year papers and mock tests. No login, no fees.</p>
     <form class="hero-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search lectures, notes and mock tests" aria-label="Search lectures, notes and mock tests"><button type="submit">Search</button></form>
-    <div class="hero-btns">
-      <a href="lectures.html" class="btn-primary">▶ Watch Lectures</a>
-      <a href="material.html" class="btn-secondary">📄 Study Material</a>
-      <a href="mock.html" class="btn-secondary">📝 Mock Tests</a>
-      <a href="notes.html" class="btn-secondary">📘 Short Notes</a>
-      <a href="community.html" class="btn-secondary">🎓 Community Lectures</a>
-      <a href="support.html" class="btn-secondary">❤ Support</a>
+    <nav class="hero-btns" aria-label="Start learning">
+      <a href="lectures.html" class="btn-primary">Watch lectures</a>
+      <a href="material.html" class="btn-secondary">Study material</a>
+      <a href="mock.html" class="btn-secondary">Mock tests</a>
+      <a href="support.html" class="btn-secondary">Support us</a>
+    </nav>
+    <!-- COUNTS (app-core.js bharta hai) -->
+    <div class="stats-row" id="es-stats"></div>
+  </div>
+</section>
+<div id="es-quote-here"></div>
 
-    </div>
-    <div class="hero-exams"><span>Jump straight to your exam</span><a href="lectures.html?e=jam">IIT JAM</a><a href="lectures.html?e=cuetpg">CUET PG</a><a href="lectures.html?e=tifr">TIFR GS</a><a href="lectures.html?e=gate">GATE</a><a href="lectures.html?e=csir">CSIR NET</a><a href="lectures.html?e=nbhm">NBHM</a><a href="lectures.html?e=isi">ISI</a><a href="lectures.html?e=cmi">CMI</a></div>
+<!-- EXAMS: app-core.js -> examRow() -->
+<section class="section" id="exams">
+  <div class="section-inner">
+    <h2 class="sec-title">Which exam are you preparing for?</h2>
+    <p class="sec-sub">Nearest exam first. Tentative dates are marked; always confirm on the official site.</p>
+    <ul class="ds" id="exam-list"></ul>
   </div>
 </section>
 
-<!-- COUNTS (app-core.js bharta hai, sheet load hone ke baad) -->
-<div class="stats-row" id="es-stats"></div>
+<!-- LECTURES -->
+<section class="section" id="watch">
+  <div class="section-inner">
+    <h2 class="sec-title">Start with a lecture</h2>
+    <div class="lec3" id="home-lectures"></div>
+    <p class="more"><a href="lectures.html">All lectures</a><a href="https://youtube.com/@EmergingSciences-msc" target="_blank" rel="noopener noreferrer">YouTube channel</a></p>
+  </div>
+</section>
 
-<!-- MAIN APP CONTENT CONTAINER (daily goal, streak, next exam) -->
-<main id="app" data-page="home"></main>
+<!-- STUDY RESOURCES -->
+<section class="section" id="resources">
+  <div class="section-inner">
+    <h2 class="sec-title">Notes, papers and practice</h2>
+    <div class="res">
+      <a href="material.html"><h3>Study material</h3><p>Free notes and PDFs, arranged by exam and subject.</p></a>
+      <a href="material.html"><h3>Previous year papers</h3><p>Pick your exam and subject, then open the PYQs, syllabus and exam pattern.</p></a>
+      <a href="mock.html"><h3>Mock tests</h3><p>Timed tests with exam-style instructions.</p></a>
+      <a href="notes.html"><h3>Short notes</h3><p>Optional revision notes. Free for students who cannot afford them.</p></a>
+      <a href="community.html"><h3>Community lectures</h3><p>Lectures and PDFs shared by teachers and students. Teachers can send theirs.</p></a>
+      <a href="doubts.html"><h3>Doubts and FAQ</h3><p>Send your doubt with a photo, or check common questions.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- daily goal, streak, next exam, what's new (app-core.js) -->
+<div id="app" data-page="home"></div>
 
 <!-- FREE TOOLS: Graph Plotter + Scientific Calculator + AI Assistant (buttons also live in the header "Tools" menu, see nav.js) -->
 <section class="section" id="tools">
   <div class="section-inner">
-    <div class="sec-label">Free Tools</div>
-    <h2 class="sec-title">Graph, Calculator aur AI Assistant, ek click me</h2>
+    
+    <h2 class="sec-title">Free study tools</h2>
     <div class="es-tools">
       <a class="es-tool" href="graph.html">
         <div class="es-tool-art"><svg viewBox="0 0 324 150" role="img" aria-label="A sine curve with a sequence drawn as orange dots" preserveAspectRatio="xMidYMid slice"><rect width="324" height="150" fill="#0a0c15"/><g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 25H324M0 50H324M0 100H324M0 125H324M37 0V150M87 0V150M137 0V150M187 0V150M237 0V150M287 0V150"/></g><g stroke="rgba(236,238,245,.45)" stroke-width="1.4"><path d="M0 75H324M12 0V150"/></g><path d="M12 75C37 20 62 20 87 75S137 130 162 75S212 20 237 75S287 130 312 75" fill="none" stroke="#338ced" stroke-width="9" opacity=".14" stroke-linecap="round"/><path d="M12 75C37 20 62 20 87 75S137 130 162 75S212 20 237 75S287 130 312 75" fill="none" stroke="#338ced" stroke-width="2.6" stroke-linecap="round"/><circle cx="37" cy="36.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="62" cy="36.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="87" cy="75.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="112" cy="114.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="137" cy="114.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="162" cy="75.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="187" cy="36.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="212" cy="36.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="237" cy="75.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="262" cy="114.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/><circle cx="287" cy="114.0" r="4.2" fill="#e76624" stroke="#0a0c15" stroke-width="2"/></svg></div>
@@ -144,7 +174,7 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
 <!-- PREVIEW VIDEO: YouTube link neeche href me paste karo (PASTE_YOUTUBE_LINK_HERE ki jagah). Link na daalo to ye section apne aap chhup jata hai. -->
 <section class="section" id="preview">
   <div class="section-inner">
-    <div class="sec-label">Preview</div>
+    
     <h2 class="sec-title">Emerging Sciences ek video mein</h2>
     <a class="es-prev" id="es-prev" href="https://youtu.be/1FSVSn8sg2o" target="_blank" rel="noopener noreferrer" aria-label="Watch the Emerging Sciences preview on YouTube">
       <img src="preview-poster.jpg" alt="Emerging Sciences preview video" width="1280" height="720" loading="lazy">
@@ -160,19 +190,33 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
 </style>
 <script>(function(){var a=document.getElementById('es-prev');if(a&&/PASTE_YOUTUBE/.test(a.getAttribute('href'))){var s=document.getElementById('preview');if(s)s.style.display='none'}})();</script>
 
+<!-- EXAM GUIDES (static pages: syllabus, pattern, free lectures) -->
+<section class="section" id="guides">
+  <div class="section-inner">
+    
+    <h2 class="sec-title">Syllabus, pattern &amp; free lectures, exam by exam</h2>
+    <a class="a-card" href="iit-jam.html"><h3>IIT JAM guide</h3><small>Official syllabus for all 7 papers, exam pattern, previous year papers, free Mathematics lectures and mock tests.</small></a>
+    <a class="a-card" href="csir-net.html"><h3>CSIR NET guide</h3><small>Syllabus for all five subject areas, Parts A, B and C pattern, free Real Analysis and ODE lectures.</small></a>
+    <a class="a-card" href="cuet-pg.html"><h3>CUET PG guide</h3><small>Official syllabus, exam pattern, free Mathematics lectures and mock test.</small></a>
+    <a class="a-card" href="gate.html"><h3>GATE guide</h3><small>Paper pattern, official syllabus, previous year papers with keys, lectures and mock test.</small></a>
+    <a class="a-card" href="tifr-gs.html"><h3>TIFR GS guide</h3><small>Stage I test pattern, official syllabus, free Real Analysis and ODE lectures, mock test.</small></a>
+    <a class="a-card" href="nbhm.html"><h3>NBHM guide</h3><small>Scholarship test pattern, past papers with answer keys and free Real Analysis lectures.</small></a>
+    <a class="a-card" href="isi-mmath.html"><h3>ISI M.Math guide</h3><small>PMA and PMB test pattern, official syllabus, past papers and free lectures.</small></a>
+    <a class="a-card" href="cmi-msc-maths.html"><h3>CMI M.Sc. Mathematics guide</h3><small>Entrance paper pattern, official syllabus, past papers and free lectures.</small></a>
+  </div>
+</section>
+
+
+
 <!-- ANDROID APP -->
 <section class="section" id="app-download">
   <div class="section-inner">
-    <div class="sec-label">Android App</div>
-    <h2 class="sec-title">Get the Emerging Sciences app</h2>
-    <p class="sec-sub">The same free lectures, notes, PYQs and mock tests, in a fast app. Whenever we add a new lecture or PDF to the website, it shows up in the app automatically &mdash; you never have to update anything.</p>
+    <h2 class="sec-title">Android app</h2>
+    <p class="sec-sub">The same lectures, notes, PYQs and mock tests. New content appears in the app automatically.</p>
     <div class="es-app">
       <div class="es-app-top">
         <img src="logo-icon.png" alt="Emerging Sciences app icon" width="56" height="56">
         <div class="t"><b>Emerging Sciences &mdash; Android app</b><span>100% free &middot; no login &middot; no ads &middot; Android phones (APK, about 20 MB)</span></div>
-      </div>
-      <div class="es-app-feat">
-        <span>▶ Lectures with speed control</span><span>📄 Notes &amp; PYQs</span><span>📝 Mock tests</span><span>🔥 Daily goal &amp; streak</span><span>🔄 Auto-updating content</span>
       </div>
       <div class="es-app-btns">
         <a class="btn-primary" id="es-apk-btn" href="https://github.com/emerging-sciences/emergingsciences.github.io/releases/latest/download/EmergingSciences.apk" rel="noopener">⬇ Download the app (APK)</a>
@@ -200,90 +244,21 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
   </div>
 </section>
 
-<!-- EXAMS -->
-<section class="section" style="padding-bottom:0">
+<!-- OTHER PLATFORM (alag site, yahan sirf card) -->
+<section class="section" id="school">
   <div class="section-inner">
-    <a class="a-card" href="community.html">
-      <h3>🎓 Community Lectures</h3>
-      <small>Teachers aur students ke banaye free lectures aur PDFs. Teacher ho? Apna lecture bhejo.</small>
+    <a class="portal" href="https://emerging-sciences.github.io/emergingsciences/" target="_blank" rel="noopener noreferrer">
+      <span><b>Class 12, JEE, NDA &amp; CUET UG</b><small>Studying at school level? Our other platform is made for you.</small></span>
+      <em>Visit the School/JEE portal</em>
     </a>
-  </div>
-</section>
-
-<section class="section" id="exams">
-  <div class="section-inner">
-    <div class="sec-label">Target Exams</div>
-    <h2 class="sec-title">Which exam are you preparing for?</h2>
-    <p class="sec-sub">Choose your exam, then your subject, then the topic — and open its lectures, study material and mock tests. Dates are updated from official announcements; tentative dates are marked. Content is added subject by subject — topics marked “coming soon” will open as soon as their lectures and notes are ready.</p>
-    <div class="exam-grid x-grid" id="exam-list"></div>
-  </div>
-</section>
-
-<!-- EXAM GUIDES (static pages: syllabus, pattern, free lectures) -->
-<section class="section" id="guides">
-  <div class="section-inner">
-    <div class="sec-label">Exam guides</div>
-    <h2 class="sec-title">Syllabus, pattern &amp; free lectures, exam by exam</h2>
-    <a class="a-card" style="margin-bottom:10px" href="iit-jam.html"><h3>IIT JAM guide</h3><small>Official syllabus for all 7 papers, exam pattern, previous year papers, free Mathematics lectures and mock tests.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="csir-net.html"><h3>CSIR NET guide</h3><small>Syllabus for all five subject areas, Parts A, B and C pattern, free Real Analysis and ODE lectures.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="cuet-pg.html"><h3>CUET PG guide</h3><small>Official syllabus, exam pattern, free Mathematics lectures and mock test.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="gate.html"><h3>GATE guide</h3><small>Paper pattern, official syllabus, previous year papers with keys, lectures and mock test.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="tifr-gs.html"><h3>TIFR GS guide</h3><small>Stage I test pattern, official syllabus, free Real Analysis and ODE lectures, mock test.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="nbhm.html"><h3>NBHM guide</h3><small>Scholarship test pattern, past papers with answer keys and free Real Analysis lectures.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="isi-mmath.html"><h3>ISI M.Math guide</h3><small>PMA and PMB test pattern, official syllabus, past papers and free lectures.</small></a>
-    <a class="a-card" style="margin-bottom:10px" href="cmi-msc-maths.html"><h3>CMI M.Sc. Mathematics guide</h3><small>Entrance paper pattern, official syllabus, past papers and free lectures.</small></a>
-  </div>
-</section>
-
-
-
-<!-- ECOSYSTEM -->
-<section class="section">
-  <div class="section-inner">
-    <div class="sec-label">Our Ecosystem</div>
-    <h2 class="sec-title">Explore Our Other Platform</h2>
-    <p class="sec-sub">Looking for specialised preparation at a different level? Visit our dedicated portals below.</p>
-
-    <div class="exam-grid" style="margin-top: 24px;">
-      <div class="exam-card" style="border: 2px solid var(--accent, #4f46e5);">
-        <div class="exam-icon" style="background:#EEF2FF;color:#4F46E5;">JAM<br>MSc</div>
-        <div>
-          <div class="exam-name">IIT JAM, CUET PG &amp; Higher Science Portal</div>
-          <div class="exam-desc">You are on this platform right now: dedicated resources for Mathematics, Physics, Chemistry, Biotechnology and other subjects for IIT JAM, CUET PG, TIFR, GATE, CSIR NET and other MSc and research entrance exams.</div>
-          <div style="margin-top: 12px; font-weight: 600; font-size: 13px; color: #4f46e5;">✔ You are currently here</div>
-        </div>
-      </div>
-
-      <div class="exam-card">
-        <div class="exam-icon" style="background:#ECFDF5;color:#059669;">JEE<br>NDA</div>
-        <div>
-          <div class="exam-name">Class 12, JEE, NDA &amp; CUET UG Portal</div>
-          <div class="exam-desc">Comprehensive concepts and problem-solving modules for school students and competitive exams such as JEE, NDA and CUET UG.</div>
-          <div style="margin-top: 12px;">
-            <a href="https://emerging-sciences.github.io/emergingsciences/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 10px 16px; font-size: 13px; display: inline-block; text-decoration: none;">Visit School/JEE Portal &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SUGGESTIONS -->
-<section class="section">
-  <div class="section-inner">
-    <div class="es-app" style="text-align:center">
-      <div class="sec-label">Suggestions</div>
-      <h2 class="sec-title">Koi problem aa rahi hai ya koi idea hai?</h2>
-      <p class="sec-sub" style="margin-left:auto;margin-right:auto">Website, lectures, study material, mocks, whiteboard, focus mode ya editor &mdash; kuch bhi. Seedha hume bata do, hum padhkar jawab denge.</p>
-      <a class="btn-primary" href="suggestion.html" style="display:inline-block;text-decoration:none">💡 Suggestion bhejo</a>
-    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section section-alt" id="about">
   <div class="section-inner">
-    <div class="sec-label">About us</div>
+    <h2 class="sec-title">About Emerging Sciences</h2>
+    
     <div class="about-card">
       <div class="about-avatar" style="background:#0A1628!important;padding:8px;overflow:hidden"><img src="logo-icon.png" alt="Emerging Sciences" style="width:100%;height:100%;object-fit:contain"></div>
       <div class="about-text">
@@ -299,7 +274,8 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
   <!-- FOUNDER -->
 <section class="section section-alt" id="founder">
   <div class="section-inner">
-    <div class="sec-label">Meet the founder</div>
+    <h2 class="sec-title">Founder and faculty</h2>
+    
     <div class="founder-card">
       <div class="fd-photo"><img src="founder.jpg?v=2" alt="Piyush Agarwal, founder of Emerging Sciences" width="180" height="217" loading="lazy" decoding="async"></div>
       <div class="fd-body">
@@ -325,11 +301,27 @@ html[data-theme="light"] .es-tool-body h3 em{color:#8a6d1c;background:rgba(138,1
 
 
 
+<!-- CONTACT & FEEDBACK -->
+<section class="section" id="contact">
+  <div class="section-inner contact">
+    <h2 class="sec-title">Contact and feedback</h2>
+    <p class="sec-sub">Koi problem ya idea? Website, lectures, notes, mocks, whiteboard, focus mode ya editor, kuch bhi. Hum padhkar jawab denge.</p>
+    <div class="contact-acts">
+      <a class="btn-primary" href="suggestion.html">Send a suggestion</a>
+      <a class="btn-secondary" href="https://t.me/emer816" target="_blank" rel="noopener noreferrer">Telegram channel</a>
+      <a class="btn-secondary" href="doubts.html">Ask a doubt</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Emerging Sciences</div>
+    <p class="tagline">Forging the Future</p>
     <div class="foot-om"><div class="hdr-om" aria-label="Om, Jai Shri Ram, Om"><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><span class="flag">🚩</span><span class="bow">🏹</span><span class="om">ॐ</span><span class="jsr">जय श्री राम</span><span class="om om2">ॐ</span><span class="bow r">🏹</span><span class="flag flag2">🚩</span></div></div>
-    <p><a href="privacy.html">Privacy</a> &middot; <a href="support.html">Support</a> &middot; <a href="notes.html">Short Notes</a> &middot; <a href="how-to-use.html">Focus Mode guide</a> &middot; <a href="suggestion.html">Suggestions</a></p>
+    <p><a href="lectures.html">Lectures</a> &middot; <a href="material.html">Study material</a> &middot; <a href="mock.html">Mock tests</a> &middot; <a href="community.html">Community</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="support.html">Support</a> &middot; <a href="notes.html">Short Notes</a> &middot; <a href="how-to-use.html">Focus Mode guide</a> &middot; <a href="suggestion.html">Suggestions</a></p>
     <p>Free for every student. Created by Piyush Agarwal.</p>
   </div>
 </footer>

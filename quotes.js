@@ -12,7 +12,7 @@
   ];
   function mount() {
     if (document.getElementById('es-quote')) return;
-    var target = document.getElementById('timerCard') || document.getElementById('exams') || document.getElementById('guides');
+    var target = document.getElementById('timerCard') || document.getElementById('es-quote-here') || document.getElementById('exams') || document.getElementById('guides');
     if (!target || !target.parentNode) return;
     var day = Math.floor((Date.now() + 19800000) / 864e5);
     var q = Q[day % Q.length];

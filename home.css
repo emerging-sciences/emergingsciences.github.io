@@ -1,0 +1,86 @@
+/* Home page only (index.html). Colours come from theme.css, so dark and light both work. */
+main#content{display:block}
+#content .section{padding:2.75rem 1.25rem}
+#content .section-inner{max-width:960px}
+#content .sec-title{margin:0 0 .4rem}
+#content .sec-sub{margin:0 0 1.25rem}
+#content h2.sec-title+*:not(.sec-sub){margin-top:1.1rem}
+
+.hero{background:var(--bg)!important;border-bottom:1px solid var(--border)}
+.hero-inner{padding:3rem 1.25rem 2.25rem}
+.hero h1{font-size:clamp(1.75rem,4.6vw,2.9rem)}
+.hero-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto 10px}
+.hero-btns a{justify-content:center;padding:12px 8px}
+.hero .stats-row{max-width:760px;width:100%;margin:0 auto;box-shadow:none;border-radius:12px}
+.hero .stat-box{padding:14px 6px}
+.hero .stat-box b{font-size:1.6rem}
+@media(max-width:640px){
+  .hero-inner{padding-top:2rem}
+  .hero-btns{grid-template-columns:1fr 1fr}
+  .hero-btns a:first-child{grid-column:auto}
+  .hero .stats-row{grid-template-columns:repeat(4,1fr)}
+  .hero .stat-box{border-bottom:0!important;border-right:1px solid var(--border)!important;padding:12px 2px}
+  .hero .stat-box:last-child{border-right:0!important}
+  .hero .stat-box b{font-size:1.3rem}.hero .stat-box span{font-size:11px}
+}
+
+/* exam date sheet */
+.ds{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-strong)}
+.ds-row{display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.ds-days{border-left:3px solid var(--c,var(--gold));padding-left:12px;font-variant-numeric:tabular-nums}
+.ds-days b{display:block;font-size:2rem;font-weight:800;line-height:1.05;color:var(--gold)}
+.ds-days span{display:block;font-size:12px;color:var(--text3);line-height:1.3}
+.ds-days.held b{font-size:1.15rem;color:var(--text2)}
+.ds-main{min-width:0}
+.ds-main h3{font-size:16.5px;font-weight:700;margin:0;color:var(--text)!important;line-height:1.35}
+.ds-main p{font-size:13px;margin:2px 0 0;color:var(--text2)}
+.ds-main summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--blue);margin-top:4px;width:max-content}
+.ds-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ds-acts a{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 13px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;font-weight:600}
+.ds-acts a:hover{border-color:var(--blue);color:var(--blue)}
+.ds-acts a.ds-go{background:var(--blue);border-color:var(--blue);color:#021015}
+html[data-theme="light"] .ds-acts a.ds-go{color:#fff}
+.ds-other{grid-template-columns:1fr auto}
+@media(max-width:760px){
+  .ds-row{grid-template-columns:74px 1fr;gap:12px}
+  .ds-days b{font-size:1.6rem}
+  .ds-acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .ds-acts a{padding:0 4px;font-size:12px;text-align:center}
+  .ds-other{grid-template-columns:1fr}.ds-other .ds-acts{grid-template-columns:1fr}
+}
+
+/* lectures */
+.lec3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lec3 a{display:block;min-width:0}
+.lec3 img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:block}
+.lec3 small{display:block;margin-top:8px;font-size:12px;color:var(--text3)}
+.lec3 b{display:block;font-size:14.5px;line-height:1.4;font-weight:600}
+.lec3 a:hover b{color:var(--blue)}
+.more{display:flex;gap:20px;margin-top:14px}.more a{color:var(--blue);font-weight:700;font-size:14px}
+@media(max-width:640px){
+  .lec3{grid-template-columns:1fr;gap:12px}
+  .lec3 a{display:grid;grid-template-columns:128px 1fr;column-gap:12px;align-content:start}
+  .lec3 img{grid-row:1/3}.lec3 small{margin:0}
+}
+
+/* resources + guides: ruled grid, not cards */
+.res,#guides .section-inner{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;row-gap:0}
+.res a,#guides .a-card{display:block;background:none!important;border:0!important;border-top:1px solid var(--border-strong)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 18px!important;transform:none!important}
+.res h3,#guides .a-card h3{font-size:15.5px;font-weight:700;margin:0 0 3px;color:var(--text)}
+.res p,#guides .a-card small{font-size:13px;color:var(--text2);line-height:1.5;margin:0}
+.res a:hover h3,#guides .a-card:hover h3{color:var(--blue)}
+#guides .section-inner{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.res,#guides .section-inner{grid-template-columns:1fr 1fr;column-gap:18px}}
+@media(max-width:480px){.res{grid-template-columns:1fr}#guides .a-card small{display:none}}
+
+#app .section{padding-top:1.5rem;padding-bottom:1.5rem}
+.es-tool-body h3{margin-top:0}
+
+/* Class 12 portal card */
+.portal{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 22px;border:1px solid var(--gold);border-radius:12px;background:var(--surface)}
+.portal b{display:block;font-size:18px}.portal small{display:block;color:var(--text2);font-size:13.5px}
+.portal em{font-style:normal;font-weight:700;color:var(--gold)}
+
+.contact{text-align:center}
+.contact-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tagline{margin:-4px 0 6px;color:var(--gold)!important;font-weight:600}

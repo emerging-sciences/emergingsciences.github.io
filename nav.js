@@ -9,7 +9,7 @@
   var TK='es_theme',root=document.documentElement;
   function savedTheme(){try{var t=localStorage.getItem(TK);if(t==='light'||t==='dark')return t}catch(e){}return 'dark'}
   function applyTheme(t,save){root.setAttribute('data-theme',t);if(save){try{localStorage.setItem(TK,t)}catch(e){}}
-    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F7F8FC':'#06070d');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F7F8FC':'#000000');
     var b=document.querySelector('.th-toggle');if(b)b.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme')}
   if(part==='hdr'&&!root.getAttribute('data-theme'))applyTheme(savedTheme(),false);
   var ic=function(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'};
