@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="theme.css?v=7">
+<link rel="stylesheet" href="theme.css?v=8">
 <link rel="stylesheet" href="about-build.css?v=1">
 <link rel="stylesheet" href="founder.css?v=1">
-<link rel="stylesheet" href="home.css?v=1">
+<link rel="stylesheet" href="home.css?v=2">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#071022">
 <script>/* saved dark/light choice applied before first paint (no flash). Default = dark. */
 (function(){try{var t=localStorage.getItem('es_theme');if(t!=='light'&&t!=='dark')t='dark';
 document.documentElement.setAttribute('data-theme',t);
@@ -82,15 +82,16 @@ if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
+    <p class="hero-badge2">Free learning · Exam-focused · Student-first</p>
     <h1>Science &amp; Mathematics for<br><span class="accent">IIT JAM · CUET PG · TIFR<br>GATE · CSIR NET · NBHM</span><br>&amp; Other MSc Entrances</h1>
     <p class="hero-sub">Forging the Future with free lectures, notes, previous year papers and mock tests. No login, no fees.</p>
     <form class="hero-search" action="search.html" role="search"><input name="q" type="search" placeholder="Search lectures, notes and mock tests" aria-label="Search lectures, notes and mock tests"><button type="submit">Search</button></form>
-    <nav class="hero-btns" aria-label="Start learning">
+    <div class="hero-btns" role="group" aria-label="Start learning">
       <a href="lectures.html" class="btn-primary">Watch lectures</a>
       <a href="material.html" class="btn-secondary">Study material</a>
       <a href="mock.html" class="btn-secondary">Mock tests</a>
       <a href="support.html" class="btn-secondary">Support us</a>
-    </nav>
+    </div>
     <!-- COUNTS (app-core.js bharta hai) -->
     <div class="stats-row" id="es-stats"></div>
   </div>

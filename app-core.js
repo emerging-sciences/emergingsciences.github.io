@@ -13,7 +13,7 @@ window.addEventListener('es-study',()=>{try{dash()}catch(e){}});
 function addSec(){if(window.ESFocus&&ESFocus.active())return;const st=study(),k=day();st[k]=(st[k]||0)+1;LS.s('study',st);dash()}
 const EX=id=>(D.exams||[]).find(x=>x.id==id), examOf=sid=>(D.exams||[]).find(x=>x.subjects.includes(sid));
 const days=e=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(e.date+'T00:00:00')-t)/864e5)};
-const cd=e=>{const d=days(e);return d>0?`<b>${d}</b> day${d==1?'':'s'} left`:d==0?'<b>Today</b>':'Exam held · next date awaited'};
+const cd=e=>{const d=days(e);return d<0&&e.end&&days({date:e.end})>=0?'<b>Now</b> · exam window open':d>0?`<b>${d}</b> day${d==1?'':'s'} left`:d==0?'<b>Today</b>':'Exam held · next date awaited'};
 const pageTitle={lectures:'Lectures',material:'Study Material',mock:'Mock Tests'};
 /* ---- papers: an exam with "papers" gets an extra subject step (e.g. IIT JAM -> Physics) ---- */
 const DEFP='ma',PAP=id=>(D.papers||[]).find(x=>x.id==id),papersOf=e=>(e.papers||[]).map(PAP).filter(Boolean),hasP=e=>papersOf(e).length>0;
@@ -33,18 +33,19 @@ function examCard(e){return `<div class="exam-card x-card"><div class="exam-icon
 function examRow(e){const d=days(e),on=d<0&&e.end&&days({date:e.end})>=0;return `<li class="ds-row" style="--c:${e.color}"><div class="ds-days${d<0?' held':''}">${on?'<b>Now</b><span>exam window open</span>':d>0?`<b>${d}</b><span>day${d==1?'':'s'} left</span>`:d==0?'<b>Today</b>':'<b>Held</b><span>next date awaited</span>'}</div>
  <div class="ds-main"><h3>${esc(e.name)}</h3><p>${esc(e.dateText)} · ${esc(e.note)}</p><details><summary>About this exam</summary><p>${esc(e.body)}. ${esc(e.desc)}</p></details></div>
  <div class="ds-acts"><a class="ds-go" href="lectures.html?e=${e.id}">Lectures</a><a href="material.html?e=${e.id}">Material</a><a href="mock.html?e=${e.id}">Mock</a><a href="${e.site}" target="_blank" rel="noopener noreferrer">Official site</a></div></li>`}
-function examPick(e,page){const n=hasP(e)&&page!='mock'?papersOf(e).length+' subjects':page=='mock'?(D.mocks||[]).filter(m=>m.e==e.id).length+' test'+((D.mocks||[]).filter(m=>m.e==e.id).length==1?'':'s'):page=='material'?e.subjects.filter(i=>D.material.some(m=>m.s==i&&inEx(m,e.id))).length+' of '+e.subjects.length+' subjects with PDFs':e.subjects.filter(i=>(S(i)||{}).live&&D.lectures.some(l=>l.s==i&&inEx(l,e.id))).length+' of '+e.subjects.length+' subjects live';
+function examPick(e,page){let n=hasP(e)&&page!='mock'?papersOf(e).length+' subjects':page=='mock'?(D.mocks||[]).filter(m=>m.e==e.id).length+' test'+((D.mocks||[]).filter(m=>m.e==e.id).length==1?'':'s'):page=='material'?e.subjects.filter(i=>D.material.some(m=>m.s==i&&inEx(m,e.id))).length+' of '+e.subjects.length+' subjects with PDFs':e.subjects.filter(i=>(S(i)||{}).live&&D.lectures.some(l=>l.s==i&&inEx(l,e.id))).length+' of '+e.subjects.length+' subjects live';if(/^0 tests/.test(n))n='Tests coming soon';
  return `<a class="a-card pick" href="${page}.html?e=${e.id}" style="--c:${e.color}"><h3 class="pk-t"><i class="pk-dot"></i>${esc(e.short)}</h3>${e.name!==e.short?`<small class="pk-n">${esc(e.name)}</small>`:''}<small>${esc(e.body)}</small><small>${n}</small><span class="x-cd">${cd(e)}</span></a>`}
 function chooser(page){return `<section class="section"><div class="section-inner"><h1 class="a-h">${pageTitle[page]}</h1><p>Step 1 — choose your exam</p>${page==='lectures'?'<a class="a-card" href="community.html" style="margin:0 0 14px"><h3>🎓 Community Lectures</h3><small>Teachers aur students ke free lectures. Teacher ho? Apna lecture bhejo.</small></a>':''}<div class="a-grid">${D.exams.map(e=>examPick(e,page)).join('')}</div></div></section>`}
 function crumbs(page,e,sub,pp){const cur=sub?'s':pp?'p':e?'e':'';return `<div class="crumbs"><a href="${page}.html">${pageTitle[page]}</a>${e&&cur!=='e'?` › <a href="${page}.html?e=${e.id}">${esc(e.short)}</a>`:''}${pp&&cur!=='p'?` › <a href="${page}.html?e=${e.id}&p=${pp.id}">${esc(pp.name)}</a>`:''}</div>`}
 function subjCards(page,ex,p){page=page||'lectures';const d=done(),q=`?e=${ex.id}${p?'&p='+p:''}&s=`,list=topicsOf(ex,p);
- const full=page=='mock'?[{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}]:[];
- return `<div class="a-grid">`+(page=='material'?matExtra(ex,p):'')+full.concat(list).map(s=>{
-  if(page=='mock'){const T=mockOf(ex,s.id,p);if(!T.length)return `<div class="a-card dim"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>Coming soon</small></div>`;
+ const soon=[],later=s=>(soon.push(s.name),''),full=page=='mock'?[{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}]:[];
+ const cards=(page=='material'?matExtra(ex,p):'')+full.concat(list).map(s=>{
+  if(page=='mock'){const T=mockOf(ex,s.id,p);if(!T.length)return later(s);
    return `<a class="a-card" href="mock.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${T.length} test${T.length==1?'':'s'}</small></a>`}
-  if(page=='material'){const M=D.material.filter(m=>m.s==s.id);if(!M.length)return `<div class="a-card dim"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>Coming soon</small></div>`;return `<a class="a-card" href="material.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${M.length} PDF${M.length==1?'':'s'}</small></a>`}
-  if(!s.live||!LECS(s.id).length)return `<div class="a-card dim"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>Coming soon</small></div>`;
-  const L=LECS(s.id),c=L.filter(l=>d[l.id]).length;return `<a class="a-card" href="lectures.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${L.length} lectures · ${c}/${L.length} completed</small><div class="bar"><i style="width:${L.length?c/L.length*100:0}%"></i></div></a>`}).join('')+`</div>`}
+  if(page=='material'){const M=D.material.filter(m=>m.s==s.id);if(!M.length)return later(s);return `<a class="a-card" href="material.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${M.length} PDF${M.length==1?'':'s'}</small></a>`}
+  if(!s.live||!LECS(s.id).length)return later(s);
+  const L=LECS(s.id),c=L.filter(l=>d[l.id]).length;return `<a class="a-card" href="lectures.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${L.length} lectures · ${c}/${L.length} completed</small><div class="bar"><i style="width:${L.length?c/L.length*100:0}%"></i></div></a>`}).join('');
+ return `<div class="a-grid">${cards}</div>`+(soon.length?`<p class="soon"><b>Coming soon:</b> ${soon.join(', ')}</p>`:'')}
 function resolve(){const sid=P.get('s'),sub=sid=='full'?{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}:S(sid);let ex=EX(P.get('e'));if(sub&&(!ex||(sid!='full'&&!ex.subjects.includes(sub.id))))ex=sid=='full'?ex:examOf(sub.id);let p=null;if(ex&&hasP(ex)){const ok=x=>ex.papers.includes(x)?x:ex.papers[0];if(sub&&sid!='full')p=ok(subP(sub));else{const q=P.get('p');p=ex.papers.includes(q)?q:(sub?ex.papers[0]:null)}}
  return {ex,sub:ex?sub:null,p}}
 function stepView(page,ex,p){const hp=hasP(ex),c=`${cd(ex)} (${esc(ex.dateText)}, ${esc(ex.note)})`;

@@ -106,9 +106,9 @@ html[data-theme="light"] [style*="ffffff22"]{border-top-color:var(--border)!impo
 :root{
   --font-d:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;
   --font-b:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;
-  --bg:#000000;--surface:#0b0f14;--surface2:#141b24;
-  --border:#1c2531;--border-strong:#2d3a4b;
-  --text:#EAF0F6;--text2:#9BAFC5;--text3:#7d90a8;
+  --bg:#071022;--surface:#0D1930;--surface2:#13244A;
+  --border:rgba(150,180,230,.13);--border-strong:rgba(150,180,230,.26);
+  --text:#EAF0F6;--text2:#9BAFC5;--text3:#8190AC;
   --blue:#5AD1E6;--blue-dark:#3BB8CE;--blue-light:rgba(90,209,230,.11);--blue-mid:rgba(90,209,230,.28);
   --gold:#D9B96A;--gold-d:#C4A24E;--on:#07142B;--green:#3DDC97;
   --radius:16px;--shadow:0 10px 30px rgba(0,0,0,.35);
@@ -318,3 +318,29 @@ body .nt .nt-in,body .nt .nt-sel,body .nt .nt-ta{border-radius:12px}
 body .nt .nt-soon{border-radius:14px}
 .about-avatar{background:#0A1628!important;border:1px solid var(--border-strong);overflow:hidden;padding:8px}
 .about-avatar img{width:100%;height:100%;object-fit:contain}
+
+/* ==========================================================================
+   PRO LAYER v4 — Lectures / Material / Mock pickers and exam guides
+   ========================================================================== */
+#app .a-h+p,#app .crumbs~p:first-of-type{color:var(--text2)}
+#app .section-inner>.a-grid{margin-top:1.1rem}
+.a-card.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-content:start;padding:14px 16px}
+.a-card.pick::before{left:0;top:14px;bottom:14px;width:3px;height:auto;border-radius:0 4px 4px 0}
+.a-card.pick>*{grid-column:1}
+.a-card.pick .pk-t{font-size:18px!important}
+.a-card.pick .x-cd{grid-column:2;grid-row:1/span 2;justify-self:end;align-self:start;margin:0;white-space:nowrap}
+.a-card.pick small{font-size:12.5px!important}
+.a-card.pick small,.a-card.pick .pk-n{grid-column:1/-1}
+.a-card.pick .pk-n{font-size:13.5px!important}
+.a-card:has(>.ic){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:center;align-items:center;padding:14px 16px}
+.a-card>.ic{grid-row:1/span 3;align-self:center}
+.a-card:has(>.ic) h3{margin:0}
+.a-card:has(>.ic) small{margin:2px 0 0}
+.a-card:has(>.ic) .bar{grid-column:2;height:5px}
+.soon{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text3)!important}
+.soon b{color:var(--text2)}
+.guide-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.guide-jump a{padding:7px 14px;border:1px solid var(--border-strong);border-radius:99px;font-size:13px;font-weight:600;color:var(--text2);background:var(--surface)}
+.guide-jump a:hover{border-color:var(--blue);color:var(--blue)}
+h2.sec{scroll-margin-top:80px}
+@media(max-width:420px){.a-card.pick .x-cd{font-size:11.5px;padding:2px 8px}}
