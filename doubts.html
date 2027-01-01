@@ -12,19 +12,17 @@
 <meta property="og:url" content="https://emerging-sciences.github.io/emergingsciences.github.io/doubts.html">
 <meta property="og:image" content="https://emerging-sciences.github.io/emergingsciences.github.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
 <link rel="shortcut icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="theme.css?v=9">
+<link rel="stylesheet" href="theme.css?v=10">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#10243a">
 <style>
 /* Dark-theme the Google Form: invert the white page, hue-rotate restores original colours */
 .gform-wrap{margin-top:1rem;border-radius:12px;overflow:hidden;background:#141414}
@@ -41,33 +39,12 @@
 
 <!-- DOUBT / DISCUSSION SECTION -->
 <section class="section" id="doubts">
-<div class="section-inner">
-<a class="a-card" href="discuss.html" style="display:block;margin-bottom:16px"><h3 style="margin:0 0 4px">💬 Student Discussion (new)</h3><small>Post a question with a photo, text or voice. Other students and the owner can answer.</small></a>
+<div class="section-inner" style="max-width:720px">
+<p class="eyebrow">We are here to help</p><h1 class="hx">Ask your<em>doubt.</em></h1>
+<a class="tray-box" href="discuss.html" style="margin:18px 0 28px"><b>Student Discussion</b><span>Open discussion →</span></a>
+<h2 class="a-h">Send it to us</h2><p style="margin-bottom:14px">Stuck on a problem? Write it here, with a photo if you like. It's free.</p>
 <div id="ask-form"></div>
-<div id="faq"></div>
-<h2 class="a-h" style="margin-top:3rem">More ways to ask</h2>
-
-<!-- PUBLIC DOUBT (GitHub Discussions) -->
-<h3 style="margin-top:2rem;font-size:18px;">📢 Public Doubt — visible to everyone, so it helps other students too</h3>
-<script src="https://giscus.app/client.js"
-data-repo="emerging-sciences/emergingsciences.github.io"
-data-repo-id="R_kgDOTITyqw"
-data-category="General"
-data-category-id="DIC_kwDOTITyq84DGOLX"
-data-mapping="pathname"
-data-strict="0"
-data-reactions-enabled="1"
-data-emit-metadata="0"
-data-input-position="bottom"
-data-theme="dark"
-data-lang="en"
-crossorigin="anonymous"
-async>
-</script>
-
-<!-- PRIVATE DOUBT (Google Form) -->
-<div style="margin-top:3rem;border-top:1px solid #ffffff22;padding-top:2rem;">
-<h3 style="font-size:18px;">🔒 Private Query — only we can see it, no login needed</h3>
+<h2 class="a-h" style="margin-top:44px">Private query</h2><p style="margin-bottom:14px">Only we can see it. No login needed.</p>
 <div class="gform-wrap">
 <iframe class="gform-dark"
 src="https://docs.google.com/forms/d/e/1FAIpQLSe1m3Lpc1hyW7rem8aG6DtgBEo3TzzFiwoRF5qzhtTSV4gOjQ/viewform?embedded=true"
@@ -79,8 +56,6 @@ marginwidth="0">
 Loading…
 </iframe>
 </div>
-</div>
-
 <div id="doubt-extra"></div>
 </div>
 </section>
@@ -88,6 +63,7 @@ Loading…
 <script src="nav.js" data-part="nav"></script>
 <script src="data.js"></script>
 <script src="main.js"></script>
+<script src="doubt-config.js"></script>
 <script src="app.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

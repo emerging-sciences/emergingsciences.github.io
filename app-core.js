@@ -30,12 +30,15 @@ function examCard(e){return `<div class="exam-card x-card"><div class="exam-icon
  <div class="exam-name">${esc(e.name)}</div><div class="x-org">${esc(e.body)}</div><div class="exam-desc">${esc(e.desc)}</div>
  <div class="x-meta"><span class="x-cd">${cd(e)}</span><span class="x-date">📅 ${esc(e.dateText)} · ${esc(e.note)}</span></div>
  <div class="x-btns"><a class="x-go" href="lectures.html?e=${e.id}">▶ Lectures</a><a href="material.html?e=${e.id}">📄 Material</a><a href="mock.html?e=${e.id}">📝 Mock</a><a href="${e.site}" target="_blank" rel="noopener noreferrer">Official site ↗</a></div></div></div>`}
-function examRow(e){const d=days(e),on=d<0&&e.end&&days({date:e.end})>=0;return `<li class="ds-row" style="--c:${e.color}"><div class="ds-days${d<0?' held':''}">${on?'<b>Now</b><span>exam window open</span>':d>0?`<b>${d}</b><span>day${d==1?'':'s'} left</span>`:d==0?'<b>Today</b>':'<b>Held</b><span>next date awaited</span>'}</div>
- <div class="ds-main"><h3>${esc(e.name)}</h3><p>${esc(e.dateText)} · ${esc(e.note)}</p><details><summary>About this exam</summary><p>${esc(e.body)}. ${esc(e.desc)}</p></details></div>
- <div class="ds-acts"><a class="ds-go" href="lectures.html?e=${e.id}">Lectures</a><a href="material.html?e=${e.id}">Material</a><a href="mock.html?e=${e.id}">Mock</a><a href="${e.site}" target="_blank" rel="noopener noreferrer">Official site</a></div></li>`}
+function dayBox(e){const d=days(e),on=d<0&&e.end&&days({date:e.end})>=0;return on?'<b class="word">Now</b><span>exam window</span>':d>0?`<b>${d}</b><span>day${d==1?'':'s'} left</span>`:d==0?'<b class="word">Today</b>':'<b class="word">Held</b><span>next date awaited</span>'}
+function examRow(e){return `<article class="xc"><div class="xc-top"><div class="xc-days">${dayBox(e)}</div><div class="xc-body"><h3>${esc(e.name)}</h3><details><summary>About this exam</summary><p><b>${esc(e.dateText)}</b> · ${esc(e.note)}<br>${esc(e.body)}. ${esc(e.desc)}</p></details></div></div>
+ <div class="xc-pills"><a href="lectures.html?e=${e.id}">Lectures</a><a href="material.html?e=${e.id}">Material</a><a href="mock.html?e=${e.id}">Mock</a><a href="${e.site}" target="_blank" rel="noopener noreferrer">Official site</a></div></article>`}
 function examPick(e,page){let n=hasP(e)&&page!='mock'?papersOf(e).length+' subjects':page=='mock'?(D.mocks||[]).filter(m=>m.e==e.id).length+' test'+((D.mocks||[]).filter(m=>m.e==e.id).length==1?'':'s'):page=='material'?e.subjects.filter(i=>D.material.some(m=>m.s==i&&inEx(m,e.id))).length+' of '+e.subjects.length+' subjects with PDFs':e.subjects.filter(i=>(S(i)||{}).live&&D.lectures.some(l=>l.s==i&&inEx(l,e.id))).length+' of '+e.subjects.length+' subjects live';if(/^0 tests/.test(n))n='Tests coming soon';
- return `<a class="a-card pick" href="${page}.html?e=${e.id}" style="--c:${e.color}"><h3 class="pk-t"><i class="pk-dot"></i>${esc(e.short)}</h3>${e.name!==e.short?`<small class="pk-n">${esc(e.name)}</small>`:''}<small>${esc(e.body)}</small><small>${n}</small><span class="x-cd">${cd(e)}</span></a>`}
-function chooser(page){return `<section class="section"><div class="section-inner"><h1 class="a-h">${pageTitle[page]}</h1><h2 class="step">Step 1 — choose your exam</h2>${page==='lectures'?'<a class="a-card" href="community.html" style="margin:0 0 14px"><h3>🎓 Community Lectures</h3><small>Teachers aur students ke free lectures. Teacher ho? Apna lecture bhejo.</small></a>':''}<div class="a-grid">${D.exams.map(e=>examPick(e,page)).join('')}</div></div></section>`}
+ const d=days(e),dl=d>0?`<b>${d}</b><span>day${d==1?'':'s'} left</span>`:`<span>${cd(e)}</span>`;
+ return `<a class="a-card pick" href="${page}.html?e=${e.id}"><div class="days">${dl}</div><h3>${esc(e.short)}</h3>${e.name!==e.short?`<small>${esc(e.name)}</small>`:''}<small>${n}</small></a>`}
+const HEAD={lectures:['Find your learning path','Every exam has','a next step.','Choose your exam and explore lectures made to help you understand better.'],material:['Notes and PDFs','Learn it,','then keep it.','Choose your exam for notes, syllabus, previous year papers and exam pattern.'],mock:['Practice with purpose','Test yourself,','then improve.','Choose your exam and practise with timed mock tests.']};
+function resume(){const l=LS.g('last',null),x=l&&LEC(l.id);return x?`<a class="a-row" href="watch.html?id=${esc(l.id)}" style="margin-bottom:18px"><span class="num">▶</span><span class="tt"><b>Continue watching</b><br><small>${esc(x.n)} · ${esc(x.t)}</small></span></a>`:''}
+function chooser(page){const h=HEAD[page];return `<section class="section"><div class="section-inner"><p class="eyebrow">${h[0]}</p><h1 class="hx">${h[1]}<em>${h[2]}</em></h1><p style="margin-bottom:22px">${h[3]}</p>${page==='lectures'?resume():''}<div class="a-grid stage">${D.exams.map(e=>examPick(e,page)).join('')}</div>${page==='lectures'?'<a class="tray-box" href="community.html"><b>Community Lectures</b><span>Send your lectures or PDFs</span></a>':''}</div></section>`}
 function crumbs(page,e,sub,pp){const cur=sub?'s':pp?'p':e?'e':'';return `<div class="crumbs"><a href="${page}.html">${pageTitle[page]}</a>${e&&cur!=='e'?` › <a href="${page}.html?e=${e.id}">${esc(e.short)}</a>`:''}${pp&&cur!=='p'?` › <a href="${page}.html?e=${e.id}&p=${pp.id}">${esc(pp.name)}</a>`:''}</div>`}
 function subjCards(page,ex,p){page=page||'lectures';const d=done(),q=`?e=${ex.id}${p?'&p='+p:''}&s=`,list=topicsOf(ex,p);
  const soon=[],later=s=>(soon.push(s.name),''),full=page=='mock'?[{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}]:[];
@@ -45,14 +48,14 @@ function subjCards(page,ex,p){page=page||'lectures';const d=done(),q=`?e=${ex.id
   if(page=='material'){const M=D.material.filter(m=>m.s==s.id);if(!M.length)return later(s);return `<a class="a-card" href="material.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${M.length} PDF${M.length==1?'':'s'}</small></a>`}
   if(!s.live||!LECS(s.id).length)return later(s);
   const L=LECS(s.id),c=L.filter(l=>d[l.id]).length;return `<a class="a-card" href="lectures.html${q}${s.id}"><span class="ic">${s.icon}</span><h3>${s.name}</h3><small>${L.length} lectures · ${c}/${L.length} completed</small><div class="bar"><i style="width:${L.length?c/L.length*100:0}%"></i></div></a>`}).join('');
- return `<div class="a-grid">${cards}</div>`+(soon.length?`<p class="soon"><b>Coming soon:</b> ${soon.join(', ')}</p>`:'')}
+ return `<div class="a-grid stage">${cards}</div>`+(soon.length?`<p class="soon"><b>Coming soon:</b> ${soon.join(', ')}</p>`:'')}
 function resolve(){const sid=P.get('s'),sub=sid=='full'?{id:'full',name:'Full-Length Mock Tests',icon:'📝',live:true}:S(sid);let ex=EX(P.get('e'));if(sub&&(!ex||(sid!='full'&&!ex.subjects.includes(sub.id))))ex=sid=='full'?ex:examOf(sub.id);let p=null;if(ex&&hasP(ex)){const ok=x=>ex.papers.includes(x)?x:ex.papers[0];if(sub&&sid!='full')p=ok(subP(sub));else{const q=P.get('p');p=ex.papers.includes(q)?q:(sub?ex.papers[0]:null)}}
  return {ex,sub:ex?sub:null,p}}
 function stepView(page,ex,p){const hp=hasP(ex),c=`${cd(ex)} (${esc(ex.dateText)}, ${esc(ex.note)})`;
  if(hp&&!p)return `<section class="section"><div class="section-inner">${crumbs(page,ex)}<h1 class="a-h">${esc(ex.name)}</h1><h2 class="step">Step 2 — choose your subject · ${c}</h2>${paperCards(page,ex)}</div></section>`;
  const pp=hp?PAP(p):null;
  return `<section class="section"><div class="section-inner">${crumbs(page,ex,null,pp)}<h1 class="a-h">${pp?pp.icon+' '+esc(pp.name):esc(ex.name)}</h1><h2 class="step">${pp?step3Text[page]:stepText[page]} · ${c}</h2>${subjCards(page,ex,p)}</div></section>`}
-function paperCards(page,ex){return `<div class="a-grid">`+papersOf(ex).map(pp=>{const T=topicsOf(ex,pp.id);let n;
+function paperCards(page,ex){return `<div class="a-grid stage">`+papersOf(ex).map(pp=>{const T=topicsOf(ex,pp.id);let n;
   if(page=='lectures'){const k=T.reduce((a,s)=>a+LECS(s.id).length,0);n=k?k+' lectures':'Lectures coming soon'}
   else if(page=='material'){const k=T.reduce((a,s)=>a+D.material.filter(m=>m.s==s.id).length,0);n=k?k+' PDFs · Syllabus · PYQs · Pattern':'Syllabus, PYQs & Exam Pattern'}
   else{const k=(D.mocks||[]).filter(m=>m.e==ex.id&&(m.s=='full'?(m.p||DEFP)==pp.id:T.some(s=>s.id==m.s))).length;n=k?k+' test'+(k==1?'':'s'):'Tests coming soon'}
@@ -102,10 +105,10 @@ window.ES={
   o.innerHTML=`<div class="mbar"><b>${esc(m.t)}</b><span><button onclick="this.closest('.modal').classList.toggle('night')">🌙 Night</button><button onclick="this.closest('.modal').remove()">✕</button></span></div><iframe src="https://drive.google.com/file/d/${m.drive}/preview" allow="autoplay"></iframe>`;document.body.appendChild(o)},
  save(id,b){const on=toggle('saved',id);b.textContent=on?'🔖 Saved':'🔖 Save'}};
 const R={
-home(el){el.innerHTML=`<section class="section"><div class="section-inner"><div id="dash" class="a-grid3"></div>${(D.updates||[]).length?`<div class="news a-card"><h3>📢 What's new</h3>${D.updates.slice(0,3).map(u=>`<p><b>${esc(u.date)}</b><span>${esc(u.text)}</span></p>`).join('')}<a href="more.html">All updates →</a></div>`:''}</div></section>`;dash();
+home(){
  const sb=$('#es-stats');if(sb)sb.innerHTML=[[D.lectures.length,'Lectures'],[D.material.length,'Notes & PDFs'],[(D.mocks||[]).length,'Mock Tests'],[(D.exams||[]).length,'Exams']].map(x=>`<div class="stat-box"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const xl=$('#exam-list');if(xl){const rank=e=>{const d=days(e);return d>=0?d:e.end&&days({date:e.end})>=0?0:1e6-d};
-  xl.innerHTML=D.exams.slice().sort((a,b)=>rank(a)-rank(b)).map(examRow).join('')+`<li class="ds-row ds-other"><div class="ds-main"><h3>Other MSc entrances</h3><p>DU, BHU, JNU and many other central and state universities admit to M.Sc. programmes in Mathematics, Physics, Chemistry, Biotechnology and more through CUET PG or their own entrance tests — the CUET PG and IIT JAM content covers the core syllabus.</p></div><div class="ds-acts"><a class="ds-go" href="lectures.html?e=cuetpg">Start with CUET PG</a></div></li>`}
+  xl.innerHTML=D.exams.slice().sort((a,b)=>rank(a)-rank(b)).map(examRow).join('')}
  const hl=$('#home-lectures');if(hl){const seen=new Set(),all=D.lectures.filter(l=>l.yt),first=all.filter(l=>!seen.has(l.s)&&seen.add(l.s)),pick=first.concat(all.filter(l=>!first.includes(l))).slice(0,3);
   hl.innerHTML=pick.map(l=>`<a href="watch.html?id=${encodeURIComponent(l.id)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(l.yt)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><small>${esc((S(l.s)||{}).name||'')} · ${esc(l.n)}</small><b>${esc(l.t)}</b></a>`).join('')}},
 lectures(el){const {ex,sub,p}=resolve();if(!ex){el.innerHTML=chooser('lectures');return}
@@ -153,29 +156,41 @@ more(el){const sv=saved(),L=D.lectures.filter(l=>sv[l.id]),M=D.material.filter(m
  el.innerHTML=`<section class="section"><div class="section-inner"><h1 class="a-h">More</h1><h3>🔖 Saved</h3>${L.map(lecRow).join('')}<div class="a-grid">${M.map(matCard).join('')}</div>${L.length+M.length?'':'<p>Nothing saved yet.</p>'}
  <h3>📢 Updates</h3>${D.updates.map(u=>`<p><b>${u.date}</b> — ${esc(u.text)}</p>`).join('')}
  <h3>⚙ Settings</h3><p>Daily goal (minutes): <input id="g" type="number" min="5" max="600" value="${goal()/60}" class="a-in" style="width:90px"></p>
- <div class="btns"><a href="doubts.html">💬 Doubts</a><a href="notes.html">📘 Short Notes</a><a href="community.html">🎓 Community Lectures</a><a href="index.html#about">About</a><a href="index.html#community">Community</a><a href="${D.links.telegram}" target="_blank">Telegram</a><a href="${D.links.youtube}" target="_blank">YouTube</a><a href="${D.links.x}" target="_blank">X</a><a href="${D.links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.links.facebook}" target="_blank" rel="noopener">Facebook</a>
+ <div class="btns"><a href="doubts.html">💬 Doubts</a><a href="notes.html">📘 Short Notes</a><a href="community.html">🎓 Community Lectures</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="suggestion.html">Suggestions</a><a href="focus.html">Focus Mode</a><a href="graph.html">Graph Plotter</a><a href="calculator.html">Calculator</a><a href="assistant.html">AI Assistant</a><a href="studio/">Studio</a><a href="emergingcut/">Emerging Cut</a><a href="${D.links.telegram}" target="_blank">Telegram</a><a href="${D.links.youtube}" target="_blank">YouTube</a><a href="${D.links.x}" target="_blank">X</a><a href="${D.links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.links.facebook}" target="_blank" rel="noopener">Facebook</a>
  <button id="rst">Reset my progress</button></div><small>Progress is saved on this device only.</small></div></section>`;
  $('#g').onchange=e=>LS.s('goal',Math.max(5,+e.target.value||30));$('#rst').onclick=()=>{if(confirm('Delete progress, saved items and streak on this device?')){['done','saved','study'].forEach(k=>localStorage.removeItem('es_'+k));location.reload()}}}};
 
 
 const af=document.getElementById('ask-form');
 if(af){const subs=D.subjects.filter(s=>s.live).map(s=>s.name).concat(['Other / General']);
- af.innerHTML=`<div class="ask"><h1 class="a-h" style="margin-top:0">Ask a doubt</h1><p>Stuck on a problem? Send it to us — it's free.</p>
- <input id="dn" class="a-in" placeholder="Your name (optional)" maxlength="60">
- <select id="ds" class="a-in">${subs.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
- <textarea id="dq" class="a-in" rows="5" placeholder="Write your question... e.g. How do I check if (2xy)dx + (x²)dy = 0 is exact?"></textarea>
- <label class="photo">🖼 <span id="pn">Add a photo of the problem (optional)</span><input id="dp" type="file" accept="image/*" hidden></label>
- <button id="dsend" class="send">✈ Send via Telegram</button><small>🔒 No login needed</small><small id="dmsg"></small></div>`;
- $('#dp').onchange=e=>{$('#pn').textContent=e.target.files[0]?e.target.files[0].name:'Add a photo of the problem (optional)'};
- $('#dsend').onclick=async()=>{const q=$('#dq').value.trim(),nm=$('#dn').value.trim(),sb=$('#ds').value,f=$('#dp').files[0];
-  if(!q&&!f){$('#dmsg').textContent='Please write your question first.';return}
-  const text=`Doubt${nm?' from '+nm:''}\nSubject: ${sb}\n\n${q}`;
+ const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
+ af.innerHTML=`<div class="ask"><form class="form-card" id="df" novalidate>
+ <label for="dn">Your name</label><input id="dn" class="a-in" maxlength="60" autocomplete="name">
+ <label for="dc">Telegram username or email (so we can reply)</label><input id="dc" class="a-in" maxlength="80">
+ <label for="de">Exam</label><select id="de" class="a-in">${opt(D.exams.map(e=>e.short).concat(['Other']))}</select>
+ <label for="ds">Subject</label><select id="ds" class="a-in">${opt(subs)}</select>
+ <label for="dq">Your doubt</label><textarea id="dq" class="a-in" rows="6" maxlength="800" placeholder="e.g. How do I check if (2xy)dx + (x²)dy = 0 is exact?"></textarea>
+ <label for="dp">Photo of the question (optional)</label><input id="dp" type="file" accept="image/*">
+ <small>Do not include phone numbers or home address.</small>
+ <button class="send" id="dsend">Send doubt</button><small id="dmsg" role="status" style="margin-top:10px"></small></form></div>`;
+ const shrink=f=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8).split(',')[1])};img.onerror=no;img.src=u});
+ $('#df').onsubmit=async ev=>{ev.preventDefault();
+  const v=id=>$(id).value.trim(),name=v('#dn'),contact=v('#dc'),q=v('#dq'),exam=v('#de'),subject=v('#ds'),f=$('#dp').files[0],msg=$('#dmsg'),btn=$('#dsend'),url=window.DOUBT_URL||'';
+  if(!q&&!f){msg.textContent='Please write your doubt first.';return}
+  if(url){if(!name||!contact||!q){msg.textContent='Please fill your name, Telegram/email and doubt.';return}
+   btn.disabled=true;msg.textContent='Sending…';
+   try{const image=f?await shrink(f):'';
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({name,contact,exam,subject,text:q,image})}),j=await r.json();
+    if(!j.ok)throw new Error(j.error);
+    $('#df').reset();msg.textContent='Doubt sent. We will reply on your Telegram or email.'}
+   catch(e){msg.textContent=e&&e.message&&e.message.indexOf('many')>-1?e.message:'Could not send. Please try again after some time.'}
+   btn.disabled=false;return}
+  /* direct sending not set up yet: share / copy to Telegram */
+  const text=`Doubt${name?' from '+name:''}\nExam: ${exam}\nSubject: ${subject}\n\n${q}`;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text});return}catch(e){if(e.name==='AbortError')return}}
   try{navigator.clipboard.writeText(text)}catch(e){}
   window.open(D.links.telegram,'_blank','noopener');
-  $('#dmsg').textContent='Your question has been copied. Paste it in Telegram to send it'+(f?' (attach the photo there)':'')+'.'}}
-const fq=document.getElementById('faq');
-if(fq&&D.faq&&D.faq.length)fq.innerHTML='<h3 class="a-h" style="margin-top:2.5rem">Frequently asked</h3><div class="faq">'+D.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')+'</div>';
+  msg.textContent='Your doubt has been copied. Paste it in Telegram to send it'+(f?' (attach the photo there)':'')+'.'}}
 const dx=document.getElementById('doubt-extra');
 if(dx&&D.doubtLinks&&D.doubtLinks.length)dx.innerHTML='<div style="margin-top:3rem;border-top:1px solid #ffffff22;padding-top:2rem"><div class="btns">'+D.doubtLinks.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')+'</div></div>';
 const el=$('#app');if(el&&R[el.dataset.page])R[el.dataset.page](el);
