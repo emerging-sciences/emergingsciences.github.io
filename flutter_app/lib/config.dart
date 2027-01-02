@@ -13,8 +13,8 @@ const String kVersionUrl = 'https://github.com/$kRepo/releases/latest/download/v
 const int kBuildNumber = int.fromEnvironment('BUILD_NUMBER', defaultValue: 1);
 
 /// Firebase project of the website (comments, likes, replies). Same public values as in the website's comments.js.
-const String kFirebaseApiKey = 'AIzaSyD_YYVetPkf6jOO4VfBetw0q-NaWUptYtk';
-const String kFirebaseProject = 'emerging-sciences-ece22';
+const String kFirebaseApiKey = 'AIzaSyBNnO1fVE_q1RcSu4kfGDdbevZ-bBe_M38';
+const String kFirebaseProject = 'emerging-sciences-msc';
 
 /// REQUIRED for Google sign-in (comments, likes, replies): the "Web client ID" of the Firebase project
 /// (Firebase console -> Authentication -> Sign-in method -> Google -> Web SDK configuration -> Web client ID).

@@ -5,14 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Dark / light choice. Same idea (and same saved key, "es_theme") as the website's sun/moon button.
 class ThemeState extends ChangeNotifier {
-  bool _light = false;
+  bool _light = true;
   bool get light => _light;
 
   /// Reads the saved choice. Called once before the first frame so there is no flash.
   Future<void> load() async {
     try {
       final p = await SharedPreferences.getInstance();
-      _light = p.getString('es_theme') == 'light';
+      _light = p.getString('es_theme') != 'dark';
     } catch (_) {}
   }
 
@@ -48,31 +48,30 @@ class _Palette {
   });
 }
 
-// Dark: website palette with a pure black background.
+// Navy / gold / paper. "blue" = main accent (navy on light, gold on dark).
 const _Palette _dark = _Palette(
-  bg: Color(0xFF000000),
-  surface: Color(0xFF0D0F14),
-  surface2: Color(0xFF151821),
-  border: Color(0x1FFFFFFF),
-  text: Color(0xFFECEEF5),
-  text2: Color(0xFFA6ABBE),
-  text3: Color(0xFF737891),
-  blue: Color(0xFF4F8CFF),
+  bg: Color(0xFF0B1828),
+  surface: Color(0xFF10243A),
+  surface2: Color(0xFF18304A),
+  border: Color(0x24FFFFFF),
+  text: Color(0xFFF7F6F1),
+  text2: Color(0xFFB9C3D0),
+  text3: Color(0xFF8593A6),
+  blue: Color(0xFFD9B96A),
   green: Color(0xFF34D399),
   orange: Color(0xFFFBBF24),
   red: Color(0xFFF87171),
 );
 
-// Light: copied from the website's html[data-theme="light"] block in theme.css.
 const _Palette _light = _Palette(
-  bg: Color(0xFFF7F8FC),
+  bg: Color(0xFFF7F6F1),
   surface: Color(0xFFFFFFFF),
-  surface2: Color(0xFFEEF1F8),
-  border: Color(0x1A0F172A),
-  text: Color(0xFF0F172A),
-  text2: Color(0xFF475569),
-  text3: Color(0xFF64748B),
-  blue: Color(0xFF2563EB),
+  surface2: Color(0xFFEEECE3),
+  border: Color(0x1F10243A),
+  text: Color(0xFF10243A),
+  text2: Color(0xFF47566A),
+  text3: Color(0xFF6B7787),
+  blue: Color(0xFF10243A),
   green: Color(0xFF047857),
   orange: Color(0xFFB45309),
   red: Color(0xFFDC2626),
@@ -92,6 +91,9 @@ class C {
   static Color get green => _p.green;
   static Color get orange => _p.orange;
   static Color get red => _p.red;
+  static const Color navy = Color(0xFF10243A);
+  static const Color gold = Color(0xFFD9B96A);
+  static Color get onAccent => themeState.light ? Colors.white : navy;
 }
 
 ThemeData buildTheme() {
@@ -104,6 +106,10 @@ ThemeData buildTheme() {
   );
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'DM Sans',
+    navigationBarTheme: NavigationBarThemeData(
+      labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: 'DM Sans', fontSize: 11, color: C.text)),
+    ),
     brightness: light ? Brightness.light : Brightness.dark,
     colorScheme: scheme,
     scaffoldBackgroundColor: C.bg,
@@ -142,7 +148,16 @@ Widget themedLogo(Widget image) {
   return ColorFiltered(colorFilter: const ColorFilter.matrix(m), child: image);
 }
 
-TextStyle get kTitle => TextStyle(color: C.text, fontSize: 15, fontWeight: FontWeight.w600, height: 1.3);
+TextStyle get kTitle => TextStyle(fontFamily: 'Manrope', color: C.text, fontSize: 15, fontWeight: FontWeight.w600, height: 1.3);
 TextStyle get kBody => TextStyle(color: C.text2, fontSize: 13, height: 1.35);
 TextStyle get kSmall => TextStyle(color: C.text3, fontSize: 12, height: 1.3);
-TextStyle get kH1 => TextStyle(color: C.text, fontSize: 22, fontWeight: FontWeight.w700, height: 1.25);
+TextStyle get kH1 => TextStyle(fontFamily: 'Manrope', color: C.text, fontSize: 22, fontWeight: FontWeight.w700, height: 1.25);
+
+/// Heading with a gold italic serif highlight, like the website.
+Widget esHeading(String plain, String gold, {double size = 26}) => Text.rich(TextSpan(
+      style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w800, fontSize: size, color: C.text, height: 1.2),
+      children: [
+        TextSpan(text: plain),
+        TextSpan(text: gold, style: TextStyle(fontFamily: 'serif', fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: themeState.light ? const Color(0xFF9C7C2E) : C.gold)),
+      ],
+    ));

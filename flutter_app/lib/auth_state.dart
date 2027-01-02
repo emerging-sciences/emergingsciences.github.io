@@ -30,6 +30,12 @@ class AuthState extends ChangeNotifier {
     try {
       final p = await SharedPreferences.getInstance();
       _prefs = p;
+      // A login saved for another Firebase project cannot be reused: ask to sign in again.
+      if (p.getString('fb_project') != kFirebaseProject) {
+        for (final k in ['fb_uid', 'fb_name', 'fb_photo', 'fb_rt']) {
+          await p.remove(k);
+        }
+      }
       final uid = p.getString('fb_uid');
       final rt = p.getString('fb_rt');
       if (uid != null && uid.isNotEmpty && rt != null && rt.isNotEmpty) {
@@ -52,6 +58,7 @@ class AuthState extends ChangeNotifier {
     final p = _prefs;
     if (s == null || p == null) return;
     try {
+      await p.setString('fb_project', kFirebaseProject);
       await p.setString('fb_uid', s.uid);
       await p.setString('fb_name', s.name);
       await p.setString('fb_photo', s.photo);

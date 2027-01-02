@@ -20,5 +20,20 @@ dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: fonts/DMSans-400.ttf
+          weight: 400
+        - asset: fonts/DMSans-500.ttf
+          weight: 500
+        - asset: fonts/DMSans-700.ttf
+          weight: 700
+    - family: Manrope
+      fonts:
+        - asset: fonts/Manrope-700.ttf
+          weight: 700
+        - asset: fonts/Manrope-800.ttf
+          weight: 800
   assets:
     - assets/

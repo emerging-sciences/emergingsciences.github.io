@@ -21,7 +21,7 @@ const String _hideChromeJs =
 /// and in <html data-theme>; its own sun/moon button is hidden inside the app).
 String _themeJs() {
   final t = themeState.light ? 'light' : 'dark';
-  return "(function(){try{localStorage.setItem('es_theme','$t');}catch(e){}"
+  return "(function(){try{localStorage.setItem('es_theme','$t');localStorage.setItem('es_theme2','$t');}catch(e){}"
       "try{document.documentElement.setAttribute('data-theme','$t');}catch(e){}})();";
 }
 
@@ -104,7 +104,18 @@ class _WebPageScreenState extends State<WebPageScreen> {
   @override
   Widget build(BuildContext context) {
     final dl = widget.downloadUrl;
-    return EsPage(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final nav = Navigator.of(context);
+        if (await _c.canGoBack()) {
+          await _c.goBack();
+        } else if (mounted) {
+          nav.pop();
+        }
+      },
+      child: EsPage(
       title: widget.title,
       actions: [
         if (dl != null)
@@ -112,6 +123,11 @@ class _WebPageScreenState extends State<WebPageScreen> {
             icon: const Icon(Icons.download),
             onPressed: () => openExternal(context, dl),
           ),
+        IconButton(
+          tooltip: 'Browser me kholo',
+          icon: const Icon(Icons.open_in_browser),
+          onPressed: () => openExternal(context, widget.url),
+        ),
         IconButton(
           icon: const Icon(Icons.refresh),
           onPressed: () => _c.reload(),
@@ -155,7 +171,7 @@ class _WebPageScreenState extends State<WebPageScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
