@@ -92,7 +92,16 @@ jobs:
           python3 tools/patch_android.py
 
       - name: Bundle the current website content into the app
-        run: node flutter_app/tools/make_snapshot.js . flutter_app/assets/snapshot.json
+        run: |
+          node flutter_app/tools/make_snapshot.js . flutter_app/assets/snapshot.json
+          git clone --depth 1 https://github.com/emerging-sciences/emergingsciences.git /tmp/c12 && node flutter_app/tools/make_snapshot.js /tmp/c12 flutter_app/assets/snapshot-c12.json || echo "::warning::Class 12 offline copy not bundled"
+
+      - name: Bundle School offline copy
+        run: |
+          S=https://emerging-sciences.github.io/emerging-sciences-school
+          curl -fsSL $S/catalog.json -o /tmp/cat.json && cp /tmp/cat.json flutter_app/assets/school-catalog.json || echo "::warning::catalog.json not on site yet"
+          U=$(curl -fsSL $S/config.js | grep -o 'SHEET_CSV *= *"[^"]*"' | cut -d'"' -f2)
+          curl -fsSL "$U" -o flutter_app/assets/school-sheet.csv || echo "::warning::School sheet not bundled"
 
       - name: Install packages
         working-directory: flutter_app
