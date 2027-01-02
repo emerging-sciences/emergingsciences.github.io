@@ -10,9 +10,11 @@ import 'core/fb_models.dart';
 import 'google_login.dart';
 import 'http_send.dart';
 
-final FbApi fbApi = FbApi(apiKey: kFirebaseApiKey, projectId: kFirebaseProject, send: httpSend, referer: kSiteBase);
 
 class AuthState extends ChangeNotifier {
+  final Section sec;
+  AuthState(this.sec);
+  late final FbApi api = FbApi(apiKey: sec.apiKey, projectId: sec.project, send: httpSend, referer: sec.base);
   AuthSession? session;
   bool busy = false;
 
@@ -31,18 +33,18 @@ class AuthState extends ChangeNotifier {
       final p = await SharedPreferences.getInstance();
       _prefs = p;
       // A login saved for another Firebase project cannot be reused: ask to sign in again.
-      if (p.getString('fb_project') != kFirebaseProject) {
+      if (p.getString('${sec.prefix}fb_project') != sec.project) {
         for (final k in ['fb_uid', 'fb_name', 'fb_photo', 'fb_rt']) {
-          await p.remove(k);
+          await p.remove('${sec.prefix}$k');
         }
       }
-      final uid = p.getString('fb_uid');
-      final rt = p.getString('fb_rt');
+      final uid = p.getString('${sec.prefix}fb_uid');
+      final rt = p.getString('${sec.prefix}fb_rt');
       if (uid != null && uid.isNotEmpty && rt != null && rt.isNotEmpty) {
         session = AuthSession(
           uid: uid,
-          name: p.getString('fb_name') ?? 'Student',
-          photo: p.getString('fb_photo') ?? '',
+          name: p.getString('${sec.prefix}fb_name') ?? 'Student',
+          photo: p.getString('${sec.prefix}fb_photo') ?? '',
           idToken: '',
           refreshToken: rt,
           expiresAt: DateTime.fromMillisecondsSinceEpoch(0),
@@ -58,11 +60,11 @@ class AuthState extends ChangeNotifier {
     final p = _prefs;
     if (s == null || p == null) return;
     try {
-      await p.setString('fb_project', kFirebaseProject);
-      await p.setString('fb_uid', s.uid);
-      await p.setString('fb_name', s.name);
-      await p.setString('fb_photo', s.photo);
-      await p.setString('fb_rt', s.refreshToken);
+      await p.setString('${sec.prefix}fb_project', sec.project);
+      await p.setString('${sec.prefix}fb_uid', s.uid);
+      await p.setString('${sec.prefix}fb_name', s.name);
+      await p.setString('${sec.prefix}fb_photo', s.photo);
+      await p.setString('${sec.prefix}fb_rt', s.refreshToken);
     } catch (_) {}
   }
 
@@ -76,7 +78,7 @@ class AuthState extends ChangeNotifier {
       _prefs ??= await SharedPreferences.getInstance();
       final t = await googleSignInTokens();
       if (t == null) return signedIn; // closed the account picker
-      session = await fbApi.signInWithGoogle(idToken: t.idToken, accessToken: t.accessToken);
+      session = await api.signInWithGoogle(idToken: t.idToken, accessToken: t.accessToken);
       await _save();
       unawaited(refreshNotifs());
       return true;
@@ -98,10 +100,10 @@ class AuthState extends ChangeNotifier {
     error = null;
     try {
       final p = _prefs ?? await SharedPreferences.getInstance();
-      await p.remove('fb_uid');
-      await p.remove('fb_name');
-      await p.remove('fb_photo');
-      await p.remove('fb_rt');
+      await p.remove('${sec.prefix}fb_uid');
+      await p.remove('${sec.prefix}fb_name');
+      await p.remove('${sec.prefix}fb_photo');
+      await p.remove('${sec.prefix}fb_rt');
     } catch (_) {}
     await googleSignOut();
     notifyListeners();
@@ -113,7 +115,7 @@ class AuthState extends ChangeNotifier {
     if (s == null) return null;
     if (s.idToken.isNotEmpty && s.expiresAt.isAfter(DateTime.now().add(const Duration(minutes: 5)))) return s.idToken;
     try {
-      final n = await fbApi.refreshSession(s);
+      final n = await api.refreshSession(s);
       if (session?.uid == s.uid) {
         session = n;
         await _save();
@@ -133,7 +135,7 @@ class AuthState extends ChangeNotifier {
     final tok = await token();
     if (tok == null) return;
     try {
-      final list = await fbApi.listNotifs(s.uid, tok);
+      final list = await api.listNotifs(s.uid, tok);
       if (session?.uid == s.uid) {
         notifs = list;
         notifyListeners();
@@ -155,10 +157,11 @@ class AuthState extends ChangeNotifier {
     notifyListeners();
     for (final n in todo) {
       try {
-        await fbApi.markNotifRead(s.uid, n.id, tok);
+        await api.markNotifRead(s.uid, n.id, tok);
       } catch (_) {}
     }
   }
 }
 
-final AuthState authState = AuthState();
+AuthState authState = AuthState(kHigher);
+FbApi fbApi = authState.api;

@@ -64,7 +64,9 @@ BuiltData buildFrom(RawSources raw) {
 }
 
 class DataRepo {
-  static const String _cacheKey = 'es_raw_cache_v1';
+  final Section sec;
+  DataRepo(this.sec);
+  String get _cacheKey => '${sec.prefix}es_raw_cache_v1';
 
   Future<RawSources?> readCache() async {
     try {
@@ -87,7 +89,7 @@ class DataRepo {
   /// Copy of the site taken when the APK was built (works on the very first start, even offline).
   Future<RawSources?> readBundled() async {
     try {
-      final s = await rootBundle.loadString('assets/snapshot.json');
+      final s = await rootBundle.loadString(sec.snapshot);
       return RawSources.fromJson(jsonDecode(s));
     } catch (_) {
       return null;
@@ -111,9 +113,9 @@ class DataRepo {
   /// Downloads the current website data. Returns null when the website cannot be reached.
   Future<RawSources?> fetchLive(RawSources? previous) async {
     final ts = DateTime.now().millisecondsSinceEpoch;
-    final dataJs = await getText('${kSiteBase}data.js?t=$ts');
+    final dataJs = await getText('${sec.base}data.js?t=$ts');
     if (dataJs == null || dataJs.isEmpty) return null;
-    final sheetsJs = await getText('${kSiteBase}sheet-config.js?t=$ts') ?? previous?.sheetsJs ?? '';
+    final sheetsJs = await getText('${sec.base}sheet-config.js?t=$ts') ?? previous?.sheetsJs ?? '';
 
     var pub = '';
     final gids = <String, String>{};

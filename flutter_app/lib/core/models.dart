@@ -48,7 +48,9 @@ class Exam {
     required this.desc,
     required this.papers,
     required this.subjects,
+    this.cat = '',
   });
+  final String cat;
 }
 
 class Lecture {
@@ -105,6 +107,8 @@ class UpdateItem {
 }
 
 class EsData {
+  /// Exam categories (Class 12 site only): id, name, icon, desc.
+  List<Map<dynamic, dynamic>> cats = const [];
   final int goalMin;
   final List<Paper> papers;
   final List<Topic> subjects;
@@ -163,6 +167,7 @@ class EsData {
         .toList();
     final exams = _maps(d['exams'])
         .map((m) => Exam(
+          cat: (m['cat'] ?? '').toString(),
               id: _s(m['id']),
               short: _s(m['short']),
               tag: _s(m['tag']).replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n'),
@@ -241,7 +246,7 @@ class EsData {
       lk.forEach((k, v) => links[k.toString()] = _s(v));
     }
     final goal = d['goalMin'];
-    return EsData(
+    final out = EsData(
       goalMin: goal is num && goal > 0 ? goal.toInt() : 30,
       papers: papers,
       subjects: subjects,
@@ -257,6 +262,8 @@ class EsData {
       links: links,
       patterns: patterns,
     );
+    out.cats = [for (final c in (d['cats'] is List ? d['cats'] as List : const [])) if (c is Map) c];
+    return out;
   }
 
   // ------------------------------------------------------------------ lookups

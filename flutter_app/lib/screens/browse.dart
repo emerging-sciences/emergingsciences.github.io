@@ -54,7 +54,12 @@ class ExamChooser extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 12),
                   child: Text('Step 1 — choose your exam', style: kBody),
                 ),
-                for (final e in data.exams)
+                for (final e in [
+                  if (data.cats.isEmpty) ...data.exams,
+                  for (final c in data.cats) ...data.exams.where((x) => x.cat == c['id']),
+                ]) ...[
+                  if (data.cats.isNotEmpty && data.exams.firstWhere((x) => x.cat == e.cat).id == e.id)
+                    SectionLabel('${data.cats.firstWhere((c) => c['id'] == e.cat)['name']}'),
                   PickRow(
                     icon: e.short.isEmpty ? e.id.toUpperCase() : e.short,
                     iconColor: accentFor(hexColor(e.color, C.blue)),
@@ -66,6 +71,7 @@ class ExamChooser extends StatelessWidget {
                     ],
                     onTap: () => pushBrowse(context, page, e.id),
                   ),
+                ],
               ],
             ),
           );

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../config.dart';
+import '../section_switch.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'class_shell.dart';
 import 'shell.dart';
 import 'web_page.dart';
 
@@ -12,6 +15,12 @@ class HubScreen extends StatelessWidget {
   const HubScreen({super.key});
 
   void _open(BuildContext context, Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  Future<void> _section(BuildContext context, Section s, Widget page) async {
+    enterSection(s);
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    enterSection(kHigher);
+  }
 
   Widget _pill(BuildContext context, IconData icon, String title, String sub, VoidCallback onTap) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
@@ -66,7 +75,7 @@ class HubScreen extends StatelessWidget {
                 Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('Internet nahi hai. Saved content dikh raha hai.', style: kSmall)),
               _pill(context, Icons.school_outlined, 'Higher Entrance', 'IIT JAM · CUET PG · TIFR · GATE · CSIR NET', () => _open(context, const Shell())),
               _pill(context, Icons.flag_outlined, 'Class 12 Level Entrance', 'CUET UG · NDA · JEE · NEET and more',
-                  () => _open(context, const WebPageScreen(title: 'Class 12 Entrance', url: '$_org/emergingsciences/', hideChrome: false))),
+                  () => _section(context, kClass12, const ClassShell())),
               _pill(context, Icons.menu_book_outlined, 'School: Class 1 to 12', 'Lectures · material · mock tests',
                   () => _open(context, const WebPageScreen(title: 'School', url: '$_org/emerging-sciences-school/', hideChrome: false))),
               const SizedBox(height: 8),
