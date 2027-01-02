@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_state.dart';
 import 'auth_state.dart';
+import 'notify_bg.dart';
 import 'screens/hub.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -82,6 +83,7 @@ class _BootState extends State<Boot> with WidgetsBindingObserver {
       _started = true;
       appState.init();
       authState.init();
+      setupNotifications();
     }
     Future<void>.delayed(const Duration(seconds: 2), () {
       if (mounted) setState(() => _waited = true);
