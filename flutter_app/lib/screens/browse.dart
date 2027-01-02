@@ -102,6 +102,16 @@ class BrowseScreen extends StatelessWidget {
         final status = '${data.countdownText(ex, now)} (${ex.dateText}${ex.note.isEmpty ? '' : ', ${ex.note}'})';
         final hp = data.hasPapers(ex);
 
+        // Full tests covering all subjects together (website: s = "all", e.g. SSC CGL).
+        final allRow = page == 'mock' && paperId == null && data.mocksOf(ex, 'all', null).isNotEmpty
+            ? PickRow(
+                icon: '📝',
+                title: 'Full-Length Mock · All Subjects',
+                lines: ['${data.mocksOf(ex, 'all', null).length} available'],
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MockListScreen(examId: examId, sid: 'all'))),
+              )
+            : null;
+
         // Step 2: choose a subject (exams that have papers)
         if (hp && paperId == null) {
           return EsPage(
@@ -110,6 +120,7 @@ class BrowseScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               children: [
                 Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('Step 2 — choose your subject · $status', style: kBody)),
+                if (allRow != null) allRow,
                 for (final pp in data.papersOf(ex))
                   PickRow(
                     icon: pp.icon,
@@ -141,6 +152,8 @@ class BrowseScreen extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 12),
           child: Text('$stepLine · $status', style: kBody),
         ));
+
+        if (allRow != null) children.add(allRow);
 
         // Syllabus, PYQs and Exam Pattern boxes belong to the Material tab only.
         if (page == 'material') {

@@ -22,7 +22,7 @@ class MockListScreen extends StatelessWidget {
         if (data == null || ex == null) {
           return const EsPage(title: 'Mock Tests', body: CenterMessage('Not available right now.'));
         }
-        final title = sid == 'full' ? 'Full-Length Mock Tests' : (data.topic(sid)?.name ?? 'Mock Tests');
+        final title = sid == 'full' || sid == 'all' ? 'Full-Length Mock Tests' : (data.topic(sid)?.name ?? 'Mock Tests');
         final tests = data.mocksOf(ex, sid, paperId);
         return EsPage(
           title: title,
