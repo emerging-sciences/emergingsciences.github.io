@@ -157,7 +157,7 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? Colors.white : C.text;
+    final fg = filled ? C.onAccent : C.text;
     return Container(
       decoration: BoxDecoration(
         color: filled ? C.blue : C.surface2,
@@ -214,7 +214,7 @@ class ChipRow extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: l == selected ? const Color(0x334F8CFF) : C.surface,
+                    color: l == selected ? C.gold.withAlpha(55) : C.surface,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: l == selected ? C.blue : C.border),
                   ),
@@ -272,8 +272,16 @@ class EsPage extends StatelessWidget {
         foregroundColor: C.text,
         elevation: 0,
         scrolledUnderElevation: 0,
-        title: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-        actions: actions,
+        title: Text(title, style: const TextStyle(fontFamily: 'Manrope', fontSize: 18, fontWeight: FontWeight.w700)),
+        actions: [
+          ...actions,
+          if (Navigator.of(context).canPop())
+            IconButton(
+              tooltip: 'Home',
+              icon: const Icon(Icons.home_outlined),
+              onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+            ),
+        ],
       ),
       body: body,
     );

@@ -17,7 +17,9 @@ class UpdateInfo {
 
 /// One global state object: website data + the student's own progress (saved on this phone only).
 class AppState extends ChangeNotifier {
-  final DataRepo _repo = DataRepo();
+  final Section sec;
+  late final DataRepo _repo = DataRepo(sec);
+  AppState(this.sec);
   SharedPreferences? _prefs;
   RawSources? _raw;
   Timer? _timer;
@@ -62,7 +64,7 @@ class AppState extends ChangeNotifier {
       data = built.data;
       warnings = built.warnings;
       _raw = raw;
-      if (_prefs?.getInt('es_goal') == null) {
+      if (_prefs?.getInt('${sec.prefix}es_goal') == null) {
         goalMin = built.data.goalMin;
       }
       return true;
@@ -131,12 +133,12 @@ class AppState extends ChangeNotifier {
   void _loadProgress() {
     final p = _prefs;
     if (p == null) return;
-    done = (p.getStringList('es_done') ?? <String>[]).toSet();
-    saved = (p.getStringList('es_saved') ?? <String>[]).toSet();
-    final g = p.getInt('es_goal');
+    done = (p.getStringList('${sec.prefix}es_done') ?? <String>[]).toSet();
+    saved = (p.getStringList('${sec.prefix}es_saved') ?? <String>[]).toSet();
+    final g = p.getInt('${sec.prefix}es_goal');
     if (g != null && g >= 5) goalMin = g;
     try {
-      final s = p.getString('es_study');
+      final s = p.getString('${sec.prefix}es_study');
       if (s != null && s.isNotEmpty) {
         final j = jsonDecode(s);
         if (j is Map) {
@@ -151,8 +153,8 @@ class AppState extends ChangeNotifier {
   }
 
   void _saveSets() {
-    _prefs?.setStringList('es_done', done.toList());
-    _prefs?.setStringList('es_saved', saved.toList());
+    _prefs?.setStringList('${sec.prefix}es_done', done.toList());
+    _prefs?.setStringList('${sec.prefix}es_saved', saved.toList());
   }
 
   bool isDone(String id) => done.contains(id);
@@ -191,14 +193,14 @@ class AppState extends ChangeNotifier {
     }
     _flush ??= Timer(const Duration(seconds: 10), () {
       _flush = null;
-      _prefs?.setString('es_study', jsonEncode(study));
+      _prefs?.setString('${sec.prefix}es_study', jsonEncode(study));
     });
   }
 
   void flushStudy({bool notify = true}) {
     _flush?.cancel();
     _flush = null;
-    _prefs?.setString('es_study', jsonEncode(study));
+    _prefs?.setString('${sec.prefix}es_study', jsonEncode(study));
     if (notify) notifyListeners();
   }
 
@@ -207,7 +209,7 @@ class AppState extends ChangeNotifier {
 
   void setGoal(int minutes) {
     goalMin = minutes < 5 ? 5 : (minutes > 600 ? 600 : minutes);
-    _prefs?.setInt('es_goal', goalMin);
+    _prefs?.setInt('${sec.prefix}es_goal', goalMin);
     notifyListeners();
   }
 
@@ -215,9 +217,9 @@ class AppState extends ChangeNotifier {
     done = <String>{};
     saved = <String>{};
     study = <String, int>{};
-    _prefs?.remove('es_done');
-    _prefs?.remove('es_saved');
-    _prefs?.remove('es_study');
+    _prefs?.remove('${sec.prefix}es_done');
+    _prefs?.remove('${sec.prefix}es_saved');
+    _prefs?.remove('${sec.prefix}es_study');
     notifyListeners();
   }
 
@@ -229,4 +231,4 @@ class AppState extends ChangeNotifier {
   }
 }
 
-final AppState appState = AppState();
+AppState appState = AppState(kHigher);

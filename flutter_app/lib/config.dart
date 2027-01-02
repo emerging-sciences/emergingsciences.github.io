@@ -1,7 +1,19 @@
 // App-wide constants. Change these only if the website address / GitHub repo changes.
 
 /// Live website (GitHub Pages). data.js, sheet-config.js and the web pages come from here.
-const String kSiteBase = 'https://emerging-sciences.github.io/emergingsciences.github.io/';
+class Section {
+  final String id, base, prefix, snapshot, apiKey, project;
+  const Section(this.id, this.base, this.prefix, this.snapshot, this.apiKey, this.project);
+}
+
+// The empty prefix keeps the old app's saved data for Higher Entrance.
+const Section kHigher = Section('higher', 'https://emerging-sciences.github.io/emergingsciences.github.io/', '', 'assets/snapshot.json',
+    'AIzaSyBNnO1fVE_q1RcSu4kfGDdbevZ-bBe_M38', 'emerging-sciences-msc');
+const Section kClass12 = Section('c12', 'https://emerging-sciences.github.io/emergingsciences/', 'c12_', 'assets/snapshot-c12.json',
+    'AIzaSyBhHFjMW_mfBXx3gItuEsBjMKx_YbdOBA0', 'emergingsciences-22cf5');
+
+Section section = kHigher;
+String get kSiteBase => section.base;
 
 /// GitHub repository that builds the APK (owner/name). Used for the in-app "update available" check.
 const String kRepo = 'emerging-sciences/emergingsciences.github.io';
@@ -12,9 +24,6 @@ const String kVersionUrl = 'https://github.com/$kRepo/releases/latest/download/v
 /// Set by the build workflow (--dart-define=BUILD_NUMBER=...). 1 for local builds.
 const int kBuildNumber = int.fromEnvironment('BUILD_NUMBER', defaultValue: 1);
 
-/// Firebase project of the website (comments, likes, replies). Same public values as in the website's comments.js.
-const String kFirebaseApiKey = 'AIzaSyD_YYVetPkf6jOO4VfBetw0q-NaWUptYtk';
-const String kFirebaseProject = 'emerging-sciences-ece22';
 
 /// REQUIRED for Google sign-in (comments, likes, replies): the "Web client ID" of the Firebase project
 /// (Firebase console -> Authentication -> Sign-in method -> Google -> Web SDK configuration -> Web client ID).

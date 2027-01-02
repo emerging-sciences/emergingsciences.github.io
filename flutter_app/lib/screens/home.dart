@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import '../widgets/om_banner.dart';
 import 'browse.dart';
+import 'more.dart';
 import 'notifications.dart';
 import 'search.dart';
 import 'web_page.dart';
@@ -37,9 +38,15 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
+                      IconButton(
+                        tooltip: 'All sections',
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(Icons.grid_view_rounded, color: C.text),
+                        onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+                      ),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
-                        child: themedLogo(Image.asset('assets/logo-icon.png', width: 42, height: 42)),
+                        child: themedLogo(Image.asset('assets/logo-icon.png', width: 34, height: 34)),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -66,16 +73,20 @@ class HomeScreen extends StatelessWidget {
                           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NotificationsScreen())),
                         ),
                       IconButton(
+                        visualDensity: VisualDensity.compact,
                         icon: Icon(Icons.search, color: C.text),
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SearchScreen())),
                       ),
                       IconButton(
-                        tooltip: themeState.light ? 'Dark theme' : 'Light theme',
-                        icon: Icon(themeState.light ? Icons.dark_mode_outlined : Icons.light_mode_outlined, color: C.text),
-                        onPressed: themeState.toggle,
+                        tooltip: 'More',
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(Icons.menu, color: C.text),
+                        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MoreScreen())),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 18),
+                  esHeading('Learn today. ', 'Shape tomorrow.'),
                   const SizedBox(height: 16),
                   if (u != null)
                     EsCard(

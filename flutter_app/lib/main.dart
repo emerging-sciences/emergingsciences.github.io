@@ -3,9 +3,8 @@ import 'package:flutter/services.dart';
 
 import 'app_state.dart';
 import 'auth_state.dart';
-import 'screens/browse.dart';
-import 'screens/home.dart';
-import 'screens/more.dart';
+import 'notify_bg.dart';
+import 'screens/hub.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -15,35 +14,53 @@ Future<void> main() async {
   runApp(const EsApp());
 }
 
-bool _started = false; // appState / authState must start only once, even when the theme switch rebuilds the UI
-int _lastTab = 0; // keeps the selected bottom tab across a theme switch
+bool _started = false;
 
-class EsApp extends StatelessWidget {
+class EsApp extends StatefulWidget {
   const EsApp({super.key});
 
   @override
+  State<EsApp> createState() => _EsAppState();
+}
+
+class _EsAppState extends State<EsApp> {
+  @override
+  void initState() {
+    super.initState();
+    themeState.addListener(_repaint);
+  }
+
+  @override
+  void dispose() {
+    themeState.removeListener(_repaint);
+    super.dispose();
+  }
+
+  // Colours are read while building, so rebuild every widget but keep the open screens.
+  void _repaint() {
+    void visit(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(visit);
+    }
+
+    setState(() {});
+    (context as Element).visitChildren(visit);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: themeState,
-      builder: (context, _) {
-        final light = themeState.light;
-        final overlay = (light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light).copyWith(
-          statusBarColor: Colors.transparent,
-          systemNavigationBarColor: C.surface,
-          systemNavigationBarIconBrightness: light ? Brightness.dark : Brightness.light,
-        );
-        // The key rebuilds every screen on a switch (many widgets read the colours while building).
-        return KeyedSubtree(
-          key: ValueKey<bool>(light),
-          child: MaterialApp(
-            title: 'Emerging Sciences',
-            debugShowCheckedModeBanner: false,
-            theme: buildTheme(),
-            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(value: overlay, child: child ?? const SizedBox.shrink()),
-            home: const Boot(),
-          ),
-        );
-      },
+    final light = themeState.light;
+    final overlay = (light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light).copyWith(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: C.surface,
+      systemNavigationBarIconBrightness: light ? Brightness.dark : Brightness.light,
+    );
+    return MaterialApp(
+      title: 'Emerging Sciences',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(value: overlay, child: child ?? const SizedBox.shrink()),
+      home: const Boot(),
     );
   }
 }
@@ -56,6 +73,8 @@ class Boot extends StatefulWidget {
 }
 
 class _BootState extends State<Boot> with WidgetsBindingObserver {
+  bool _waited = false;
+
   @override
   void initState() {
     super.initState();
@@ -64,7 +83,11 @@ class _BootState extends State<Boot> with WidgetsBindingObserver {
       _started = true;
       appState.init();
       authState.init();
+      setupNotifications();
     }
+    Future<void>.delayed(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _waited = true);
+    });
   }
 
   @override
@@ -82,42 +105,7 @@ class _BootState extends State<Boot> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: appState,
-      builder: (context, _) {
-        if (!appState.ready) return const _Splash();
-        if (appState.data == null) {
-          return Scaffold(
-            backgroundColor: C.bg,
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Could not load the content.\nPlease connect to the internet and try again.',
-                      textAlign: TextAlign.center,
-                      style: kBody,
-                    ),
-                    const SizedBox(height: 16),
-                    Pill(
-                      label: appState.refreshing ? 'Trying…' : 'Try again',
-                      icon: Icons.refresh,
-                      filled: true,
-                      onTap: appState.refreshing ? null : () => appState.refresh(),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }
-        return const Shell();
-      },
-    );
-  }
+  Widget build(BuildContext context) => _waited ? const HubScreen() : const _Splash();
 }
 
 class _Splash extends StatelessWidget {
@@ -127,70 +115,20 @@ class _Splash extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: C.bg,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            themedLogo(Image.asset('assets/logo-full.png', width: 120, height: 120)),
-            const SizedBox(height: 16),
-            Text('Emerging Sciences', style: kH1),
-            const SizedBox(height: 22),
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(C.blue)),
-            ),
-          ],
+      body: SafeArea(
+        child: Center(
+          child: Column(children: [
+            const Spacer(),
+            themedLogo(Image.asset('assets/logo-full.png', width: 130, height: 130)),
+            const SizedBox(height: 18),
+            esHeading('Forging the ', 'Future', size: 22),
+            const Spacer(),
+            Text('Made for curious minds', style: kSmall),
+            const SizedBox(height: 4),
+            Text('Made by Piyush Agarwal', style: kSmall),
+            const SizedBox(height: 18),
+          ]),
         ),
-      ),
-    );
-  }
-}
-
-class Shell extends StatefulWidget {
-  const Shell({super.key});
-
-  @override
-  State<Shell> createState() => _ShellState();
-}
-
-class _ShellState extends State<Shell> {
-  int _index = _lastTab;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: C.bg,
-      body: Column(
-        children: [
-          Expanded(
-            child: IndexedStack(
-              index: _index,
-              children: const [
-                HomeScreen(),
-                ExamChooser(page: 'lectures'),
-                ExamChooser(page: 'material'),
-                ExamChooser(page: 'mock'),
-                MoreScreen(),
-              ],
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        height: 66,
-        backgroundColor: C.surface,
-        indicatorColor: const Color(0x334F8CFF),
-        selectedIndex: _index,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        onDestinationSelected: (i) => setState(() => _index = _lastTab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.play_circle_outline), selectedIcon: Icon(Icons.play_circle), label: 'Lectures'),
-          NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Material'),
-          NavigationDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: 'Mock Test'),
-          NavigationDestination(icon: Icon(Icons.more_horiz), selectedIcon: Icon(Icons.more_horiz), label: 'More'),
-        ],
       ),
     );
   }

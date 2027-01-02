@@ -20,6 +20,8 @@ if not m:
 extra = ''
 if 'android.permission.INTERNET' not in xml:
     extra += '    <uses-permission android:name="android.permission.INTERNET"/>\n'
+if 'POST_NOTIFICATIONS' not in xml:
+    extra += '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n'
 if 'es-app-queries' not in xml:
     extra += '''    <!-- es-app-queries: lets the app open links in the browser / Telegram / UPI apps -->
     <queries>
@@ -89,4 +91,22 @@ for name in ('build.gradle.kts', 'build.gradle'):
         print('lint vital checks disabled in', name)
     else:
         print('WARNING: android { block not found in', name, '- lint was not disabled')
+    break
+
+
+# flutter_local_notifications needs "core library desugaring".
+for name in ('build.gradle.kts', 'build.gradle'):
+    g = os.path.join(root, 'android', 'app', name)
+    if not os.path.isfile(g):
+        continue
+    kts = name.endswith('.kts')
+    txt = open(g, encoding='utf-8').read()
+    flag = 'isCoreLibraryDesugaringEnabled = true' if kts else 'coreLibraryDesugaringEnabled true'
+    txt, n = re.subn(r'(compileOptions\s*\{[^\n]*\n)', lambda m: m.group(1) + '        ' + flag + '\n', txt, count=1)
+    if not n:
+        sys.exit('compileOptions block not found in ' + name)
+    lib = '"com.android.tools:desugar_jdk_libs:2.1.4"'
+    txt += '\ndependencies {\n    ' + ('coreLibraryDesugaring(' + lib + ')' if kts else 'coreLibraryDesugaring ' + lib) + '\n}\n'
+    open(g, 'w', encoding='utf-8').write(txt)
+    print('desugaring enabled in', name)
     break
