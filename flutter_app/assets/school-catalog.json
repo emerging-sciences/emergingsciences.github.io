@@ -1,0 +1,16 @@
+{
+ "subjects": {
+  "primary": "Hindi|हिन्दी,English|अंग्रेज़ी,Mathematics|गणित,Urdu|उर्दू",
+  "prep": "Hindi|हिन्दी,English|अंग्रेज़ी,Mathematics|गणित,Environmental Studies|पर्यावरण अध्ययन,Urdu|उर्दू,Arts|कला,Physical Education|शारीरिक शिक्षा",
+  "middle": "Hindi|हिन्दी,English|अंग्रेज़ी,Mathematics|गणित,Science|विज्ञान,Social Science|सामाजिक विज्ञान,Sanskrit|संस्कृत,Urdu|उर्दू,Arts|कला,Physical Education|शारीरिक शिक्षा,Vocational Education|व्यावसायिक शिक्षा",
+  "secondary": "Hindi|हिन्दी,English|अंग्रेज़ी,Mathematics|गणित,Science|विज्ञान,Social Science|सामाजिक विज्ञान,Sanskrit|संस्कृत,Urdu|उर्दू,Arts|कला,Physical Education|शारीरिक शिक्षा,Vocational Education|व्यावसायिक शिक्षा,ICT|सूचना एवं संचार प्रौद्योगिकी",
+  "science": "Physics|भौतिकी,Chemistry|रसायन विज्ञान,Mathematics|गणित,Biology|जीव विज्ञान,Computer Science|कंप्यूटर विज्ञान,Informatics Practices|सूचना विज्ञान अभ्यास,Biotechnology|जैव प्रौद्योगिकी,Hindi|हिन्दी,English|अंग्रेज़ी",
+  "commerce": "Accountancy|लेखाशास्त्र,Business Studies|व्यवसाय अध्ययन,Economics|अर्थशास्त्र,Statistics|सांख्यिकी,Mathematics|गणित,Informatics Practices|सूचना विज्ञान अभ्यास,Hindi|हिन्दी,English|अंग्रेज़ी",
+  "arts": "History|इतिहास,Geography|भूगोल,Political Science|राजनीति विज्ञान,Economics|अर्थशास्त्र,Sociology|समाजशास्त्र,Psychology|मनोविज्ञान,Home Science|गृह विज्ञान,Fine Arts|ललित कला,Sanskrit|संस्कृत,Urdu|उर्दू,Hindi|हिन्दी,English|अंग्रेज़ी"
+ },
+ "streams": {
+  "science": "Science · विज्ञान",
+  "commerce": "Commerce · वाणिज्य",
+  "arts": "Arts · कला"
+ }
+}

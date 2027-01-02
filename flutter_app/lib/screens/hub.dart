@@ -6,10 +6,8 @@ import '../section_switch.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'class_shell.dart';
+import 'school.dart';
 import 'shell.dart';
-import 'web_page.dart';
-
-const String _org = 'https://emerging-sciences.github.io';
 
 class HubScreen extends StatelessWidget {
   const HubScreen({super.key});
@@ -77,7 +75,7 @@ class HubScreen extends StatelessWidget {
               _pill(context, Icons.flag_outlined, 'Class 12 Level Entrance', 'CUET UG · NDA · JEE · NEET and more',
                   () => _section(context, kClass12, const ClassShell())),
               _pill(context, Icons.menu_book_outlined, 'School: Class 1 to 12', 'Lectures · material · mock tests',
-                  () => _open(context, const WebPageScreen(title: 'School', url: '$_org/emerging-sciences-school/', hideChrome: false))),
+                  () => _open(context, const SchoolShell())),
               const SizedBox(height: 8),
               EsCard(
                 child: Row(children: [
